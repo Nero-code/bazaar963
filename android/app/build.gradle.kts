@@ -8,15 +8,19 @@ plugins {
 android {
     namespace = "com.trioverse.bazaar963"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+//    ndkVersion = "27.0.12077973"
+//    ndkPath = "/home/posiden/Android/Sdk/ndk/27.0.12077973"
+    ndkVersion = "28.2.13676358"
+//    ndkPath = "/home/posiden/Android/Sdk/ndk/28.2.13676358"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
+    kotlin {
+        jvmToolchain(21) // Sets jvmTarget to 21, but uses a different syntax
     }
 
     defaultConfig {
@@ -28,6 +32,30 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    flavorDimensions("build")
+    productFlavors {
+        create("dev") {
+            dimension = "build"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "Bazaar963 Dev")
+        }
+        create("staging") {
+            dimension = "build"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            resValue("string", "app_name", "Bazaar963 Staging")
+        }
+        create("prod") {
+            dimension = "build"
+            resValue("string", "app_name", "Bazaar963")
+        }
+    }
+
+    dependencies {
+        coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     }
 
     buildTypes {

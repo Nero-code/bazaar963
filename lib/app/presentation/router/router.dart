@@ -1,0 +1,110 @@
+import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
+import 'package:bazaar963/app/presentation/home/pages/account.dart';
+import 'package:bazaar963/app/presentation/home/pages/home.dart';
+import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
+import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
+import 'package:bazaar963/app/presentation/router/page_not_found_screen.dart';
+import 'package:bazaar963/app/presentation/search/search_screen.dart';
+import 'package:bazaar963/l10n/app_localizations.dart';
+import 'package:bazaar963/splash_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+abstract class AppRouter {
+  static final router = GoRouter(
+    initialLocation: AppRoutes.splash,
+    errorBuilder: (context, state) => PageNotFoundScreen(path: state.uri),
+    routes: [
+      // --- 1. The StatefulShellRoute ---
+      // This is the main configuration for your shell navigation.
+      StatefulShellRoute.indexedStack(
+        // The builder for your shell UI.
+        builder: (context, state, navigationShell) {
+          final locale = AppLocalizations.of(context)!;
+          return Scaffold(
+            body: navigationShell,
+            floatingActionButtonLocation: .startFloat,
+            floatingActionButton: navigationShell.currentIndex == 0
+                ? FloatingActionButton(onPressed: () => context.push(AppRoutes.editMyAds()), child: Icon(Icons.add))
+                : null,
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: (index) {
+                // Use the goBranch method to navigate to the different branches.
+                // The `initialLocation` argument is true if you want to pop to the top of the stack.
+                navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
+              },
+              destinations: [
+                NavigationDestination(icon: Icon(Icons.add), label: locale.myAds),
+                NavigationDestination(icon: Icon(Icons.home), label: locale.home),
+                NavigationDestination(icon: Icon(Icons.person), label: locale.account),
+              ],
+            ),
+          );
+        },
+
+        // Define the branches (tabs) for your shell.
+        branches: [
+          // Branch for the second tab (My Ads).
+          StatefulShellBranch(
+            routes: [GoRoute(path: AppRoutes.myAds, builder: (context, state) => const MyAdsPage())],
+          ),
+
+          // Branch for the first tab (Home).
+          StatefulShellBranch(
+            routes: [GoRoute(path: AppRoutes.home, builder: (context, state) => const HomePage(), routes: [])],
+          ),
+
+          // Branch for the third tab (Account).
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.account,
+                builder: (context, state) => const AccountPage(),
+                // You can add sub-routes to each branch's navigation stack.
+                routes: [
+                  GoRoute(
+                    path: AppRoutes.profile, // Full path will be '/account/profile'
+                    builder: (context, state) => const SizedBox(),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+
+      // --- 2. Top-level routes outside the shell ---
+      // These routes will cover the entire screen, not showing the BottomNavigationBar.
+      GoRoute(
+        path: AppRoutes.adDetailsPath(':id'),
+        builder: (context, state) => AdDetailsScreen(id: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.editMyAds(id: ':id'),
+        builder: (context, state) => PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
+      ),
+      GoRoute(path: AppRoutes.auth, builder: (context, state) => const SizedBox()),
+      GoRoute(path: AppRoutes.favs, builder: (context, state) => const SizedBox()),
+      GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchScreen()),
+      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
+    ],
+  );
+}
+
+// --- Route Names ---
+abstract class AppRoutes {
+  static const splash = '/';
+  static const home = '/ads';
+  // static const adDetails = '/ads/:id';
+  static String adDetailsPath(String id) => '/ads/$id';
+  static const myAds = '/my-ads';
+  static String editMyAds({String? id = '0'}) => '/my-ads/$id';
+
+  static const account = '/account';
+  static const auth = '/auth/:credential?';
+  static const profile = 'profile';
+
+  static const favs = '/favs';
+  static const search = '/search';
+}

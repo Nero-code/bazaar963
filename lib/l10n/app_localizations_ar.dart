@@ -1,0 +1,274 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get myAds => 'اعلاناتي';
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get dateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get gender => 'الجنس';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'أنثى';
+
+  @override
+  String get other => 'آخر';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get search => 'بحث...';
+
+  @override
+  String get filters => 'عوامل التصفية';
+
+  @override
+  String get reset => 'إعادة تعيين';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get searchResult => 'نتيجة البحث';
+
+  @override
+  String get detailsOfSearchResult => 'تفاصيل نتيجة البحث';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get city => 'المدينة';
+
+  @override
+  String get manufacturer => 'الشركة المصنعة';
+
+  @override
+  String get used => 'مستعمل';
+
+  @override
+  String get fuelType => 'نوع الوقود';
+
+  @override
+  String get priceRange => 'نطاق السعر';
+
+  @override
+  String get availability => 'التوفر';
+
+  @override
+  String get usedKilometers => 'الكيلومترات المستخدمة (الحد الأقصى)';
+
+  @override
+  String get isModified => 'هل تم التعديل';
+
+  @override
+  String get modificationDescription => 'وصف التعديل';
+
+  @override
+  String get color => 'اللون';
+
+  @override
+  String get isRegistered => 'هل مسجلة';
+
+  @override
+  String get carSpecifications => 'مواصفات السيارة';
+
+  @override
+  String get transmission => 'ناقل الحركة';
+
+  @override
+  String get registrationType => 'نوع التسجيل';
+
+  @override
+  String get carBodyType => 'نوع جسم السيارة';
+
+  @override
+  String get driveSystem => 'نظام الدفع';
+
+  @override
+  String get seatsCount => 'عدد المقاعد';
+
+  @override
+  String get doorsCount => 'عدد الأبواب';
+
+  @override
+  String get usageType => 'نوع الاستخدام';
+
+  @override
+  String get motorcycleSpecifications => 'مواصفات الدراجة النارية';
+
+  @override
+  String get suspension => 'نظام التعليق';
+
+  @override
+  String get motorBodyType => 'نوع جسم الدراجة النارية';
+
+  @override
+  String get motorTransmission => 'ناقل حركة الدراجة النارية';
+
+  @override
+  String get truckSpecifications => 'مواصفات الشاحنة';
+
+  @override
+  String get truckBodyType => 'نوع جسم الشاحنة';
+
+  @override
+  String get axisCount => 'عدد المحاور';
+
+  @override
+  String get backstorageLength => 'طول التخزين الخلفي';
+
+  @override
+  String get backstorageHeight => 'ارتفاع التخزين الخلفي';
+
+  @override
+  String get trucksUsageType => 'نوع استخدام الشاحنة';
+
+  @override
+  String get contactSeller => 'تواصل مع البائع';
+
+  @override
+  String get details => 'التفاصيل';
+
+  @override
+  String get manufactureYear => 'سنة الصنع';
+
+  @override
+  String get condition => 'الحالة';
+
+  @override
+  String get newStatus => 'جديد';
+
+  @override
+  String get installment => 'تقسيط';
+
+  @override
+  String get rentDuration => 'مدة الإيجار';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get justNow => 'الآن';
+
+  @override
+  String minutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      many: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count يوم',
+      many: 'منذ $count يوم',
+      few: 'منذ $count أيام',
+      two: 'منذ يومين',
+      one: 'منذ يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count أسبوع',
+      many: 'منذ $count أسبوع',
+      few: 'منذ $count أسابيع',
+      two: 'منذ أسبوعين',
+      one: 'منذ أسبوع واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count شهر',
+      many: 'منذ $count شهر',
+      few: 'منذ $count أشهر',
+      two: 'منذ شهرين',
+      one: 'منذ شهر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String yearsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count سنة',
+      many: 'منذ $count سنة',
+      few: 'منذ $count سنوات',
+      two: 'منذ سنتين',
+      one: 'منذ سنة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get publishNewAd => 'نشر إعلان جديد';
+
+  @override
+  String get editAd => 'تعديل الإعلان';
+}

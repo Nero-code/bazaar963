@@ -1,0 +1,53 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'motor_specs_dto.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+MotorSpecsDto _$MotorSpecsDtoFromJson(Map<String, dynamic> json) =>
+    MotorSpecsDto(
+      suspension: $enumDecode(_$SuspensionEnumMap, json['suspension']),
+      isRegistered: json['isRegistered'] as bool,
+      color: json['color'] as String,
+      motorBodyType: $enumDecode(_$MotorBodyTypeEnumMap, json['motorBodyType']),
+      motorTransmission: $enumDecode(
+        _$MotorTransmissionEnumMap,
+        json['motorTransmission'],
+      ),
+      isModified: json['isModified'] as bool,
+      modDescription: json['modDescription'] as String?,
+    );
+
+Map<String, dynamic> _$MotorSpecsDtoToJson(
+  MotorSpecsDto instance,
+) => <String, dynamic>{
+  'suspension': _$SuspensionEnumMap[instance.suspension]!,
+  'isRegistered': instance.isRegistered,
+  'color': instance.color,
+  'motorBodyType': _$MotorBodyTypeEnumMap[instance.motorBodyType]!,
+  'motorTransmission': _$MotorTransmissionEnumMap[instance.motorTransmission]!,
+  'isModified': instance.isModified,
+  'modDescription': instance.modDescription,
+};
+
+const _$SuspensionEnumMap = {
+  Suspension.manual: 'manual',
+  Suspension.automatic: 'automatic',
+};
+
+const _$MotorBodyTypeEnumMap = {
+  MotorBodyType.notSpecified: 'notSpecified',
+  MotorBodyType.chrome: 'chrome',
+  MotorBodyType.carbonFiber: 'carbonFiber',
+  MotorBodyType.steel: 'steel',
+  MotorBodyType.aluminum: 'aluminum',
+};
+
+const _$MotorTransmissionEnumMap = {
+  MotorTransmission.notSpecified: 'notSpecified',
+  MotorTransmission.manual: 'manual',
+  MotorTransmission.automatic: 'automatic',
+  MotorTransmission.semiAutomatic: 'semiAutomatic',
+};

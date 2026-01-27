@@ -1,0 +1,110 @@
+{
+  "home": "الرئيسية",
+  "myAds": "اعلاناتي",
+  "account": "الحساب",
+  "name": "الاسم",
+  "dateOfBirth": "تاريخ الميلاد",
+  "gender": "الجنس",
+  "male": "ذكر",
+  "female": "أنثى",
+  "other": "آخر",
+  "phoneNumber": "رقم الهاتف",
+  "language": "اللغة",
+  "save": "حفظ",
+  "search": "بحث...",
+  "filters": "عوامل التصفية",
+  "reset": "إعادة تعيين",
+  "apply": "تطبيق",
+  "searchResult": "نتيجة البحث",
+  "detailsOfSearchResult": "تفاصيل نتيجة البحث",
+  "category": "الفئة",
+  "city": "المدينة",
+  "manufacturer": "الشركة المصنعة",
+  "used": "مستعمل",
+  "fuelType": "نوع الوقود",
+  "priceRange": "نطاق السعر",
+  "availability": "التوفر",
+  "usedKilometers": "الكيلومترات المستخدمة (الحد الأقصى)",
+  "isModified": "هل تم التعديل",
+  "modificationDescription": "وصف التعديل",
+  "color": "اللون",
+  "isRegistered": "هل مسجلة",
+  "carSpecifications": "مواصفات السيارة",
+  "transmission": "ناقل الحركة",
+  "registrationType": "نوع التسجيل",
+  "carBodyType": "نوع جسم السيارة",
+  "driveSystem": "نظام الدفع",
+  "seatsCount": "عدد المقاعد",
+  "doorsCount": "عدد الأبواب",
+  "usageType": "نوع الاستخدام",
+  "motorcycleSpecifications": "مواصفات الدراجة النارية",
+  "suspension": "نظام التعليق",
+  "motorBodyType": "نوع جسم الدراجة النارية",
+  "motorTransmission": "ناقل حركة الدراجة النارية",
+  "truckSpecifications": "مواصفات الشاحنة",
+  "truckBodyType": "نوع جسم الشاحنة",
+  "axisCount": "عدد المحاور",
+  "backstorageLength": "طول التخزين الخلفي",
+  "backstorageHeight": "ارتفاع التخزين الخلفي",
+  "trucksUsageType": "نوع استخدام الشاحنة",
+  "contactSeller": "تواصل مع البائع",
+  "details": "التفاصيل",
+  "manufactureYear": "سنة الصنع",
+  "condition": "الحالة",
+  "newStatus": "جديد",
+  "installment": "تقسيط",
+  "rentDuration": "مدة الإيجار",
+  "yes": "نعم",
+  "no": "لا",
+  "justNow": "الآن",
+  "minutesAgo": "{count,plural, =1{منذ دقيقة واحدة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count,plural, =1{منذ ساعة واحدة} =2{منذ ساعتين} few{منذ {count} ساعات} many{منذ {count} ساعة} other{منذ {count} ساعة}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count,plural, =1{منذ يوم واحد} =2{منذ يومين} few{منذ {count} أيام} many{منذ {count} يوم} other{منذ {count} يوم}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeksAgo": "{count,plural, =1{منذ أسبوع واحد} =2{منذ أسبوعين} few{منذ {count} أسابيع} many{منذ {count} أسبوع} other{منذ {count} أسبوع}}",
+  "@weeksAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthsAgo": "{count,plural, =1{منذ شهر واحد} =2{منذ شهرين} few{منذ {count} أشهر} many{منذ {count} شهر} other{منذ {count} شهر}}",
+  "@monthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearsAgo": "{count,plural, =1{منذ سنة واحدة} =2{منذ سنتين} few{منذ {count} سنوات} many{منذ {count} سنة} other{منذ {count} سنة}}",
+  "@yearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishNewAd": "نشر إعلان جديد",
+  "editAd": "تعديل الإعلان"
+}

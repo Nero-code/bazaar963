@@ -1,0 +1,110 @@
+{
+  "home": "Home",
+  "myAds": "My Ads",
+  "account": "Account",
+  "name": "Name",
+  "dateOfBirth": "Date of Birth",
+  "gender": "Gender",
+  "male": "Male",
+  "female": "Female",
+  "other": "Other",
+  "phoneNumber": "Phone Number",
+  "language": "Language",
+  "save": "Save",
+  "search": "Search...",
+  "filters": "Filters",
+  "reset": "Reset",
+  "apply": "Apply",
+  "searchResult": "Search Result",
+  "detailsOfSearchResult": "Details of the search result",
+  "category": "Category",
+  "city": "City",
+  "manufacturer": "Manufacturer",
+  "used": "Used",
+  "fuelType": "Fuel Type",
+  "priceRange": "Price Range",
+  "availability": "Availability",
+  "usedKilometers": "Used Kilometers (max)",
+  "isModified": "Is Modified",
+  "modificationDescription": "Modification Description",
+  "color": "Color",
+  "isRegistered": "Is Registered",
+  "carSpecifications": "Car Specifications",
+  "transmission": "Transmission",
+  "registrationType": "Registration Type",
+  "carBodyType": "Car Body Type",
+  "driveSystem": "Drive System",
+  "seatsCount": "Seats Count",
+  "doorsCount": "Doors Count",
+  "usageType": "Usage Type",
+  "motorcycleSpecifications": "Motorcycle Specifications",
+  "suspension": "Suspension",
+  "motorBodyType": "Motorcycle Body Type",
+  "motorTransmission": "Motorcycle Transmission",
+  "truckSpecifications": "Truck Specifications",
+  "truckBodyType": "Truck Body Type",
+  "axisCount": "Axis Count",
+  "backstorageLength": "Backstorage Length",
+  "backstorageHeight": "Backstorage Height",
+  "trucksUsageType": "Trucks Usage Type",
+  "contactSeller": "Contact Seller",
+  "details": "Details",
+  "manufactureYear": "Manufacture Year",
+  "condition": "Condition",
+  "newStatus": "New",
+  "installment": "Installment",
+  "rentDuration": "Rent Duration",
+  "yes": "Yes",
+  "no": "No",
+  "justNow": "Just now",
+  "minutesAgo": "{count,plural, =1{{count} minute ago} other{{count} minutes ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count,plural, =1{{count} hour ago} other{{count} hours ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysAgo": "{count,plural, =1{{count} day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weeksAgo": "{count,plural, =1{{count} week ago} other{{count} weeks ago}}",
+  "@weeksAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthsAgo": "{count,plural, =1{{count} month ago} other{{count} months ago}}",
+  "@monthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yearsAgo": "{count,plural, =1{{count} year ago} other{{count} years ago}}",
+  "@yearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "publishNewAd": "Publish New Ad",
+  "editAd": "Edit Ad"
+}
