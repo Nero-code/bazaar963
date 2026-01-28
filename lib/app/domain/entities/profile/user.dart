@@ -1,6 +1,6 @@
-class User {
+class Account {
   final String id;
   final String email;
 
-  const User({required this.id, required this.email});
+  const Account({required this.id, required this.email});
 }

@@ -480,7 +480,7 @@ class _PublishScreenState extends State<PublishScreen> {
     required String Function(T) itemText,
   }) {
     return DropdownButtonFormField<T>(
-      value: selectedValue,
+      initialValue: selectedValue,
       decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
       items: items.map((T item) {
         return DropdownMenuItem<T>(value: item, child: Text(itemText(item)));

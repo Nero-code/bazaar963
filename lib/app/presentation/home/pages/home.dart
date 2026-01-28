@@ -1,6 +1,6 @@
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
-import 'package:bazaar963/app/presentation/router/router.dart';
+import 'package:bazaar963/app/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 

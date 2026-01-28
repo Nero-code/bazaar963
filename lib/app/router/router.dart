@@ -1,10 +1,11 @@
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
+import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
 import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
-import 'package:bazaar963/app/presentation/router/page_not_found_screen.dart';
 import 'package:bazaar963/app/presentation/search/search_screen.dart';
+import 'package:bazaar963/app/router/page_not_found_screen.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +86,7 @@ abstract class AppRouter {
         builder: (context, state) => PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
       ),
       GoRoute(path: AppRoutes.auth, builder: (context, state) => const SizedBox()),
-      GoRoute(path: AppRoutes.favs, builder: (context, state) => const SizedBox()),
+      GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),
       GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchScreen()),
       GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
     ],

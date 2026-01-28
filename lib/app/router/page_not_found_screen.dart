@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/presentation/router/router.dart';
+import 'package:bazaar963/app/router/router.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 

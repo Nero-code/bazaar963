@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/presentation/router/router.dart';
+import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/core/constants/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
