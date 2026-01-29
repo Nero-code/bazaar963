@@ -1,4 +1,5 @@
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
+import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
@@ -16,6 +17,7 @@ abstract class AppRouter {
     initialLocation: AppRoutes.splash,
     errorBuilder: (context, state) => PageNotFoundScreen(path: state.uri),
     routes: [
+      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
       // --- 1. The StatefulShellRoute ---
       // This is the main configuration for your shell navigation.
       StatefulShellRoute.indexedStack(
@@ -88,7 +90,10 @@ abstract class AppRouter {
       GoRoute(path: AppRoutes.auth, builder: (context, state) => const SizedBox()),
       GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),
       GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchScreen()),
-      GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
+      GoRoute(
+        path: AppRoutes.auth,
+        builder: (context, state) => AuthScreen(credentials: state.pathParameters['credential']),
+      ),
     ],
   );
 }

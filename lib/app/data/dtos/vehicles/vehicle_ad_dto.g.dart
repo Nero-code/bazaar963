@@ -8,7 +8,9 @@ part of 'vehicle_ad_dto.dart';
 
 VehicleAdDto _$VehicleAdDtoFromJson(Map<String, dynamic> json) => VehicleAdDto(
   id: (json['id'] as num?)?.toInt(),
-  city: json['city'] == null ? null : CityDto.fromJson(json['city'] as Map<String, dynamic>),
+  city: json['city'] == null
+      ? null
+      : CityDto.fromJson(json['city'] as Map<String, dynamic>),
   manufacturer: json['manufacturer'] == null
       ? null
       : ManufacturerDto.fromJson(json['manufacturer'] as Map<String, dynamic>),
@@ -23,31 +25,39 @@ VehicleAdDto _$VehicleAdDtoFromJson(Map<String, dynamic> json) => VehicleAdDto(
   rentDuration: $enumDecode(_$RentDurationEnumMap, json['rentDuration']),
   usedKilometers: (json['usedKilometers'] as num).toDouble(),
   color: json['color'] as String,
-  carSpecs: json['carSpecs'] == null ? null : CarSpecsDto.fromJson(json['carSpecs'] as Map<String, dynamic>),
-  truckSpecs: json['truckSpecs'] == null ? null : TruckSpecsDto.fromJson(json['truckSpecs'] as Map<String, dynamic>),
-  motorSpecs: json['motorSpecs'] == null ? null : MotorSpecsDto.fromJson(json['motorSpecs'] as Map<String, dynamic>),
+  carSpecs: json['carSpecs'] == null
+      ? null
+      : CarSpecsDto.fromJson(json['carSpecs'] as Map<String, dynamic>),
+  truckSpecs: json['truckSpecs'] == null
+      ? null
+      : TruckSpecsDto.fromJson(json['truckSpecs'] as Map<String, dynamic>),
+  motorSpecs: json['motorSpecs'] == null
+      ? null
+      : MotorSpecsDto.fromJson(json['motorSpecs'] as Map<String, dynamic>),
   isFav: json['isFav'] as bool,
 );
 
-Map<String, dynamic> _$VehicleAdDtoToJson(VehicleAdDto instance) => <String, dynamic>{
-  'id': instance.id,
-  'city': instance.city?.toJson(),
-  'manufacturer': instance.manufacturer?.toJson(),
-  'manufactureYear': instance.manufactureYear,
-  'isUsed': instance.isUsed,
-  'fuelType': _$FuelTypeEnumMap[instance.fuelType]!,
-  'installment': instance.installment,
-  'postDate': instance.postDate.toIso8601String(),
-  'price': instance.price,
-  'category': _$CategoryEnumMap[instance.category]!,
-  'availability': _$AvailabilityEnumMap[instance.availability]!,
-  'rentDuration': _$RentDurationEnumMap[instance.rentDuration]!,
-  'usedKilometers': instance.usedKilometers,
-  'color': instance.color,
-  'carSpecs': instance.carSpecs?.toJson(),
-  'truckSpecs': instance.truckSpecs?.toJson(),
-  'motorSpecs': instance.motorSpecs?.toJson(),
-};
+Map<String, dynamic> _$VehicleAdDtoToJson(VehicleAdDto instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'city': instance.city?.toJson(),
+      'manufacturer': instance.manufacturer?.toJson(),
+      'manufactureYear': instance.manufactureYear,
+      'isUsed': instance.isUsed,
+      'fuelType': _$FuelTypeEnumMap[instance.fuelType]!,
+      'installment': instance.installment,
+      'postDate': instance.postDate.toIso8601String(),
+      'price': instance.price,
+      'category': _$CategoryEnumMap[instance.category]!,
+      'availability': _$AvailabilityEnumMap[instance.availability]!,
+      'rentDuration': _$RentDurationEnumMap[instance.rentDuration]!,
+      'usedKilometers': instance.usedKilometers,
+      'color': instance.color,
+      'carSpecs': instance.carSpecs?.toJson(),
+      'truckSpecs': instance.truckSpecs?.toJson(),
+      'motorSpecs': instance.motorSpecs?.toJson(),
+      'isFav': instance.isFav,
+    };
 
 const _$FuelTypeEnumMap = {
   FuelType.notSpecified: 'notSpecified',

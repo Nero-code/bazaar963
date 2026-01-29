@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/data/sources/ads_remote_source.dart';
+import 'package:bazaar963/app/data/sources/remote/ads_remote_source.dart';
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';

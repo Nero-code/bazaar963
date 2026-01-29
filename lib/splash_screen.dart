@@ -7,7 +7,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
-    Future(() => AppRouter.router.go(AppRoutes.home));
+    Future.delayed(Duration(seconds: 2), () => AppRouter.router.go(AppRoutes.home));
     return Scaffold(
       backgroundColor: Colors.white,
       body: Center(

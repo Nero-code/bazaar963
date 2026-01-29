@@ -33,6 +33,7 @@ Map<String, dynamic> _$MotorSpecsDtoToJson(
 };
 
 const _$SuspensionEnumMap = {
+  Suspension.notSpecified: 'notSpecified',
   Suspension.manual: 'manual',
   Suspension.automatic: 'automatic',
 };

@@ -21,6 +21,7 @@ class Filter {
   final CarSpecs? carSpecs;
   final TruckSpecs? truckSpecs;
   final MotorSpecs? motorSpecs;
+  final bool? isFav;
   const Filter({
     this.searchQuery,
     this.city,
@@ -34,6 +35,7 @@ class Filter {
     this.carSpecs,
     this.truckSpecs,
     this.motorSpecs,
+    this.isFav,
   });
 
   Map<String, dynamic> toJson() => {
@@ -47,6 +49,7 @@ class Filter {
     'category': category,
     'availability': availability,
     'usedKilometers': usedKilometers,
+    'isFav': isFav,
     if (carSpecs != null) ...CarSpecsDto.fromEntity(carSpecs!).toJson(),
     if (truckSpecs != null) ...TruckSpecsDto.fromEntity(truckSpecs!).toJson(),
     if (motorSpecs != null) ...MotorSpecsDto.fromEntity(motorSpecs!).toJson(),
@@ -65,6 +68,7 @@ class Filter {
     CarSpecs? carSpecs,
     TruckSpecs? truckSpecs,
     MotorSpecs? motorSpecs,
+    bool? isFav,
   }) => Filter(
     searchQuery: searchQuery ?? this.searchQuery,
     city: city ?? this.city,
@@ -78,5 +82,6 @@ class Filter {
     carSpecs: carSpecs ?? this.carSpecs,
     truckSpecs: truckSpecs ?? this.truckSpecs,
     motorSpecs: motorSpecs ?? this.motorSpecs,
+    isFav: isFav ?? this.isFav,
   );
 }
