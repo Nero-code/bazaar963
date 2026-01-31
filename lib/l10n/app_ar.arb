@@ -56,6 +56,7 @@
   "rentDuration": "مدة الإيجار",
   "yes": "نعم",
   "no": "لا",
+  "addAd": "إضافة اعلان",
   "justNow": "الآن",
   "minutesAgo": "{count,plural, =1{منذ دقيقة واحدة} =2{منذ دقيقتين} few{منذ {count} دقائق} many{منذ {count} دقيقة} other{منذ {count} دقيقة}}",
   "@minutesAgo": {
@@ -109,5 +110,9 @@
   "editAd": "تعديل الإعلان",
   "favs": "المفضلة",
   "login": "تسجيل الدخول",
-  "loginBtn": "تسجيل الدخول"
+  "loginBtn": "تسجيل الدخول",
+  "loginToUnlock": "سجل الدخول للاستمتاع بتجربة التطبيق الكاملة!",
+  "modified": "معدل",
+  "notModified": "غير معدل",
+  "notSpecified": "غير محدد"
 }

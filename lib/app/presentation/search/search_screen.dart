@@ -1,9 +1,9 @@
-import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/city.dart';
-import 'package:bazaar963/app/domain/entities/ads/filter.dart';
 import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
-import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
-import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
+import 'package:bazaar963/app/domain/entities/filters/car_specs_filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/motor_specs_filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/truck_specs_filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/presentation/search/widgets/price_range_filter.dart';
@@ -52,7 +52,6 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         actions: [
@@ -116,7 +115,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 _buildCategoryFilter(rtl, setState),
                 _buildCityFilter(rtl, setState),
                 _buildManufacturerFilter(rtl, setState),
-                _buildUsedFilter(setState),
+                _buildUsedFilter(setState, l10n),
                 _buildFuelTypeFilter(rtl, setState),
                 PriceRangeFilter(
                   l10n: l10n,
@@ -127,9 +126,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 ),
                 _buildAvailabilityFilter(rtl, setState),
                 _buildUsedKilometersFilter(setState),
-                if (_filter.category == Category.passenger) _buildCarSpecsFilters(rtl, setState),
-                if (_filter.category == Category.trucks) _buildTruckSpecsFilters(rtl, setState),
-                if (_filter.category == Category.motorcycles) _buildMotorSpecsFilters(rtl, setState),
+                if (_filter.category == Category.passenger) _buildCarSpecsFilters(rtl, setState, l10n),
+                if (_filter.category == Category.trucks) _buildTruckSpecsFilters(rtl, setState, l10n),
+                if (_filter.category == Category.motorcycles) _buildMotorSpecsFilters(rtl, setState, l10n),
                 const SizedBox(height: 150),
               ],
             ),
@@ -175,12 +174,7 @@ class _SearchScreenState extends State<SearchScreen> {
       items: Category.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
       onChanged: (value) {
         setState(() {
-          _filter = _filter.copyWith(
-            category: value,
-            carSpecs: CarSpecs.noSpecs(),
-            motorSpecs: MotorSpecs.noSpecs(),
-            truckSpecs: TruckSpecs.noSpecs(),
-          );
+          _filter = _filter.copyWith(category: value, carSpecs: null, motorSpecs: null, truckSpecs: null);
         });
       },
     );
@@ -219,11 +213,15 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildUsedFilter(StateSetter setState) {
-    final l10n = AppLocalizations.of(context)!;
-    return SwitchListTile(
-      title: Text(l10n.used),
-      value: _filter.isUsed ?? false,
+  Widget _buildUsedFilter(StateSetter setState, AppLocalizations l10n) {
+    return DropdownButtonFormField<bool?>(
+      initialValue: _filter.isUsed,
+      decoration: InputDecoration(labelText: l10n.used),
+      items: [
+        DropdownMenuItem(value: null, child: Text(l10n.notSpecified)),
+        DropdownMenuItem(value: true, child: Text(l10n.used)),
+        DropdownMenuItem(value: false, child: Text(l10n.newStatus)),
+      ],
       onChanged: (value) {
         setState(() {
           _filter = _filter.copyWith(isUsed: value);
@@ -272,9 +270,8 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildCarSpecsFilters(bool rtl, StateSetter setState) {
-    final l10n = AppLocalizations.of(context)!;
-    CarSpecs carSpecs = _filter.carSpecs ?? CarSpecs.noSpecs();
+  Widget _buildCarSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
+    CarSpecsFilter carSpecs = _filter.carSpecs ?? CarSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,16 +320,21 @@ class _SearchScreenState extends State<SearchScreen> {
             });
           },
         ),
-        SwitchListTile(
-          title: Text(l10n.isModified),
-          value: carSpecs.isModified,
+        DropdownButtonFormField<bool?>(
+          initialValue: carSpecs.isModified,
+          decoration: InputDecoration(labelText: l10n.isModified),
+          items: [
+            DropdownMenuItem(value: null, child: Text(l10n.notSpecified)),
+            DropdownMenuItem(value: true, child: Text(l10n.modified)),
+            DropdownMenuItem(value: false, child: Text(l10n.notModified)),
+          ],
           onChanged: (value) {
             setState(() {
               _filter = _filter.copyWith(carSpecs: carSpecs.copyWith(isModified: value));
             });
           },
         ),
-        if (carSpecs.isModified)
+        if (_filter.carSpecs?.isModified == true)
           TextFormField(
             initialValue: carSpecs.modificationDescription,
             decoration: InputDecoration(labelText: l10n.modificationDescription),
@@ -370,9 +372,8 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildMotorSpecsFilters(bool rtl, StateSetter setState) {
-    final l10n = AppLocalizations.of(context)!;
-    MotorSpecs motorSpecs = _filter.motorSpecs ?? MotorSpecs.noSpecs();
+  Widget _buildMotorSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
+    MotorSpecsFilter motorSpecs = _filter.motorSpecs ?? MotorSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -389,54 +390,21 @@ class _SearchScreenState extends State<SearchScreen> {
             });
           },
         ),
-        SwitchListTile(
-          title: Text(l10n.isRegistered),
-          value: motorSpecs.isRegistered,
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(isRegistered: value));
-            });
-          },
-        ),
-        TextFormField(
-          initialValue: motorSpecs.color,
-          decoration: InputDecoration(labelText: l10n.color),
-          onChanged: (value) {
-            _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(color: value));
-          },
-        ),
-        DropdownButtonFormField<MotorBodyType>(
-          initialValue: motorSpecs.motorBodyType,
-          decoration: InputDecoration(labelText: l10n.motorBodyType),
-          items: MotorBodyType.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(motorBodyType: value));
-            });
-          },
-        ),
-        DropdownButtonFormField<MotorTransmission>(
-          initialValue: motorSpecs.motorTransmission,
-          decoration: InputDecoration(labelText: l10n.motorTransmission),
-          items: MotorTransmission.values
-              .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en)))
-              .toList(),
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(motorTransmission: value));
-            });
-          },
-        ),
-        SwitchListTile(
-          title: Text(l10n.isModified),
-          value: motorSpecs.isModified,
+        DropdownButtonFormField<bool?>(
+          initialValue: motorSpecs.isModified,
+          decoration: InputDecoration(labelText: l10n.isModified),
+          items: [
+            DropdownMenuItem(value: null, child: Text(l10n.notSpecified)),
+            DropdownMenuItem(value: true, child: Text(l10n.modified)),
+            DropdownMenuItem(value: false, child: Text(l10n.notModified)),
+          ],
           onChanged: (value) {
             setState(() {
               _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(isModified: value));
             });
           },
         ),
-        if (motorSpecs.isModified)
+        if (_filter.motorSpecs?.isModified == true)
           TextFormField(
             initialValue: motorSpecs.modDescription,
             decoration: InputDecoration(labelText: l10n.modificationDescription),
@@ -448,55 +416,14 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildTruckSpecsFilters(bool rtl, StateSetter setState) {
-    final l10n = AppLocalizations.of(context)!;
-    TruckSpecs truckSpecs = _filter.truckSpecs ?? TruckSpecs.noSpecs();
+  Widget _buildTruckSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
+    TruckSpecsFilter truckSpecs = _filter.truckSpecs ?? TruckSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(),
         Text(l10n.truckSpecifications, style: Theme.of(context).textTheme.titleMedium),
-        TextFormField(
-          initialValue: truckSpecs.axisCount.toString(),
-          decoration: InputDecoration(labelText: l10n.axisCount),
-          keyboardType: TextInputType.number,
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(axisCount: int.tryParse(value)));
-            });
-          },
-        ),
-        TextFormField(
-          initialValue: truckSpecs.backstorageLength.toString(),
-          decoration: InputDecoration(labelText: l10n.backstorageLength),
-          keyboardType: TextInputType.number,
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(backstorageLength: double.tryParse(value)));
-            });
-          },
-        ),
-        TextFormField(
-          initialValue: truckSpecs.backstorageHeight.toString(),
-          decoration: InputDecoration(labelText: l10n.backstorageHeight),
-          keyboardType: TextInputType.number,
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(backstorageHeight: double.tryParse(value)));
-            });
-          },
-        ),
-        DropdownButtonFormField<TrucksUsageType>(
-          initialValue: truckSpecs.trucksUsageType,
-          decoration: InputDecoration(labelText: l10n.trucksUsageType),
-          items: TrucksUsageType.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
-          onChanged: (value) {
-            setState(() {
-              _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(trucksUsageType: value));
-            });
-          },
-        ),
         DropdownButtonFormField<TruckBodyType>(
           initialValue: truckSpecs.truckBodyType,
           decoration: InputDecoration(labelText: l10n.truckBodyType),

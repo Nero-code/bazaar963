@@ -180,6 +180,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no => 'No';
 
   @override
+  String get addAd => 'Post an Ad';
+
+  @override
   String get justNow => 'Just now';
 
   @override
@@ -262,4 +265,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginBtn => 'Login';
+
+  @override
+  String get loginToUnlock => 'Login to unlock full app experience!';
+
+  @override
+  String get modified => 'Modified';
+
+  @override
+  String get notModified => 'Not Modified';
+
+  @override
+  String get notSpecified => 'Not Specified';
 }

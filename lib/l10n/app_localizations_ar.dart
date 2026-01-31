@@ -180,6 +180,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get no => 'لا';
 
   @override
+  String get addAd => 'إضافة اعلان';
+
+  @override
   String get justNow => 'الآن';
 
   @override
@@ -280,4 +283,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginBtn => 'تسجيل الدخول';
+
+  @override
+  String get loginToUnlock => 'سجل الدخول للاستمتاع بتجربة التطبيق الكاملة!';
+
+  @override
+  String get modified => 'معدل';
+
+  @override
+  String get notModified => 'غير معدل';
+
+  @override
+  String get notSpecified => 'غير محدد';
 }

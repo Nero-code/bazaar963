@@ -1,5 +1,5 @@
-import 'package:bazaar963/app/domain/entities/ads/filter.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:dartz/dartz.dart';

@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/ads/filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
@@ -30,7 +30,11 @@ abstract class AppRouter {
             body: navigationShell,
             floatingActionButtonLocation: .startFloat,
             floatingActionButton: navigationShell.currentIndex == 0
-                ? FloatingActionButton(onPressed: () => context.push(AppRoutes.editMyAds()), child: Icon(Icons.add))
+                ? FloatingActionButton.extended(
+                    onPressed: () => context.push(AppRoutes.editMyAds()),
+                    label: Text(locale.addAd, style: TextStyle(fontWeight: .bold)),
+                    icon: Icon(Icons.add),
+                  )
                 : null,
             bottomNavigationBar: NavigationBar(
               selectedIndex: navigationShell.currentIndex,

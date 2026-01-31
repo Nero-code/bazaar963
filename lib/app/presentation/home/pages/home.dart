@@ -52,30 +52,43 @@ class _HomePageState extends State<HomePage> {
               ),
             ],
           ),
+          bottom: true
+              ? PreferredSize(
+                  preferredSize: Size(screen.width, 30),
+                  child: Material(
+                    color: Colors.amber.shade100,
+                    child: InkWell(
+                      onTap: () => context.push(AppRoutes.auth),
+                      child: Padding(
+                        padding: const EdgeInsets.all(5.0),
+                        child: Row(
+                          mainAxisAlignment: .spaceEvenly,
+                          spacing: 5,
+                          children: [Icon(Icons.arrow_back), Text(l10n.loginToUnlock)],
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : null,
         ),
-        SliverToBoxAdapter(
-          child: ElevatedButton(
-            onPressed: () =>
-                context.push(AppRoutes.authQueryParams({'email': "Email.is.yoyo@gmail.com", 'code': '123456'})),
-            child: Text('asdf'),
-          ),
-        ),
+
         SliverToBoxAdapter(
           child: Builder(
             builder: (context) {
-              // timer?.cancel();
-              // timer = Timer.periodic(Duration(seconds: 1), (timer) {
-              //   controller.animateTo(
-              //     MediaQuery.sizeOf(context).width * currentIndex,
-              //     duration: Duration(milliseconds: 500),
-              //     curve: Curves.ease,
-              //   );
-              //   if (currentIndex == 2) {
-              //     currentIndex = 0;
-              //     return;
-              //   }
-              //   currentIndex++;
-              // });
+              timer?.cancel();
+              timer = Timer.periodic(Duration(seconds: 3), (timer) {
+                controller.animateTo(
+                  MediaQuery.sizeOf(context).width * currentIndex,
+                  duration: Duration(milliseconds: 500),
+                  curve: Curves.ease,
+                );
+                if (currentIndex == 4) {
+                  currentIndex = 0;
+                  return;
+                }
+                currentIndex++;
+              });
               return SizedBox(
                 width: screen.width,
                 height: 100,
@@ -92,7 +105,7 @@ class _HomePageState extends State<HomePage> {
                         child: Center(child: Icon(Icons.eighteen_mp)),
                       ),
                     ),
-                  ].expand((e) => [e, e, e]).toList(),
+                  ].expand((e) => [e, e, e, e, e]).toList(),
                 ),
               );
             },

@@ -56,6 +56,7 @@
   "rentDuration": "Rent Duration",
   "yes": "Yes",
   "no": "No",
+  "addAd": "Post an Ad",
   "justNow": "Just now",
   "minutesAgo": "{count,plural, =1{{count} minute ago} other{{count} minutes ago}}",
   "@minutesAgo": {
@@ -109,5 +110,9 @@
   "editAd": "Edit Ad",
   "favs": "Favorites",
   "login": "Login",
-  "loginBtn": "Login"
+  "loginBtn": "Login",
+  "loginToUnlock": "Login to unlock full app experience!",
+  "modified": "Modified",
+  "notModified": "Not Modified",
+  "notSpecified": "Not Specified"
 }

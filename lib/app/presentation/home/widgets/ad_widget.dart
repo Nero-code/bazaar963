@@ -23,7 +23,7 @@ class AdWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                'Ad title here',
+                'اسم المركبة',
                 maxLines: 1,
                 overflow: .ellipsis,
                 style: TextStyle(fontWeight: .bold),

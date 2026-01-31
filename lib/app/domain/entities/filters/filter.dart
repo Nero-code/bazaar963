@@ -1,11 +1,8 @@
-import 'package:bazaar963/app/data/dtos/vehicles/car_specs_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/motor_specs_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/truck_specs_dto.dart';
-import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/city.dart';
 import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
-import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
-import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
+import 'package:bazaar963/app/domain/entities/filters/car_specs_filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/motor_specs_filter.dart';
+import 'package:bazaar963/app/domain/entities/filters/truck_specs_filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 
 class Filter {
@@ -18,9 +15,9 @@ class Filter {
   final Category? category;
   final Availability? availability;
   final double? usedKilometers;
-  final CarSpecs? carSpecs;
-  final TruckSpecs? truckSpecs;
-  final MotorSpecs? motorSpecs;
+  final CarSpecsFilter? carSpecs;
+  final TruckSpecsFilter? truckSpecs;
+  final MotorSpecsFilter? motorSpecs;
   final bool? isFav;
   const Filter({
     this.searchQuery,
@@ -50,9 +47,9 @@ class Filter {
     'availability': availability,
     'usedKilometers': usedKilometers,
     'isFav': isFav,
-    if (carSpecs != null) ...CarSpecsDto.fromEntity(carSpecs!).toJson(),
-    if (truckSpecs != null) ...TruckSpecsDto.fromEntity(truckSpecs!).toJson(),
-    if (motorSpecs != null) ...MotorSpecsDto.fromEntity(motorSpecs!).toJson(),
+    ...?carSpecs?.toJson(),
+    ...?truckSpecs?.toJson(),
+    ...?motorSpecs?.toJson(),
   }..removeWhere((key, value) => value == null);
 
   Filter copyWith({
@@ -65,9 +62,9 @@ class Filter {
     Category? category,
     Availability? availability,
     double? usedKilometers,
-    CarSpecs? carSpecs,
-    TruckSpecs? truckSpecs,
-    MotorSpecs? motorSpecs,
+    CarSpecsFilter? carSpecs,
+    TruckSpecsFilter? truckSpecs,
+    MotorSpecsFilter? motorSpecs,
     bool? isFav,
   }) => Filter(
     searchQuery: searchQuery ?? this.searchQuery,

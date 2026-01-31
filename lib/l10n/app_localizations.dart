@@ -440,6 +440,12 @@ abstract class AppLocalizations {
   /// **'No'**
   String get no;
 
+  /// No description provided for @addAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Post an Ad'**
+  String get addAd;
+
   /// No description provided for @justNow.
   ///
   /// In en, this message translates to:
@@ -511,6 +517,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Login'**
   String get loginBtn;
+
+  /// No description provided for @loginToUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Login to unlock full app experience!'**
+  String get loginToUnlock;
+
+  /// No description provided for @modified.
+  ///
+  /// In en, this message translates to:
+  /// **'Modified'**
+  String get modified;
+
+  /// No description provided for @notModified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Modified'**
+  String get notModified;
+
+  /// No description provided for @notSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Specified'**
+  String get notSpecified;
 }
 
 class _AppLocalizationsDelegate

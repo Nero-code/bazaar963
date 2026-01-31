@@ -1,3 +1,4 @@
+import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/core/constants/app_images.dart';
 import 'package:flutter/material.dart';
@@ -8,28 +9,34 @@ class PublishRequestWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: () => context.push(AppRoutes.editMyAds(id: '5')),
         child: Container(
           height: 120,
           margin: EdgeInsets.all(8),
 
-          decoration: BoxDecoration(color: Colors.grey.shade100),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade100,
+            border: .all(width: .5, color: Colors.grey),
+            borderRadius: .circular(10),
+          ),
           child: Row(
             children: [
               Expanded(
                 flex: 3,
                 child: Column(
                   children: [
-                    Text('Title'),
+                    Text('اسم المركبة'),
                     Expanded(
                       child: Container(
                         width: MediaQuery.sizeOf(context).width,
                         padding: EdgeInsets.all(8),
                         margin: EdgeInsets.all(8),
                         decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Colors.grey.shade200),
-                        child: Text('status message...', textAlign: TextAlign.center),
+                        child: Text('سيتم عرض رسائل التنبيه هنا...', textAlign: TextAlign.center),
                       ),
                     ),
                   ],
@@ -45,11 +52,11 @@ class PublishRequestWidget extends StatelessWidget {
                       end: 0,
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
-                          color: Colors.grey.withAlpha(50),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Colors.grey.shade200),
+                        child: Text(
+                          rtl ? PubStatus.pending.ar : PubStatus.pending.en,
+                          style: TextStyle(fontSize: 10, fontWeight: .bold),
                         ),
-                        child: Text('status'),
                       ),
                     ),
                   ],
