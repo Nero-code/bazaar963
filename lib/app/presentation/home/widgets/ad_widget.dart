@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class AdWidget extends StatelessWidget {
@@ -20,7 +19,7 @@ class AdWidget extends StatelessWidget {
                 aspectRatio: 17 / 10, // 1.696078431
                 child: ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
-                  child: CachedNetworkImage(imageUrl: 'https://placehold.co/600x400.png'),
+                  child: Image.network('https://placehold.co/170x100.png'),
                 ),
               ),
               Text(

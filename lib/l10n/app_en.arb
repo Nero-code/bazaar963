@@ -106,5 +106,6 @@
     }
   },
   "publishNewAd": "Publish New Ad",
-  "editAd": "Edit Ad"
+  "editAd": "Edit Ad",
+  "favs": "Favorites"
 }

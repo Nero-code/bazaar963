@@ -1,23 +1,42 @@
+import 'dart:async';
+
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/router/router.dart';
+import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
   final spacing = 10.0;
+  final controller = ScrollController();
+  Timer? timer;
+  int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final l10n = AppLocalizations.of(context)!;
     return CustomScrollView(
       slivers: [
         SliverAppBar(
           pinned: true,
           title: Row(
             children: [
-              IconButton(onPressed: () {}, icon: Icon(Icons.favorite)),
+              IconButton(
+                onPressed: () {
+                  context.push(AppRoutes.favs);
+                },
+                icon: Icon(Icons.favorite),
+              ),
               Expanded(
                 child: Material(
                   child: InkWell(
@@ -26,7 +45,7 @@ class HomePage extends StatelessWidget {
                     child: Container(
                       padding: .all(5),
                       decoration: BoxDecoration(border: .all(width: .5), borderRadius: .circular(5)),
-                      child: Row(spacing: spacing, children: [Icon(Icons.search), Text('Search')]),
+                      child: Row(spacing: spacing, children: [Icon(Icons.search), Text(l10n.search)]),
                     ),
                   ),
                 ),
@@ -35,23 +54,41 @@ class HomePage extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(
-          child: SizedBox(
-            width: screen.width,
-            height: 100,
-            child: ListView(
-              scrollDirection: .horizontal,
-              physics: PageScrollPhysics(),
-              children: [
-                SizedBox(
-                  width: screen.width,
-                  child: Container(
-                    margin: .all(5),
-                    decoration: BoxDecoration(border: .all(width: .5), borderRadius: .circular(10)),
-                    child: Center(child: Icon(Icons.eighteen_mp)),
-                  ),
+          child: Builder(
+            builder: (context) {
+              timer?.cancel();
+              timer = Timer.periodic(Duration(seconds: 1), (timer) {
+                controller.animateTo(
+                  MediaQuery.sizeOf(context).width * currentIndex,
+                  duration: Duration(milliseconds: 500),
+                  curve: Curves.ease,
+                );
+                if (currentIndex == 2) {
+                  currentIndex = 0;
+                  return;
+                }
+                currentIndex++;
+              });
+              return SizedBox(
+                width: screen.width,
+                height: 100,
+                child: ListView(
+                  controller: controller,
+                  scrollDirection: .horizontal,
+                  physics: PageScrollPhysics(),
+                  children: [
+                    SizedBox(
+                      width: screen.width,
+                      child: Container(
+                        margin: .all(5),
+                        decoration: BoxDecoration(border: .all(width: .5), borderRadius: .circular(10)),
+                        child: Center(child: Icon(Icons.eighteen_mp)),
+                      ),
+                    ),
+                  ].expand((e) => [e, e, e]).toList(),
                 ),
-              ].expand((e) => [e, e, e]).toList(),
-            ),
+              );
+            },
           ),
         ),
         SliverToBoxAdapter(
@@ -60,7 +97,9 @@ class HomePage extends StatelessWidget {
             mainAxisAlignment: .spaceEvenly,
             children: [
               InkWell(
-                onTap: () {}, // Navigate to search screen and apply [Motors] filter.
+                onTap: () {
+                  context.push('${AppRoutes.search}?category=${Category.motorcycles.name}');
+                }, // Navigate to search screen and apply [Motors] filter.
                 borderRadius: BorderRadius.circular(5),
                 child: Ink(
                   padding: .all(8),
@@ -77,7 +116,9 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () {}, // Navigate to search screen and apply [Motors] filter.
+                onTap: () {
+                  context.push('${AppRoutes.search}?category=${Category.trucks.name}');
+                }, // Navigate to search screen and apply [Motors] filter.
                 borderRadius: BorderRadius.circular(5),
                 child: Ink(
                   padding: .all(8),
@@ -94,7 +135,9 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () {}, // Navigate to search screen and apply [Motors] filter.
+                onTap: () {
+                  context.push('${AppRoutes.search}?category=${Category.passenger.name}');
+                }, // Navigate to search screen and apply [Motors] filter.
                 borderRadius: BorderRadius.circular(5),
                 child: Ink(
                   padding: .all(8),

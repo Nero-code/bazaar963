@@ -493,6 +493,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Ad'**
   String get editAd;
+
+  /// No description provided for @favs.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favs;
 }
 
 class _AppLocalizationsDelegate

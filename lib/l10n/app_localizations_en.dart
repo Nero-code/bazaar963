@@ -253,4 +253,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editAd => 'Edit Ad';
+
+  @override
+  String get favs => 'Favorites';
 }

@@ -5,6 +5,7 @@ import 'package:bazaar963/app/domain/entities/vehicles/manufacturer.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/truck_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/presentation/search/widgets/price_range_filter.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -19,8 +20,9 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  late Filter _filter;
   final _searchController = TextEditingController();
+  late Filter _filter;
+  final spacing = 10.0;
 
   // Dummy data for cities and manufacturers
   final List<City> _cities = [
@@ -74,14 +76,19 @@ class _SearchScreenState extends State<SearchScreen> {
           },
         ),
       ),
-      body: ListView.builder(
-        itemCount: 20, // Replace with actual search result count
-        itemBuilder: (context, index) {
-          return Card(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: ListTile(title: Text('${l10n.searchResult} $index'), subtitle: Text(l10n.detailsOfSearchResult)),
-          );
-        },
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: spacing),
+        child: GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 43 / 50, // 81.99%
+            mainAxisSpacing: spacing,
+            crossAxisSpacing: spacing,
+          ),
+          itemBuilder: (context, index) {
+            return AdWidget(onTap: () {});
+          },
+        ),
       ),
     );
   }

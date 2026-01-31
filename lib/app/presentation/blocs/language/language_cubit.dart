@@ -14,8 +14,8 @@ class LanguageCubit extends Cubit<LanguageState> {
     : _sharedPreferences = sharedPreferences,
       super(LanguageState.current(locale: Locale(sharedPreferences.getString('language') ?? 'ar')));
 
-  void changeLanguage(Locale locale) {
-    _sharedPreferences.setString('language', locale.languageCode);
+  void changeLanguage(Locale locale) async {
+    await _sharedPreferences.setString('language', locale.languageCode);
     emit(LanguageState.current(locale: locale));
   }
 }

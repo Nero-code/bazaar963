@@ -1,3 +1,5 @@
+import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
+import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
@@ -89,7 +91,16 @@ abstract class AppRouter {
       ),
       GoRoute(path: AppRoutes.auth, builder: (context, state) => const SizedBox()),
       GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),
-      GoRoute(path: AppRoutes.search, builder: (context, state) => const SearchScreen()),
+      GoRoute(
+        path: AppRoutes.search,
+        builder: (context, state) {
+          final filter = state.uri.queryParameters['category'];
+          Filter? f = Filter(
+            category: Category.values.firstWhere((e) => e.name == filter, orElse: () => Category.notSpecified),
+          );
+          return SearchScreen(filter: f);
+        },
+      ),
       GoRoute(
         path: AppRoutes.auth,
         builder: (context, state) => AuthScreen(credentials: state.pathParameters['credential']),

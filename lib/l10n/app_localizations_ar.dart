@@ -271,4 +271,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editAd => 'تعديل الإعلان';
+
+  @override
+  String get favs => 'المفضلة';
 }

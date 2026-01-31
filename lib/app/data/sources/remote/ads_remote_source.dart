@@ -1,6 +1,6 @@
 import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
-import 'package:bazaar963/app/services/client_helper.dart';
+import 'package:bazaar963/app/services/dio_client_helper.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 
 abstract class AdsRemoteSource {
@@ -11,7 +11,7 @@ abstract class AdsRemoteSource {
 
 class AdsRemoteSourceImpl implements AdsRemoteSource {
   const AdsRemoteSourceImpl(this._client);
-  final ClientHelper _client;
+  final DioClientHelper _client;
 
   @override
   Future<List<VehicleAdDto>> getAds({required int page, Filter? filter}) async {

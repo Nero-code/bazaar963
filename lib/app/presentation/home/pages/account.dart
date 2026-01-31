@@ -1,5 +1,7 @@
+import 'package:bazaar963/app/presentation/blocs/language/language_cubit.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AccountPage extends StatelessWidget {
   const AccountPage({super.key});
@@ -52,13 +54,20 @@ class AccountPage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
+                initialValue: context.read<LanguageCubit>().state.locale.languageCode == 'ar' ? 'العربية' : 'English',
                 decoration: InputDecoration(
                   labelText: l10n.language,
                   border: const OutlineInputBorder(),
                   prefixIcon: Icon(Icons.language),
                 ),
                 items: ['English', 'العربية'].map((lang) => DropdownMenuItem(value: lang, child: Text(lang))).toList(),
-                onChanged: (value) {},
+                onChanged: (value) {
+                  if (value == 'English') {
+                    context.read<LanguageCubit>().changeLanguage(Locale('en'));
+                  } else {
+                    context.read<LanguageCubit>().changeLanguage(Locale('ar'));
+                  }
+                },
               ),
               const SizedBox(height: 24),
               ElevatedButton.icon(onPressed: () {}, label: Text(l10n.save), icon: const Icon(Icons.done)),

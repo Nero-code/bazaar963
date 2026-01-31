@@ -8,9 +8,9 @@ plugins {
 android {
     namespace = "com.trioverse.bazaar963"
     compileSdk = flutter.compileSdkVersion
-//    ndkVersion = "27.0.12077973"
+    ndkVersion = "27.0.12077973"
 //    ndkPath = "/home/posiden/Android/Sdk/ndk/27.0.12077973"
-    ndkVersion = "28.2.13676358"
+//    ndkVersion = "28.2.13676358"
 //    ndkPath = "/home/posiden/Android/Sdk/ndk/28.2.13676358"
 
     compileOptions {
