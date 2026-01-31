@@ -1,0 +1,660 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'ads_bloc.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$AdsEvent {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdsEvent);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AdsEvent()';
+}
+
+
+}
+
+/// @nodoc
+class $AdsEventCopyWith<$Res>  {
+$AdsEventCopyWith(AdsEvent _, $Res Function(AdsEvent) __);
+}
+
+
+/// Adds pattern-matching-related methods to [AdsEvent].
+extension AdsEventPatterns on AdsEvent {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _LoadFirstPage value)?  loadFirstPage,TResult Function( _LoadMorePages value)?  loadMorePages,TResult Function( _Like value)?  like,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LoadFirstPage() when loadFirstPage != null:
+return loadFirstPage(_that);case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that);case _Like() when like != null:
+return like(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _LoadFirstPage value)  loadFirstPage,required TResult Function( _LoadMorePages value)  loadMorePages,required TResult Function( _Like value)  like,}){
+final _that = this;
+switch (_that) {
+case _LoadFirstPage():
+return loadFirstPage(_that);case _LoadMorePages():
+return loadMorePages(_that);case _Like():
+return like(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _LoadFirstPage value)?  loadFirstPage,TResult? Function( _LoadMorePages value)?  loadMorePages,TResult? Function( _Like value)?  like,}){
+final _that = this;
+switch (_that) {
+case _LoadFirstPage() when loadFirstPage != null:
+return loadFirstPage(_that);case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that);case _Like() when like != null:
+return like(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loadFirstPage,TResult Function( int page,  Filter? filter)?  loadMorePages,TResult Function( String adId)?  like,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LoadFirstPage() when loadFirstPage != null:
+return loadFirstPage();case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that.page,_that.filter);case _Like() when like != null:
+return like(_that.adId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loadFirstPage,required TResult Function( int page,  Filter? filter)  loadMorePages,required TResult Function( String adId)  like,}) {final _that = this;
+switch (_that) {
+case _LoadFirstPage():
+return loadFirstPage();case _LoadMorePages():
+return loadMorePages(_that.page,_that.filter);case _Like():
+return like(_that.adId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loadFirstPage,TResult? Function( int page,  Filter? filter)?  loadMorePages,TResult? Function( String adId)?  like,}) {final _that = this;
+switch (_that) {
+case _LoadFirstPage() when loadFirstPage != null:
+return loadFirstPage();case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that.page,_that.filter);case _Like() when like != null:
+return like(_that.adId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _LoadFirstPage implements AdsEvent {
+  const _LoadFirstPage();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadFirstPage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'AdsEvent.loadFirstPage()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _LoadMorePages implements AdsEvent {
+  const _LoadMorePages({required this.page, this.filter});
+  
+
+ final  int page;
+ final  Filter? filter;
+
+/// Create a copy of AdsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LoadMorePagesCopyWith<_LoadMorePages> get copyWith => __$LoadMorePagesCopyWithImpl<_LoadMorePages>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadMorePages&&(identical(other.page, page) || other.page == page)&&(identical(other.filter, filter) || other.filter == filter));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,page,filter);
+
+@override
+String toString() {
+  return 'AdsEvent.loadMorePages(page: $page, filter: $filter)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LoadMorePagesCopyWith<$Res> implements $AdsEventCopyWith<$Res> {
+  factory _$LoadMorePagesCopyWith(_LoadMorePages value, $Res Function(_LoadMorePages) _then) = __$LoadMorePagesCopyWithImpl;
+@useResult
+$Res call({
+ int page, Filter? filter
+});
+
+
+
+
+}
+/// @nodoc
+class __$LoadMorePagesCopyWithImpl<$Res>
+    implements _$LoadMorePagesCopyWith<$Res> {
+  __$LoadMorePagesCopyWithImpl(this._self, this._then);
+
+  final _LoadMorePages _self;
+  final $Res Function(_LoadMorePages) _then;
+
+/// Create a copy of AdsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? page = null,Object? filter = freezed,}) {
+  return _then(_LoadMorePages(
+page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,filter: freezed == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
+as Filter?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _Like implements AdsEvent {
+  const _Like({required this.adId});
+  
+
+ final  String adId;
+
+/// Create a copy of AdsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LikeCopyWith<_Like> get copyWith => __$LikeCopyWithImpl<_Like>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Like&&(identical(other.adId, adId) || other.adId == adId));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,adId);
+
+@override
+String toString() {
+  return 'AdsEvent.like(adId: $adId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LikeCopyWith<$Res> implements $AdsEventCopyWith<$Res> {
+  factory _$LikeCopyWith(_Like value, $Res Function(_Like) _then) = __$LikeCopyWithImpl;
+@useResult
+$Res call({
+ String adId
+});
+
+
+
+
+}
+/// @nodoc
+class __$LikeCopyWithImpl<$Res>
+    implements _$LikeCopyWith<$Res> {
+  __$LikeCopyWithImpl(this._self, this._then);
+
+  final _Like _self;
+  final $Res Function(_Like) _then;
+
+/// Create a copy of AdsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? adId = null,}) {
+  return _then(_Like(
+adId: null == adId ? _self.adId : adId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+mixin _$AdsState {
+
+ AdsStatus get status; List<VehicleAd> get ads; Set<String> get favIds; bool get hasReachedMax; int get currentPage; AdsFailure? get failure;
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AdsStateCopyWith<AdsState> get copyWith => _$AdsStateCopyWithImpl<AdsState>(this as AdsState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.ads, ads)&&const DeepCollectionEquality().equals(other.favIds, favIds)&&(identical(other.hasReachedMax, hasReachedMax) || other.hasReachedMax == hasReachedMax)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(ads),const DeepCollectionEquality().hash(favIds),hasReachedMax,currentPage,failure);
+
+@override
+String toString() {
+  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, hasReachedMax: $hasReachedMax, currentPage: $currentPage, failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AdsStateCopyWith<$Res>  {
+  factory $AdsStateCopyWith(AdsState value, $Res Function(AdsState) _then) = _$AdsStateCopyWithImpl;
+@useResult
+$Res call({
+ AdsStatus status, List<VehicleAd> ads, Set<String> favIds, bool hasReachedMax, int currentPage, AdsFailure? failure
+});
+
+
+$AdsFailureCopyWith<$Res>? get failure;
+
+}
+/// @nodoc
+class _$AdsStateCopyWithImpl<$Res>
+    implements $AdsStateCopyWith<$Res> {
+  _$AdsStateCopyWithImpl(this._self, this._then);
+
+  final AdsState _self;
+  final $Res Function(AdsState) _then;
+
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? hasReachedMax = null,Object? currentPage = null,Object? failure = freezed,}) {
+  return _then(_self.copyWith(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AdsStatus,ads: null == ads ? _self.ads : ads // ignore: cast_nullable_to_non_nullable
+as List<VehicleAd>,favIds: null == favIds ? _self.favIds : favIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,hasReachedMax: null == hasReachedMax ? _self.hasReachedMax : hasReachedMax // ignore: cast_nullable_to_non_nullable
+as bool,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
+as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AdsFailure?,
+  ));
+}
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AdsFailureCopyWith<$Res>? get failure {
+    if (_self.failure == null) {
+    return null;
+  }
+
+  return $AdsFailureCopyWith<$Res>(_self.failure!, (value) {
+    return _then(_self.copyWith(failure: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AdsState].
+extension AdsStatePatterns on AdsState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AdsState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AdsState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AdsState value)  $default,){
+final _that = this;
+switch (_that) {
+case _AdsState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AdsState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AdsState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  bool hasReachedMax,  int currentPage,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AdsState() when $default != null:
+return $default(_that.status,_that.ads,_that.favIds,_that.hasReachedMax,_that.currentPage,_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  bool hasReachedMax,  int currentPage,  AdsFailure? failure)  $default,) {final _that = this;
+switch (_that) {
+case _AdsState():
+return $default(_that.status,_that.ads,_that.favIds,_that.hasReachedMax,_that.currentPage,_that.failure);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  bool hasReachedMax,  int currentPage,  AdsFailure? failure)?  $default,) {final _that = this;
+switch (_that) {
+case _AdsState() when $default != null:
+return $default(_that.status,_that.ads,_that.favIds,_that.hasReachedMax,_that.currentPage,_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _AdsState implements AdsState {
+  const _AdsState({this.status = AdsStatus.initial, final  List<VehicleAd> ads = const [], final  Set<String> favIds = const {}, this.hasReachedMax = false, this.currentPage = 0, this.failure}): _ads = ads,_favIds = favIds;
+  
+
+@override@JsonKey() final  AdsStatus status;
+ final  List<VehicleAd> _ads;
+@override@JsonKey() List<VehicleAd> get ads {
+  if (_ads is EqualUnmodifiableListView) return _ads;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_ads);
+}
+
+ final  Set<String> _favIds;
+@override@JsonKey() Set<String> get favIds {
+  if (_favIds is EqualUnmodifiableSetView) return _favIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableSetView(_favIds);
+}
+
+@override@JsonKey() final  bool hasReachedMax;
+@override@JsonKey() final  int currentPage;
+@override final  AdsFailure? failure;
+
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AdsStateCopyWith<_AdsState> get copyWith => __$AdsStateCopyWithImpl<_AdsState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._ads, _ads)&&const DeepCollectionEquality().equals(other._favIds, _favIds)&&(identical(other.hasReachedMax, hasReachedMax) || other.hasReachedMax == hasReachedMax)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_ads),const DeepCollectionEquality().hash(_favIds),hasReachedMax,currentPage,failure);
+
+@override
+String toString() {
+  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, hasReachedMax: $hasReachedMax, currentPage: $currentPage, failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AdsStateCopyWith<$Res> implements $AdsStateCopyWith<$Res> {
+  factory _$AdsStateCopyWith(_AdsState value, $Res Function(_AdsState) _then) = __$AdsStateCopyWithImpl;
+@override @useResult
+$Res call({
+ AdsStatus status, List<VehicleAd> ads, Set<String> favIds, bool hasReachedMax, int currentPage, AdsFailure? failure
+});
+
+
+@override $AdsFailureCopyWith<$Res>? get failure;
+
+}
+/// @nodoc
+class __$AdsStateCopyWithImpl<$Res>
+    implements _$AdsStateCopyWith<$Res> {
+  __$AdsStateCopyWithImpl(this._self, this._then);
+
+  final _AdsState _self;
+  final $Res Function(_AdsState) _then;
+
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? hasReachedMax = null,Object? currentPage = null,Object? failure = freezed,}) {
+  return _then(_AdsState(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AdsStatus,ads: null == ads ? _self._ads : ads // ignore: cast_nullable_to_non_nullable
+as List<VehicleAd>,favIds: null == favIds ? _self._favIds : favIds // ignore: cast_nullable_to_non_nullable
+as Set<String>,hasReachedMax: null == hasReachedMax ? _self.hasReachedMax : hasReachedMax // ignore: cast_nullable_to_non_nullable
+as bool,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
+as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AdsFailure?,
+  ));
+}
+
+/// Create a copy of AdsState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AdsFailureCopyWith<$Res>? get failure {
+    if (_self.failure == null) {
+    return null;
+  }
+
+  return $AdsFailureCopyWith<$Res>(_self.failure!, (value) {
+    return _then(_self.copyWith(failure: value));
+  });
+}
+}
+
+// dart format on

@@ -1,9 +1,10 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class AdWidget extends StatelessWidget {
   const AdWidget({super.key, required this.onTap});
-
   final void Function() onTap;
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -19,7 +20,7 @@ class AdWidget extends StatelessWidget {
                 aspectRatio: 17 / 10, // 1.696078431
                 child: ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
-                  child: ColoredBox(color: Colors.grey),
+                  child: CachedNetworkImage(imageUrl: 'https://placehold.co/600x400.png'),
                 ),
               ),
               Text(

@@ -4,8 +4,9 @@ import 'package:bazaar963/app/domain/entities/vehicles/manufacturer.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/vehicles/truck_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:equatable/equatable.dart';
 
-class VehicleAd {
+class VehicleAd extends Equatable {
   final int? id;
   final City? city;
   final Manufacturer? manufacturer;
@@ -108,4 +109,26 @@ class VehicleAd {
       isFav: isFav ?? this.isFav,
     );
   }
+
+  @override
+  List<Object?> get props => [
+    id,
+    city,
+    manufacturer,
+    manufactureYear,
+    isUsed,
+    fuelType,
+    installment,
+    postDate,
+    price,
+    category,
+    availability,
+    rentDuration,
+    usedKilometers,
+    color,
+    carSpecs,
+    truckSpecs,
+    motorSpecs,
+    isFav,
+  ];
 }

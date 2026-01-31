@@ -1,7 +1,9 @@
+import 'package:bazaar963/app/presentation/blocs/language/language_cubit.dart';
 import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() async {
   await init();
@@ -13,14 +15,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Bazaar963',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.blue)),
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('ar'),
-      routerConfig: AppRouter.router,
+    return BlocProvider(
+      create: (context) => LanguageCubit(sharedPreferences: sl()),
+      child: Builder(
+        builder: (context) {
+          return MaterialApp.router(
+            title: 'Bazaar963',
+            theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.blue)),
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: context.read<LanguageCubit>().state.locale,
+            routerConfig: AppRouter.router,
+          );
+        },
+      ),
     );
   }
 }
