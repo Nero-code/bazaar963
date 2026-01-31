@@ -1,9 +1,9 @@
-import 'package:bazaar963/app/domain/entities/vehicles/car_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/city.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/manufacturer.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/truck_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/city.dart';
+import 'package:bazaar963/app/domain/entities/ads/filter.dart';
+import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
+import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/presentation/search/widgets/price_range_filter.dart';

@@ -1,5 +1,5 @@
 import 'package:bazaar963/app/domain/contracts/auth/auth_contract.dart';
-import 'package:bazaar963/app/domain/entities/profile/account.dart';
+import 'package:bazaar963/app/domain/entities/user/account.dart';
 import 'package:bazaar963/core/errors/auth_failures.dart';
 import 'package:dartz/dartz.dart';
 

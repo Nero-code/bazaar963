@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
+import 'package:bazaar963/app/domain/entities/ads/filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
@@ -57,7 +57,7 @@ abstract class AppRouter {
 
           // Branch for the first tab (Home).
           StatefulShellBranch(
-            routes: [GoRoute(path: AppRoutes.home, builder: (context, state) => const HomePage(), routes: [])],
+            routes: [GoRoute(path: AppRoutes.home, builder: (context, state) => const HomePage())],
           ),
 
           // Branch for the third tab (Account).
@@ -89,7 +89,15 @@ abstract class AppRouter {
         path: AppRoutes.editMyAds(id: ':id'),
         builder: (context, state) => PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
       ),
-      GoRoute(path: AppRoutes.auth, builder: (context, state) => const SizedBox()),
+      GoRoute(
+        path: AppRoutes.auth,
+        builder: (context, state) {
+          final email = state.uri.queryParameters['email'];
+          final code = state.uri.queryParameters['code'];
+
+          return AuthScreen(email: email, code: code);
+        },
+      ),
       GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),
       GoRoute(
         path: AppRoutes.search,
@@ -100,10 +108,6 @@ abstract class AppRouter {
           );
           return SearchScreen(filter: f);
         },
-      ),
-      GoRoute(
-        path: AppRoutes.auth,
-        builder: (context, state) => AuthScreen(credentials: state.pathParameters['credential']),
       ),
     ],
   );
@@ -116,10 +120,12 @@ abstract class AppRoutes {
   // static const adDetails = '/ads/:id';
   static String adDetailsPath(String id) => '/ads/$id';
   static const myAds = '/my-ads';
-  static String editMyAds({String? id = '0'}) => '/my-ads/$id';
+  static String editMyAds({String id = '0'}) => '/my-ads/$id';
 
   static const account = '/account';
-  static const auth = '/auth/:credential?';
+  static const auth = '/auth';
+  static String authQueryParams(Map<String, String> params) =>
+      '/auth?${params.entries.map((e) => "${e.key}=${e.value}").join('&')}';
   static const profile = 'profile';
 
   static const favs = '/favs';

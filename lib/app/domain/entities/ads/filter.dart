@@ -1,11 +1,11 @@
 import 'package:bazaar963/app/data/dtos/vehicles/car_specs_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/motor_specs_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/truck_specs_dto.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/car_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/city.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/manufacturer.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/truck_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/city.dart';
+import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
+import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 
 class Filter {

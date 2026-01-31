@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/vehicles/car_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -47,5 +47,17 @@ class CarSpecsDto {
     doorsCount: e.doorsCount,
     usageType: e.usageType,
   );
-  CarSpecs toEntity()=> CarSpecs(id: id, vehicleId: vehicleId, transmission: transmission, registrationType: registrationType, carBodyType: carBodyType, driveSystem: driveSystem, isModified: isModified, modificationDescription: modificationDescription, seatsCount: seatsCount, doorsCount: doorsCount, usageType: usageType);
+  CarSpecs toEntity() => CarSpecs(
+    id: id,
+    vehicleId: vehicleId,
+    transmission: transmission,
+    registrationType: registrationType,
+    carBodyType: carBodyType,
+    driveSystem: driveSystem,
+    isModified: isModified,
+    modificationDescription: modificationDescription,
+    seatsCount: seatsCount,
+    doorsCount: doorsCount,
+    usageType: usageType,
+  );
 }

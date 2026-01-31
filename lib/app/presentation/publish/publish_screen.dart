@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:bazaar963/app/domain/entities/vehicles/car_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/truck_specs.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

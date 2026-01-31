@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;

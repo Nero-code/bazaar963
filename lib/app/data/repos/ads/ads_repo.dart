@@ -1,7 +1,8 @@
 import 'package:bazaar963/app/data/sources/remote/ads_remote_source.dart';
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/filter.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/app/services/network_info.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:dartz/dartz.dart';
@@ -67,5 +68,11 @@ class AdsRepo implements AdsContract {
       }
     }
     return Left(AdsFailure.noInternetConnection());
+  }
+
+  @override
+  Future<Either<AdsFailure, List<PublishRequest>>> getPublishRequests() async {
+    // TODO: implement getPublishRequests
+    throw UnimplementedError();
   }
 }

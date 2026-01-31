@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// No description provided for @truckBodyType.
   ///
   /// In en, this message translates to:
-  /// **'Truck Body Type'**
+  /// **'Truck BodyType'**
   String get truckBodyType;
 
   /// No description provided for @axisCount.
@@ -499,6 +499,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Favorites'**
   String get favs;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @loginBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get loginBtn;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/vehicles/city.dart';
+import 'package:bazaar963/app/domain/entities/ads/city.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'city_dto.g.dart';

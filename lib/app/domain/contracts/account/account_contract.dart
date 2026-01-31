@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/profile/profile.dart';
+import 'package:bazaar963/app/domain/entities/user/profile.dart';
 import 'package:bazaar963/core/errors/account_failures.dart';
 import 'package:dartz/dartz.dart';
 

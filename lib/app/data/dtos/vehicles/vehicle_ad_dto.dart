@@ -3,7 +3,7 @@ import 'package:bazaar963/app/data/dtos/vehicles/city_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/manufacturer_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/motor_specs_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/truck_specs_dto.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

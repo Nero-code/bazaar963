@@ -1,6 +1,6 @@
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/filter.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:dartz/dartz.dart';
 

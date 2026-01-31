@@ -42,7 +42,7 @@
   "motorBodyType": "Motorcycle Body Type",
   "motorTransmission": "Motorcycle Transmission",
   "truckSpecifications": "Truck Specifications",
-  "truckBodyType": "Truck Body Type",
+  "truckBodyType": "Truck BodyType",
   "axisCount": "Axis Count",
   "backstorageLength": "Backstorage Length",
   "backstorageHeight": "Backstorage Height",
@@ -107,5 +107,7 @@
   },
   "publishNewAd": "Publish New Ad",
   "editAd": "Edit Ad",
-  "favs": "Favorites"
+  "favs": "Favorites",
+  "login": "Login",
+  "loginBtn": "Login"
 }

@@ -1,5 +1,5 @@
 import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
-import 'package:bazaar963/app/domain/entities/vehicles/filter.dart';
+import 'package:bazaar963/app/domain/entities/ads/filter.dart';
 import 'package:bazaar963/app/services/dio_client_helper.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 

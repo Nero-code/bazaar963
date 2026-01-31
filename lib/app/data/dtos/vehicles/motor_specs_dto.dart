@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/vehicles/motor_specs.dart';
+import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 

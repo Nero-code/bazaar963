@@ -138,7 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get truckSpecifications => 'Truck Specifications';
 
   @override
-  String get truckBodyType => 'Truck Body Type';
+  String get truckBodyType => 'Truck BodyType';
 
   @override
   String get axisCount => 'Axis Count';
@@ -256,4 +256,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get favs => 'Favorites';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get loginBtn => 'Login';
 }
