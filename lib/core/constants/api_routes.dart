@@ -22,7 +22,12 @@ abstract class ApiRoutes {
   /// `Get / Put / Delete: $domain/MyAds/{id}`
   static const myAds = "$domain/MyAds";
 
-  static const cities = "$domain/Cities";
-  static const manufacturers = "$domain/Manufacturers";
+  /// Use `extras` (Masters) to get both **cities** and **manufacturers** in a single request.
+  static const extras = "$domain/Masters", cities = "$domain/Cities", manufacturers = "$domain/Manufacturers";
+
+  /// `vehicleModels` is a route for specific data regarding the models, like:
+  ///   * model Name.
+  ///   * manufacturer Name.
+  ///   * category
   static const vehicleModels = "$domain/VehicleModels";
 }

@@ -3,6 +3,7 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
+import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
@@ -10,8 +11,10 @@ import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
 import 'package:bazaar963/app/presentation/search/search_screen.dart';
 import 'package:bazaar963/app/router/page_not_found_screen.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
+import 'package:bazaar963/service_locator.dart';
 import 'package:bazaar963/splash_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 abstract class AppRouter {
@@ -66,19 +69,7 @@ abstract class AppRouter {
 
           // Branch for the third tab (Account).
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.account,
-                builder: (context, state) => const AccountPage(),
-                // You can add sub-routes to each branch's navigation stack.
-                routes: [
-                  GoRoute(
-                    path: AppRoutes.profile, // Full path will be '/account/profile'
-                    builder: (context, state) => const SizedBox(),
-                  ),
-                ],
-              ),
-            ],
+            routes: [GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountPage())],
           ),
         ],
       ),
@@ -91,7 +82,11 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.editMyAds(id: ':id'),
-        builder: (context, state) => PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
+        builder: (context, state) => BlocProvider(
+          lazy: false,
+          create: (context) => RequestsCubit(sl()),
+          child: PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: AppRoutes.auth,

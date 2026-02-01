@@ -9,7 +9,7 @@ import 'package:equatable/equatable.dart';
 class VehicleAd extends Equatable {
   final int? id;
   final City? city;
-  final Manufacturer? manufacturer;
+  final ManufacturerModel? manufacturer;
   final int manufactureYear;
   final bool isUsed;
   final FuelType fuelType;
@@ -62,16 +62,16 @@ class VehicleAd extends Equatable {
     rentDuration: RentDuration.notSpecified,
     usedKilometers: 0,
     color: '',
+    isFav: false,
     carSpecs: CarSpecs.noSpecs(),
     truckSpecs: null,
     motorSpecs: null,
-    isFav: false,
   );
 
   VehicleAd copyWith({
     int? id,
     City? city,
-    Manufacturer? manufacturer,
+    ManufacturerModel? manufacturer,
     int? manufactureYear,
     bool? isUsed,
     FuelType? fuelType,
@@ -83,9 +83,15 @@ class VehicleAd extends Equatable {
     RentDuration? rentDuration,
     double? usedKilometers,
     String? color,
+
+    // SPECS
     CarSpecs? carSpecs,
+    bool removeCarSpecs = false,
     TruckSpecs? truckSpecs,
+    bool removeTruckSpecs = false,
     MotorSpecs? motorSpecs,
+    bool removeMotorSpecs = false,
+
     bool? isFav,
   }) {
     return VehicleAd(
@@ -103,10 +109,10 @@ class VehicleAd extends Equatable {
       rentDuration: rentDuration ?? this.rentDuration,
       usedKilometers: usedKilometers ?? this.usedKilometers,
       color: color ?? this.color,
-      carSpecs: carSpecs ?? this.carSpecs,
-      truckSpecs: truckSpecs ?? this.truckSpecs,
-      motorSpecs: motorSpecs ?? this.motorSpecs,
       isFav: isFav ?? this.isFav,
+      carSpecs: removeCarSpecs ? null : carSpecs ?? this.carSpecs,
+      truckSpecs: removeTruckSpecs ? null : truckSpecs ?? this.truckSpecs,
+      motorSpecs: removeMotorSpecs ? null : motorSpecs ?? this.motorSpecs,
     );
   }
 

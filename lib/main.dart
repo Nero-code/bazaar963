@@ -1,3 +1,4 @@
+import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/blocs/language/language_cubit.dart';
 import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
@@ -16,8 +17,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => LanguageCubit(sharedPreferences: sl()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => LanguageCubit(sharedPreferences: sl())),
+        BlocProvider(create: (context) => AdsBloc(sl())..add(AdsEvent.loadFirstPage())),
+      ],
       child: Builder(
         builder: (context) {
           return MaterialApp.router(

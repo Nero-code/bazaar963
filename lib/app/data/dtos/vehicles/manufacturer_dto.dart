@@ -14,6 +14,7 @@ class ManufacturerDto {
   factory ManufacturerDto.fromJson(Map<String, dynamic> json) => _$ManufacturerDtoFromJson(json);
   Map<String, dynamic> toJson() => _$ManufacturerDtoToJson(this);
 
-  factory ManufacturerDto.fromEntity(Manufacturer e) => ManufacturerDto(id: e.id, name: e.name, category: e.category);
-  Manufacturer toEntity() => Manufacturer(id: id, name: name, category: category);
+  factory ManufacturerDto.fromEntity(ManufacturerModel e) =>
+      ManufacturerDto(id: e.id, name: e.name, category: e.category);
+  ManufacturerModel toEntity() => ManufacturerModel(id: id, name: name, category: category);
 }

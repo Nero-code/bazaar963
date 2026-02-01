@@ -8,7 +8,6 @@ abstract class AdsState with _$AdsState {
     @Default(AdsStatus.initial) AdsStatus status,
     @Default([]) List<VehicleAd> ads,
     @Default({}) Set<String> favIds,
-    @Default(false) bool hasReachedMax,
     @Default(0) int currentPage,
     AdsFailure? failure,
   }) = _AdsState;

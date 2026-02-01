@@ -5,10 +5,15 @@ import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/motor_specs_filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/truck_specs_filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
+import 'package:bazaar963/app/presentation/search/blocs/filters_cubit.dart';
 import 'package:bazaar963/app/presentation/search/widgets/price_range_filter.dart';
+import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
+import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key, this.filter});
@@ -23,24 +28,18 @@ class _SearchScreenState extends State<SearchScreen> {
   final _searchController = TextEditingController();
   late Filter _filter;
   final spacing = 10.0;
+  final specsSpacing = 10.0;
 
   // Dummy data for cities and manufacturers
-  final List<City> _cities = [
-    const City(id: 1, arabicName: 'دمشق', englishName: 'Damascus'),
-    const City(id: 2, arabicName: 'حلب', englishName: 'Aleppo'),
-  ];
-  final List<Manufacturer> _manufacturers = [
-    const Manufacturer(id: 1, name: 'BMW', category: Category.passenger),
-    const Manufacturer(id: 2, name: 'Mercedes', category: Category.passenger),
-    const Manufacturer(id: 3, name: 'Harley Davidson', category: Category.motorcycles),
-    const Manufacturer(id: 4, name: 'Volvo', category: Category.trucks),
-  ];
+  final List<City> _cities = [];
+  final List<ManufacturerModel> _manufacturers = [];
 
   @override
   void initState() {
     super.initState();
     _filter = widget.filter ?? const Filter();
     _searchController.text = _filter.searchQuery ?? '';
+    context.read<AdsBloc>().add(AdsEvent.loadFirstPage(filter: _filter));
   }
 
   void _updateFilter(Filter newFilter) {
@@ -52,41 +51,73 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    return Scaffold(
-      appBar: AppBar(
-        actions: [
-          Builder(
-            builder: (context) {
-              return IconButton(
-                icon: const Icon(Icons.filter_list),
-                onPressed: () {
-                  Scaffold.of(context).openEndDrawer();
-                },
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) => context.read<AdsBloc>().add(const AdsEvent.loadFirstPage()),
+      child: BlocProvider(
+        lazy: false,
+        create: (context) => FiltersCubit(sl())..getExtras(),
+        child: Scaffold(
+          appBar: AppBar(
+            actions: [
+              Builder(
+                builder: (context) => IconButton(
+                  icon: const Icon(Icons.filter_list),
+                  onPressed: () {
+                    Scaffold.of(context).openEndDrawer();
+                  },
+                ),
+              ),
+            ],
+          ),
+          endDrawer: Drawer(
+            child: StatefulBuilder(
+              builder: (BuildContext context, StateSetter setState) {
+                return _buildFilterDrawer(rtl, setState);
+              },
+            ),
+          ),
+          body: BlocBuilder<AdsBloc, AdsState>(
+            builder: (context, state) {
+              final ads = state.ads;
+              if (state.status == AdsStatus.loading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state.status == AdsStatus.failure) {
+                return Center(
+                  child: Text(
+                    state.failure?.when(
+                          noInternetConnection: () => 'noInternetConnection',
+                          unexpectedError: () => 'unexpectedError',
+                          noMoreContent: () => 'noMoreContent',
+                          serverError: () => 'serverError',
+                        ) ??
+                        '',
+                  ),
+                );
+              }
+              if (ads.isEmpty) {
+                return const Center(child: Text('No ads found'));
+              }
+              return CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.symmetric(horizontal: spacing),
+                    sliver: SliverGrid(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        childAspectRatio: 43 / 50, // 81.99%
+                        mainAxisSpacing: spacing,
+                        crossAxisSpacing: spacing,
+                      ),
+                      delegate: SliverChildBuilderDelegate((context, index) {
+                        return AdWidget(onTap: () {});
+                      }, childCount: ads.length),
+                    ),
+                  ),
+                ],
               );
             },
           ),
-        ],
-      ),
-
-      endDrawer: Drawer(
-        child: StatefulBuilder(
-          builder: (BuildContext context, StateSetter setState) {
-            return _buildFilterDrawer(rtl, setState);
-          },
-        ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: spacing),
-        child: GridView.builder(
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            childAspectRatio: 43 / 50, // 81.99%
-            mainAxisSpacing: spacing,
-            crossAxisSpacing: spacing,
-          ),
-          itemBuilder: (context, index) {
-            return AdWidget(onTap: () {});
-          },
         ),
       ),
     );
@@ -153,7 +184,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
-                      _updateFilter(_filter);
+                      context.read<AdsBloc>().add(AdsEvent.loadFirstPage(filter: _filter));
                     },
                     child: Text(l10n.apply),
                   ),
@@ -174,7 +205,8 @@ class _SearchScreenState extends State<SearchScreen> {
       items: Category.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
       onChanged: (value) {
         setState(() {
-          _filter = _filter.copyWith(category: value, carSpecs: null, motorSpecs: null, truckSpecs: null);
+          // _filter = _filter.copyWith(category: value, carSpecs: null, motorSpecs: null, truckSpecs: null);
+          _filter = Filter(category: value);
         });
       },
     );
@@ -182,33 +214,44 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildCityFilter(bool rtl, StateSetter setState) {
     final l10n = AppLocalizations.of(context)!;
-    return DropdownButtonFormField<City>(
-      initialValue: _filter.city,
-      decoration: InputDecoration(labelText: l10n.city),
-      items: _cities.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.arabicName! : e.englishName!))).toList(),
-      onChanged: (value) {
-        setState(() {
-          _filter = _filter.copyWith(city: value);
-        });
+    return BlocBuilder<FiltersCubit, FiltersState>(
+      builder: (context, state) {
+        return DropdownButtonFormField<City>(
+          initialValue: _filter.city,
+          decoration: InputDecoration(labelText: l10n.city),
+          items: state.extra.cities
+              .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.arabicName! : e.englishName!)))
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(city: value);
+            });
+          },
+        );
       },
     );
   }
 
   Widget _buildManufacturerFilter(bool rtl, StateSetter setState) {
     final l10n = AppLocalizations.of(context)!;
-    return DropdownButtonFormField<Manufacturer>(
-      initialValue: _filter.manufacturer,
-      decoration: InputDecoration(labelText: l10n.manufacturer),
-      items: _manufacturers
-          .where(
-            (m) => _filter.category == null || m.category == _filter.category || m.category == Category.notSpecified,
-          )
-          .map((e) => DropdownMenuItem(value: e, child: Text(e.name)))
-          .toList(),
-      onChanged: (value) {
-        setState(() {
-          _filter = _filter.copyWith(manufacturer: value);
-        });
+    return BlocBuilder<FiltersCubit, FiltersState>(
+      builder: (context, state) {
+        return DropdownButtonFormField<ManufacturerModel>(
+          initialValue: _filter.manufacturer,
+          decoration: InputDecoration(labelText: l10n.manufacturer),
+          items: state.extra.models
+              .where(
+                (m) =>
+                    _filter.category == null || m.category == _filter.category || m.category == Category.notSpecified,
+              )
+              .map((e) => DropdownMenuItem(value: e, child: Text(e.name)))
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(manufacturer: value);
+            });
+          },
+        );
       },
     );
   }
@@ -276,7 +319,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(),
+        SizedBox(height: specsSpacing),
         Text(l10n.carSpecifications, style: Theme.of(context).textTheme.titleMedium),
         DropdownButtonFormField<Transmission>(
           initialValue: carSpecs.transmission,
@@ -343,7 +386,7 @@ class _SearchScreenState extends State<SearchScreen> {
             },
           ),
         TextFormField(
-          initialValue: carSpecs.seatsCount.toString(),
+          initialValue: carSpecs.seatsCount?.toString(),
           decoration: InputDecoration(labelText: l10n.seatsCount),
           keyboardType: TextInputType.number,
           onChanged: (value) {
@@ -351,7 +394,7 @@ class _SearchScreenState extends State<SearchScreen> {
           },
         ),
         TextFormField(
-          initialValue: carSpecs.doorsCount.toString(),
+          initialValue: carSpecs.doorsCount?.toString(),
           decoration: InputDecoration(labelText: l10n.doorsCount),
           keyboardType: TextInputType.number,
           onChanged: (value) {
@@ -378,7 +421,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(),
+        SizedBox(height: specsSpacing),
         Text(l10n.motorcycleSpecifications, style: Theme.of(context).textTheme.titleMedium),
         DropdownButtonFormField<Suspension>(
           initialValue: motorSpecs.suspension,
@@ -388,6 +431,35 @@ class _SearchScreenState extends State<SearchScreen> {
             setState(() {
               _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(suspension: value));
             });
+          },
+        ),
+        DropdownButtonFormField<MotorTransmission>(
+          initialValue: motorSpecs.motorTransmission,
+          decoration: InputDecoration(labelText: l10n.motorTransmission),
+          items: MotorTransmission.values
+              .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en)))
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(motorTransmission: value));
+            });
+          },
+        ),
+        DropdownButtonFormField<MotorBodyType>(
+          initialValue: motorSpecs.motorBodyType,
+          decoration: InputDecoration(labelText: l10n.motorBodyType),
+          items: MotorBodyType.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(motorBodyType: value));
+            });
+          },
+        ),
+        TextFormField(
+          initialValue: motorSpecs.color,
+          decoration: InputDecoration(labelText: l10n.color),
+          onChanged: (value) {
+            _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(color: value));
           },
         ),
         DropdownButtonFormField<bool?>(
@@ -412,6 +484,20 @@ class _SearchScreenState extends State<SearchScreen> {
               _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(modDescription: value));
             },
           ),
+        DropdownButtonFormField<bool?>(
+          initialValue: motorSpecs.isRegistered,
+          decoration: InputDecoration(labelText: l10n.isRegistered),
+          items: [
+            DropdownMenuItem(value: null, child: Text(l10n.notSpecified)),
+            DropdownMenuItem(value: true, child: Text(l10n.modified)),
+            DropdownMenuItem(value: false, child: Text(l10n.notModified)),
+          ],
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(motorSpecs: motorSpecs.copyWith(isRegistered: value));
+            });
+          },
+        ),
       ],
     );
   }
@@ -422,7 +508,7 @@ class _SearchScreenState extends State<SearchScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Divider(),
+        SizedBox(height: specsSpacing),
         Text(l10n.truckSpecifications, style: Theme.of(context).textTheme.titleMedium),
         DropdownButtonFormField<TruckBodyType>(
           initialValue: truckSpecs.truckBodyType,
@@ -432,6 +518,45 @@ class _SearchScreenState extends State<SearchScreen> {
             setState(() {
               _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(truckBodyType: value));
             });
+          },
+        ),
+        DropdownButtonFormField<TrucksUsageType>(
+          initialValue: truckSpecs.trucksUsageType,
+          decoration: InputDecoration(labelText: l10n.trucksUsageType),
+          items: TrucksUsageType.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(truckSpecs: truckSpecs.copyWith(trucksUsageType: value));
+            });
+          },
+        ),
+
+        TextFormField(
+          initialValue: _filter.truckSpecs?.axisCount.toString(),
+          decoration: InputDecoration(labelText: l10n.axisCount),
+          keyboardType: TextInputType.number,
+          onChanged: (value) {
+            _updateFilter(_filter.copyWith(truckSpecs: _filter.truckSpecs?.copyWith(axisCount: int.tryParse(value))));
+          },
+        ),
+        TextFormField(
+          initialValue: _filter.truckSpecs?.backstorageLength.toString(),
+          decoration: InputDecoration(labelText: l10n.backstorageLength),
+          keyboardType: TextInputType.number,
+          onChanged: (value) {
+            _updateFilter(
+              _filter.copyWith(truckSpecs: _filter.truckSpecs?.copyWith(backstorageLength: double.tryParse(value))),
+            );
+          },
+        ),
+        TextFormField(
+          initialValue: _filter.truckSpecs?.backstorageHeight.toString(),
+          decoration: InputDecoration(labelText: l10n.backstorageHeight),
+          keyboardType: TextInputType.number,
+          onChanged: (value) {
+            _updateFilter(
+              _filter.copyWith(truckSpecs: _filter.truckSpecs?.copyWith(backstorageHeight: double.tryParse(value))),
+            );
           },
         ),
       ],

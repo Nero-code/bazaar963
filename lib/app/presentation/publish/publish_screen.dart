@@ -4,15 +4,18 @@ import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 class PublishScreen extends StatefulWidget {
-  const PublishScreen({super.key, this.idOfCurrentPosting});
-  final String? idOfCurrentPosting;
+  const PublishScreen({super.key, required this.idOfCurrentPosting});
+  final String idOfCurrentPosting;
 
   @override
   State<PublishScreen> createState() => _PublishScreenState();
@@ -22,11 +25,14 @@ class _PublishScreenState extends State<PublishScreen> {
   final _formKey = GlobalKey<FormState>();
   late VehicleAd _ad;
   final List<XFile> _vehicleImages = [];
+  late bool isCreate;
 
   @override
   void initState() {
     super.initState();
     // TODO: If idOfCurrentPosting is not null, fetch the ad from your data source
+    // and populate _ad with the fetched data.
+    isCreate = widget.idOfCurrentPosting == '0';
     _ad = VehicleAd.empty();
   }
 
@@ -37,16 +43,17 @@ class _PublishScreenState extends State<PublishScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.idOfCurrentPosting == '0' ? l10n.publishNewAd : l10n.editAd),
+        title: Text(isCreate ? l10n.publishNewAd : l10n.editAd),
         actions: [
           IconButton(
-            icon: const Icon(Icons.save),
+            icon: const Icon(Icons.upload),
             onPressed: () {
               if (_formKey.currentState!.validate()) {
                 _formKey.currentState!.save();
                 // TODO: Handle form submission with the _ad object and _vehicleImages paths
-                print('Ad to save: ${_ad.toString()}');
-                print('Image paths: ${_vehicleImages.map((e) => e.path).toList()}');
+                context.read<RequestsCubit>().addRequest(
+                  PublishRequest(ad: _ad, status: PubStatus.notSpecified, message: ''),
+                );
               }
             },
           ),
@@ -61,7 +68,13 @@ class _PublishScreenState extends State<PublishScreen> {
             children: [
               _buildPhotoSelection(),
               const SizedBox(height: 24),
-              Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
+              Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
+                  if (!isCreate) IconButton(onPressed: () {}, icon: Icon(Icons.delete), color: Colors.red),
+                ],
+              ),
               const SizedBox(height: 16),
               _buildMainDetailsForm(l10n, isRtl),
               const SizedBox(height: 24),
@@ -156,23 +169,24 @@ class _PublishScreenState extends State<PublishScreen> {
   // --- Main Details --- //
   Widget _buildMainDetailsForm(AppLocalizations l10n, bool isRtl) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 16,
+      crossAxisAlignment: .start,
       children: [
         _buildCategorySelector(l10n, isRtl),
-        const SizedBox(height: 16),
+
         _buildTextFormField(
           label: l10n.priceRange,
           initialValue: _ad.price == 0.0 ? '' : _ad.price.toString(),
           keyboardType: TextInputType.number,
           onSave: (val) => _ad = _ad.copyWith(price: double.tryParse(val ?? '0')),
         ),
-        const SizedBox(height: 16),
+
         _buildTextFormField(
           label: l10n.manufacturer,
           initialValue: _ad.manufacturer?.name,
           // TODO: This should be a dropdown or a search to select a Manufacturer object.
         ),
-        const SizedBox(height: 16),
+
         _buildTextFormField(
           label: l10n.manufactureYear,
           initialValue: _ad.manufactureYear.toString(),
@@ -180,13 +194,13 @@ class _PublishScreenState extends State<PublishScreen> {
           formatters: [FilteringTextInputFormatter.digitsOnly],
           onSave: (val) => _ad = _ad.copyWith(manufactureYear: int.tryParse(val ?? '0')),
         ),
-        const SizedBox(height: 16),
+
         _buildTextFormField(
           label: l10n.color,
           initialValue: _ad.color,
           onSave: (val) => _ad = _ad.copyWith(color: val),
         ),
-        const SizedBox(height: 16),
+
         _buildTextFormField(
           label: l10n.usedKilometers,
           initialValue: _ad.usedKilometers == 0.0 ? '' : _ad.usedKilometers.toString(),
@@ -194,7 +208,7 @@ class _PublishScreenState extends State<PublishScreen> {
           formatters: [FilteringTextInputFormatter.digitsOnly],
           onSave: (val) => _ad = _ad.copyWith(usedKilometers: double.tryParse(val ?? '0')),
         ),
-        const SizedBox(height: 16),
+
         _buildDropdown<FuelType>(
           label: l10n.fuelType,
           selectedValue: _ad.fuelType,
@@ -202,7 +216,7 @@ class _PublishScreenState extends State<PublishScreen> {
           onChanged: (v) => setState(() => _ad = _ad.copyWith(fuelType: v!)),
           itemText: (v) => isRtl ? v.ar : v.en,
         ),
-        const SizedBox(height: 16),
+
         _buildDropdown<Availability>(
           label: l10n.availability,
           selectedValue: _ad.availability,
@@ -210,7 +224,7 @@ class _PublishScreenState extends State<PublishScreen> {
           onChanged: (v) => setState(() => _ad = _ad.copyWith(availability: v!)),
           itemText: (v) => isRtl ? v.ar : v.en,
         ),
-        const SizedBox(height: 16),
+
         _buildDropdown<RentDuration>(
           label: l10n.rentDuration,
           selectedValue: _ad.rentDuration,
@@ -218,7 +232,7 @@ class _PublishScreenState extends State<PublishScreen> {
           onChanged: (v) => setState(() => _ad = _ad.copyWith(rentDuration: v!)),
           itemText: (v) => isRtl ? v.ar : v.en,
         ),
-        const SizedBox(height: 16),
+
         _buildSwitch(l10n.used, _ad.isUsed, (val) => setState(() => _ad = _ad.copyWith(isUsed: val))),
         _buildSwitch(l10n.installment, _ad.installment, (val) => setState(() => _ad = _ad.copyWith(installment: val))),
       ],
@@ -237,13 +251,13 @@ class _PublishScreenState extends State<PublishScreen> {
           _ad = _ad.copyWith(category: val, carSpecs: null, motorSpecs: null, truckSpecs: null);
           switch (val) {
             case Category.passenger:
-              _ad = _ad.copyWith(carSpecs: CarSpecs.noSpecs());
+              _ad = _ad.copyWith(carSpecs: CarSpecs.noSpecs(), removeMotorSpecs: true, removeTruckSpecs: true);
               break;
             case Category.motorcycles:
-              _ad = _ad.copyWith(motorSpecs: MotorSpecs.noSpecs());
+              _ad = _ad.copyWith(removeCarSpecs: true, motorSpecs: MotorSpecs.noSpecs(), removeTruckSpecs: true);
               break;
             case Category.trucks:
-              _ad = _ad.copyWith(truckSpecs: TruckSpecs.noSpecs());
+              _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, truckSpecs: TruckSpecs.noSpecs());
               break;
             default:
           }

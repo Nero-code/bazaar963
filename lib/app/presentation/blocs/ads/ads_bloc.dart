@@ -18,13 +18,15 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
   AdsBloc(this._usecases) : super(const AdsState()) {
     on<_LoadFirstPage>((event, emit) async {
       emit(state.copyWith(status: AdsStatus.loading));
-      final either = await _usecases.getAds(page: 0);
+      final either = await _usecases.getAds(page: 1);
       either.fold(
         (failure) => emit(state.copyWith(status: AdsStatus.failure, failure: failure)),
         (success) => emit(
           state.copyWith(
+            status: AdsStatus.success,
             ads: success,
             favIds: success.where((element) => element.isFav).map((e) => e.id.toString()).toSet(),
+            currentPage: 1,
           ),
         ),
       );
@@ -32,22 +34,18 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
     on<_LoadMorePages>((event, emit) async {
       emit(state.copyWith(status: AdsStatus.loading));
       final either = await _usecases.getAds(page: event.page + 1, filter: event.filter);
-      either.fold(
-        (failure) => emit(
+      either.fold((failure) => emit(state.copyWith(status: AdsStatus.failure, failure: failure)), (success) {
+        final newFavs = success.where((element) => element.isFav).map((e) => e.id.toString());
+        final updatedFavs = <String>{...(state.favIds), ...newFavs};
+        emit(
           state.copyWith(
-            status: AdsStatus.failure,
-            failure: failure,
-            hasReachedMax: failure.maybeWhen(noMoreContent: () => true, orElse: () => false),
-          ),
-        ),
-        (success) => emit(
-          state.copyWith(
+            status: AdsStatus.success,
             ads: state.ads + success,
-            favIds: state.favIds..addAll(success.where((element) => element.isFav).map((e) => e.id.toString()).toSet()),
+            favIds: updatedFavs,
             currentPage: event.page + 1,
           ),
-        ),
-      );
+        );
+      });
     });
 
     on<_Like>((event, emit) {

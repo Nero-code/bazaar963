@@ -8,7 +8,7 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 class Filter {
   final String? searchQuery;
   final City? city;
-  final Manufacturer? manufacturer;
+  final ManufacturerModel? manufacturer;
   final bool? isUsed;
   final FuelType? fuelType;
   final (int, int)? priceRange;
@@ -55,7 +55,7 @@ class Filter {
   Filter copyWith({
     String? searchQuery,
     City? city,
-    Manufacturer? manufacturer,
+    ManufacturerModel? manufacturer,
     bool? isUsed,
     FuelType? fuelType,
     (int, int)? priceRange,
