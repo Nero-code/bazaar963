@@ -133,7 +133,7 @@ class DioClientHelper implements ClientHelper {
   }
 
   @override
-  Future<void> deleteHandler(String url, Map<String, dynamic> body, {needsToken = true}) async {
+  Future<void> deleteHandler(String url, {Map<String, dynamic>? body, needsToken = true}) async {
     final Response<Map<String, dynamic>> res;
 
     try {

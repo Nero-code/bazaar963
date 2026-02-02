@@ -13,6 +13,6 @@ class AccountUsecases {
 
   Future<Either<AccountFailure, Unit>> logout() => _accountContract.logout();
 
-  Future<Either<AccountFailure, Unit>> saveProfile(Profile p, bool isCreate) =>
+  Future<Either<AccountFailure, Profile>> saveProfile(Profile p, bool isCreate) =>
       _accountContract.saveProfile(p, isCreate);
 }

@@ -295,4 +295,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notSpecified => 'غير محدد';
+
+  @override
+  String get noAdsFound => 'لا توجد إعلانات';
+
+  @override
+  String get errorProfileUpdate => 'خطأ! تعذر تحديث الملف الشخصي';
+
+  @override
+  String get nameIsRequired => 'الاسم مطلوب';
+
+  @override
+  String get birthDateIsRequired => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String get noMoreContent => 'لا يوجد المزيد من المحتوى';
+
+  @override
+  String get noInternetConnection => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get serverError => 'خطأ في الخادم';
+
+  @override
+  String get unexpectedError => 'خطأ غير متوقع';
 }

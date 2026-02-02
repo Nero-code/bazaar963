@@ -24,7 +24,7 @@ abstract class ClientHelper {
   });
 
   Future<void> putHandler(String urlPart, Map<String, dynamic> body, {bool needsToken = true});
-  Future<void> deleteHandler(String urlPart, Map<String, dynamic> body, {bool needsToken = true});
+  Future<void> deleteHandler(String urlPart, {Map<String, dynamic>? body, bool needsToken = true});
 
   Stream<double> uploadFile({required String url, required File file, bool needsToken = true});
   // Stream<T> downloadFile<T>({required String url, bool needsToken = true});

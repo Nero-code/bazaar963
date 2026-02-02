@@ -8,14 +8,14 @@ part of 'publish_request_dto.dart';
 
 PublishRequestDto _$PublishRequestDtoFromJson(Map<String, dynamic> json) =>
     PublishRequestDto(
-      ad: VehicleAdDto.fromJson(json['ad'] as Map<String, dynamic>),
+      adImage: json['adImage'] as String,
       status: $enumDecode(_$PubStatusEnumMap, json['status']),
       message: json['message'] as String,
     );
 
 Map<String, dynamic> _$PublishRequestDtoToJson(PublishRequestDto instance) =>
     <String, dynamic>{
-      'ad': instance.ad.toJson(),
+      'adImage': instance.adImage,
       'status': _$PubStatusEnumMap[instance.status]!,
       'message': instance.message,
     };

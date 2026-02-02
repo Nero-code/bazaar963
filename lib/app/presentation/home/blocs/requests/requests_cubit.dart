@@ -18,8 +18,4 @@ class RequestsCubit extends Cubit<RequestsState> {
       (r) => emit(state.copyWith(requests: r, isLoading: false, hasError: false)),
     );
   }
-
-  Future<void> addRequest(PublishRequest request) async {
-    emit(state.copyWith(isLoading: true));
-  }
 }

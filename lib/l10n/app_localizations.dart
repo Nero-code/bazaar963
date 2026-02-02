@@ -541,6 +541,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not Specified'**
   String get notSpecified;
+
+  /// No description provided for @noAdsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads found'**
+  String get noAdsFound;
+
+  /// No description provided for @errorProfileUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Error! could not update profile'**
+  String get errorProfileUpdate;
+
+  /// No description provided for @nameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get nameIsRequired;
+
+  /// No description provided for @birthDateIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date is required'**
+  String get birthDateIsRequired;
+
+  /// No description provided for @noMoreContent.
+  ///
+  /// In en, this message translates to:
+  /// **'No more content'**
+  String get noMoreContent;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get noInternetConnection;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get serverError;
+
+  /// No description provided for @unexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error'**
+  String get unexpectedError;
 }
 
 class _AppLocalizationsDelegate

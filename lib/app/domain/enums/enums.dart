@@ -190,4 +190,12 @@ enum TruckBodyType {
   final String ar;
 }
 
-enum Gender { male, female }
+enum Gender {
+  other(en: 'other', ar: 'اخر'),
+  male(en: 'Male', ar: 'ذكر'),
+  female(en: 'Female', ar: 'انثى');
+
+  final String en;
+  final String ar;
+  const Gender({required this.en, required this.ar});
+}

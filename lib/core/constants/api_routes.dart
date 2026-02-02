@@ -8,19 +8,22 @@ abstract class ApiRoutes {
 
   //  PROFILE
   static const profile = "$domain/Profile";
+  static String profileEdit(String id) => "$domain/Profile/$id";
 
   //  PACKAGES
   static const packages = "$domain/Packages";
 
   //  ADS
   static const ads = "$domain/Ads/home";
-  static const like = "$domain/Ads/like";
+  static String adDetails(String id) => "$domain/Ads/home/$id";
+  static String like(String id) => "$domain/Ads/like/$id";
   static const search = "$domain/Ads/search";
 
   /// `Post / Get: $domain/MyAds`
   ///
   /// `Get / Put / Delete: $domain/MyAds/{id}`
   static const myAds = "$domain/MyAds";
+  static String myAdDetails(String id) => "$domain/MyAds/$id";
 
   /// Use `extras` (Masters) to get both **cities** and **manufacturers** in a single request.
   static const extras = "$domain/Masters", cities = "$domain/Cities", manufacturers = "$domain/Manufacturers";

@@ -114,5 +114,13 @@
   "loginToUnlock": "سجل الدخول للاستمتاع بتجربة التطبيق الكاملة!",
   "modified": "معدل",
   "notModified": "غير معدل",
-  "notSpecified": "غير محدد"
+  "notSpecified": "غير محدد",
+  "noAdsFound": "لا توجد إعلانات",
+  "errorProfileUpdate": "خطأ! تعذر تحديث الملف الشخصي",
+  "nameIsRequired": "الاسم مطلوب",
+  "birthDateIsRequired": "تاريخ الميلاد مطلوب",
+  "noMoreContent": "لا يوجد المزيد من المحتوى",
+  "noInternetConnection": "لا يوجد اتصال بالإنترنت",
+  "serverError": "خطأ في الخادم",
+  "unexpectedError": "خطأ غير متوقع"
 }

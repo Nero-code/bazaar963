@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/data/dtos/publish_request_dto.dart';
+import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
 import 'package:bazaar963/app/data/sources/remote/ads_remote_source.dart';
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/entities/ads/extra.dart';
@@ -29,18 +29,13 @@ class AdsRepo implements AdsContract {
   }
 
   @override
+  Future<Either<AdsFailure, VehicleAd>> getAdDetails({required String id}) {
+    return _handleRequest(() => _remoteSource.getAdDetails(id: id), (res) => res.toEntity());
+  }
+
+  @override
   Future<Either<AdsFailure, Unit>> like({required String adId, required bool liked}) async {
     return _handleRequest(() => _remoteSource.like(adId, liked), (_) => unit);
-  }
-
-  @override
-  Future<Either<AdsFailure, List<PublishRequest>>> getPublishRequests() async {
-    return _handleRequest(() => _remoteSource.getPublishRequests(), (res) => res.map((e) => e.toEntity()).toList());
-  }
-
-  @override
-  Future<Either<AdsFailure, Unit>> addRequest({required PublishRequest request}) {
-    return _handleRequest(() => _remoteSource.addRequest(PublishRequestDto.fromEntity(request)), (res) => unit);
   }
 
   @override
@@ -62,6 +57,26 @@ class AdsRepo implements AdsContract {
     }
 
     return Left(AdsFailure.noInternetConnection());
+  }
+
+  @override
+  Future<Either<AdsFailure, List<PublishRequest>>> getPublishRequests() async {
+    return _handleRequest(() => _remoteSource.getPublishRequests(), (res) => res.map((e) => e.toEntity()).toList());
+  }
+
+  @override
+  Future<Either<AdsFailure, VehicleAd>> getPublishRequestDetails(String id) {
+    return _handleRequest(() => _remoteSource.getPublishRequestDetails(id), (res) => res.toEntity());
+  }
+
+  @override
+  Future<Either<AdsFailure, Unit>> addRequest({required VehicleAd ad}) {
+    return _handleRequest(() => _remoteSource.addRequest(VehicleAdDto.fromEntity(ad)), (res) => unit);
+  }
+
+  @override
+  Future<Either<AdsFailure, Unit>> deleteRequest({required String requestId}) {
+    return _handleRequest(() => _remoteSource.deleteRequest(requestId), (res) => unit);
   }
 
   /// A reusable wrapper for handling API requests and their specific errors.

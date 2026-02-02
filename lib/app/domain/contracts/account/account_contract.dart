@@ -6,5 +6,5 @@ abstract class AccountContract {
   Future<Either<AccountFailure, Unit>> isLogged();
   Future<Either<AccountFailure, Unit>> logout();
   Future<Either<AccountFailure, Profile>> getProfile();
-  Future<Either<AccountFailure, Unit>> saveProfile(Profile p, bool isCreate);
+  Future<Either<AccountFailure, Profile>> saveProfile(Profile p, bool isCreate);
 }

@@ -196,6 +196,7 @@ class _HomePageState extends State<HomePage> {
         ),
         SliverToBoxAdapter(child: SizedBox(height: spacing)),
         BlocBuilder<AdsBloc, AdsState>(
+          buildWhen: (p, c) => p.status == AdsStatus.loading || p.status == AdsStatus.initial,
           builder: (context, state) {
             if (state.status == AdsStatus.failure && state.ads.isEmpty) {
               // check for empty ads
@@ -205,7 +206,7 @@ class _HomePageState extends State<HomePage> {
               return SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()));
             }
             if (state.ads.isEmpty) {
-              return SliverFillRemaining(hasScrollBody: false, child: Center(child: Text('Nothing to show')));
+              return SliverFillRemaining(hasScrollBody: false, child: Center(child: Text(l10n.noAdsFound)));
             }
             canRequest = true;
             return SliverPadding(
@@ -236,9 +237,9 @@ class _HomePageState extends State<HomePage> {
                 }
                 // If there's a failure loading more, you could show an error here too
                 if (state.status == AdsStatus.failure && state.ads.isNotEmpty) {
-                  return Text('Failed to load more items.');
+                  return Text(l10n.noMoreContent);
                 }
-                return SizedBox.shrink(); // Return an empty sliver otherwise
+                return const SizedBox(); // Return an empty sliver otherwise
               },
             ),
           ),

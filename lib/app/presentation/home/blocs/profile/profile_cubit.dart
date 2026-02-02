@@ -18,4 +18,13 @@ class ProfileCubit extends Cubit<ProfileState> {
       (r) => emit(state.copyWith(profile: r, isLoading: false, isError: false)),
     );
   }
+
+  Future<void> saveProfile(Profile profile) async {
+    emit(state.copyWith(isLoading: true));
+    final either = await _usecases.saveProfile(profile, profile.id == 'new');
+    either.fold(
+      (l) => emit(state.copyWith(failure: l, isLoading: false, isError: true)),
+      (r) => emit(state.copyWith(profile: r, isLoading: false, isError: false)),
+    );
+  }
 }

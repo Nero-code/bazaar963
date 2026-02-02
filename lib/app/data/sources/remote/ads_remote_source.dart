@@ -9,11 +9,14 @@ import 'package:bazaar963/core/constants/api_routes.dart';
 
 abstract class AdsRemoteSource {
   Future<List<VehicleAdDto>> getAds({required int page, Filter? filter});
+  Future<VehicleAdDto> getAdDetails({required String id});
   Future<ExtraDto> getExtras();
-  Future<List<PublishRequestDto>> getPublishRequests();
   Future<void> like(String adId, bool liked);
 
-  Future<void> addRequest(PublishRequestDto publishRequestDto);
+  Future<List<PublishRequestDto>> getPublishRequests();
+  Future<VehicleAdDto> getPublishRequestDetails(String id);
+  Future<void> addRequest(VehicleAdDto publishRequestDto);
+  Future<void> deleteRequest(String publishRequestId);
 }
 
 class AdsRemoteSourceImpl implements AdsRemoteSource {
@@ -32,6 +35,11 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
   }
 
   @override
+  Future<VehicleAdDto> getAdDetails({required String id}) {
+    return _client.getHandler('${ApiRoutes.ads}/$id', VehicleAdDto.fromJson);
+  }
+
+  @override
   Future<void> like(String adId, bool liked) async {
     await _client.postHandler('${ApiRoutes.like}/$adId', {'liked': liked});
   }
@@ -45,12 +53,22 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
   }
 
   @override
-  Future<List<PublishRequestDto>> getPublishRequests() async {
-    return await _client.getListHandler(ApiRoutes.myAds, PublishRequestDto.fromJson);
+  Future<List<PublishRequestDto>> getPublishRequests() {
+    return _client.getListHandler(ApiRoutes.myAds, PublishRequestDto.fromJson);
   }
 
   @override
-  Future<void> addRequest(PublishRequestDto publishRequestDto) async {
+  Future<VehicleAdDto> getPublishRequestDetails(String id) {
+    return _client.getHandler(ApiRoutes.myAdDetails(id), VehicleAdDto.fromJson);
+  }
+
+  @override
+  Future<void> addRequest(VehicleAdDto publishRequestDto) async {
     await _client.postHandler(ApiRoutes.myAds, publishRequestDto.toJson());
+  }
+
+  @override
+  Future<void> deleteRequest(String publishRequestId) {
+    return _client.deleteHandler(ApiRoutes.myAdDetails(publishRequestId));
   }
 }

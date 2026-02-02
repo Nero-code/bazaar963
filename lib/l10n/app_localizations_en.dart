@@ -277,4 +277,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notSpecified => 'Not Specified';
+
+  @override
+  String get noAdsFound => 'No ads found';
+
+  @override
+  String get errorProfileUpdate => 'Error! could not update profile';
+
+  @override
+  String get nameIsRequired => 'Name is required';
+
+  @override
+  String get birthDateIsRequired => 'Birth date is required';
+
+  @override
+  String get noMoreContent => 'No more content';
+
+  @override
+  String get noInternetConnection => 'No internet connection';
+
+  @override
+  String get serverError => 'Server error';
+
+  @override
+  String get unexpectedError => 'Unexpected error';
 }

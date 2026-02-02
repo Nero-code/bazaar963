@@ -40,17 +40,18 @@ class SingleTokenService {
       return false;
     }
     final expirationDate = DateTime.parse(expirationDateString);
-    if (expirationDate.difference(DateTime.now()).inDays < 0) {
+    if (expirationDate.difference(DateTime.now()).inDays <= 0) {
       _logger.i('Found token but it has expired');
+      deleteAccessToken();
       return false;
     }
     if (expirationDate.difference(DateTime.now()).inDays < 6) {
-      refreshToken(token);
+      _refreshToken(token);
     }
     return true;
   }
 
-  Future<void> refreshToken(String oldToken) async {
+  Future<void> _refreshToken(String oldToken) async {
     final res = await _client.get(
       ApiRoutes.requestOtp,
       options: Options(

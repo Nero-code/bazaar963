@@ -2,11 +2,12 @@ import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
+import 'package:bazaar963/app/presentation/auth/blocs/auth_cubit.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
-import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
+import 'package:bazaar963/app/presentation/publish/blocs/publish_cubit.dart';
 import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
 import 'package:bazaar963/app/presentation/search/search_screen.dart';
 import 'package:bazaar963/app/router/page_not_found_screen.dart';
@@ -84,7 +85,7 @@ abstract class AppRouter {
         path: AppRoutes.editMyAds(id: ':id'),
         builder: (context, state) => BlocProvider(
           lazy: false,
-          create: (context) => RequestsCubit(sl()),
+          create: (context) => PublishCubit(sl()),
           child: PublishScreen(idOfCurrentPosting: state.pathParameters['id']!),
         ),
       ),
@@ -94,7 +95,10 @@ abstract class AppRouter {
           final email = state.uri.queryParameters['email'];
           final code = state.uri.queryParameters['code'];
 
-          return AuthScreen(email: email, code: code);
+          return BlocProvider(
+            create: (context) => AuthCubit(sl()),
+            child: AuthScreen(email: email, code: code),
+          );
         },
       ),
       GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),

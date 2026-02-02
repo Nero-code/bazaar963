@@ -12,13 +12,13 @@ class AdsUsecases {
 
   Future<Either<AdsFailure, List<VehicleAd>>> getAds({required int page, Filter? filter}) =>
       _adsContract.getAds(page: page, filter: filter);
-
-  Future<Either<AdsFailure, Extra>> getExtras() => _adsContract.getExtras();
-
+  Future<Either<AdsFailure, VehicleAd>> getAdDetails({required String id}) => _adsContract.getAdDetails(id: id);
   Future<Either<AdsFailure, Unit>> like({required String adId, required bool liked}) =>
       _adsContract.like(adId: adId, liked: liked);
+  Future<Either<AdsFailure, Extra>> getExtras() => _adsContract.getExtras();
 
   Future<Either<AdsFailure, List<PublishRequest>>> getRequests() => _adsContract.getPublishRequests();
-
-  Future<Either<AdsFailure, Unit>> addRequest(PublishRequest request) => _adsContract.addRequest(request: request);
+  Future<Either<AdsFailure, VehicleAd>> getRequestDetails(String id) => _adsContract.getPublishRequestDetails(id);
+  Future<Either<AdsFailure, Unit>> addRequest(VehicleAd ad) => _adsContract.addRequest(ad: ad);
+  Future<Either<AdsFailure, Unit>> deleteRequest(String requestId) => _adsContract.deleteRequest(requestId: requestId);
 }

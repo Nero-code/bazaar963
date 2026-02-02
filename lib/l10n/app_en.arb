@@ -114,5 +114,13 @@
   "loginToUnlock": "Login to unlock full app experience!",
   "modified": "Modified",
   "notModified": "Not Modified",
-  "notSpecified": "Not Specified"
+  "notSpecified": "Not Specified",
+  "noAdsFound": "No ads found",
+  "errorProfileUpdate": "Error! could not update profile",
+  "nameIsRequired": "Name is required",
+  "birthDateIsRequired": "Birth date is required",
+  "noMoreContent": "No more content",
+  "noInternetConnection": "No internet connection",
+  "serverError": "Server error",
+  "unexpectedError": "Unexpected error"
 }

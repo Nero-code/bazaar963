@@ -4,13 +4,14 @@ import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
-import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
-import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
+import 'package:bazaar963/app/presentation/publish/blocs/publish_cubit.dart';
+import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 class PublishScreen extends StatefulWidget {
@@ -30,10 +31,12 @@ class _PublishScreenState extends State<PublishScreen> {
   @override
   void initState() {
     super.initState();
-    // TODO: If idOfCurrentPosting is not null, fetch the ad from your data source
-    // and populate _ad with the fetched data.
-    isCreate = widget.idOfCurrentPosting == '0';
     _ad = VehicleAd.empty();
+    // TODO: If idOfCurrentPosting is not null, fetch the ad from your data source and populate _ad with the fetched data.
+    isCreate = widget.idOfCurrentPosting == '0';
+    if (!isCreate) {
+      context.read<PublishCubit>().getRequestDetails(widget.idOfCurrentPosting);
+    }
   }
 
   @override
@@ -41,48 +44,81 @@ class _PublishScreenState extends State<PublishScreen> {
     final l10n = AppLocalizations.of(context)!;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(isCreate ? l10n.publishNewAd : l10n.editAd),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.upload),
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                _formKey.currentState!.save();
-                // TODO: Handle form submission with the _ad object and _vehicleImages paths
-                context.read<RequestsCubit>().addRequest(
-                  PublishRequest(ad: _ad, status: PubStatus.notSpecified, message: ''),
-                );
-              }
-            },
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildPhotoSelection(),
-              const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: .spaceBetween,
-                children: [
-                  Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
-                  if (!isCreate) IconButton(onPressed: () {}, icon: Icon(Icons.delete), color: Colors.red),
-                ],
+    return BlocConsumer<PublishCubit, PublishState>(
+      listener: (context, state) {
+        if (state.isDone) {
+          context.pop(true);
+          return;
+        } else if (state.isError) {
+          showDialog(
+            context: context,
+            builder: (context) => AlertDialog(
+              icon: Icon(Icons.close),
+              title: Text('Something Went Wrong!'),
+              content: Text(
+                state.failure?.when(
+                      noMoreContent: () => l10n.noMoreContent,
+                      noInternetConnection: () => l10n.noInternetConnection,
+                      serverError: () => l10n.serverError,
+                      unexpectedError: () => l10n.unexpectedError,
+                    ) ??
+                    '',
               ),
-              const SizedBox(height: 16),
-              _buildMainDetailsForm(l10n, isRtl),
-              const SizedBox(height: 24),
-              _buildSpecsSection(l10n, isRtl),
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(isCreate ? l10n.publishNewAd : l10n.editAd),
+            actions: [
+              if (!state.isLoading)
+                IconButton(
+                  icon: const Icon(Icons.upload),
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      _formKey.currentState!.save();
+                      // TODO: Handle form submission with the _ad object and _vehicleImages paths
+                      context.read<PublishCubit>().addRequest(_ad);
+                    }
+                  },
+                ),
             ],
           ),
-        ),
-      ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildPhotoSelection(),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
+                      if (!isCreate)
+                        IconButton(
+                          onPressed: () {
+                            context.read<PublishCubit>().deleteRequest(widget.idOfCurrentPosting);
+                          },
+                          icon: Icon(Icons.delete),
+                          color: Colors.red,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  _buildMainDetailsForm(l10n, isRtl),
+                  const SizedBox(height: 24),
+                  _buildSpecsSection(l10n, isRtl),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

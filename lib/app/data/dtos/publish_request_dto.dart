@@ -7,16 +7,16 @@ part 'publish_request_dto.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class PublishRequestDto {
-  final VehicleAdDto ad;
+  final String adImage;
   final PubStatus status;
   final String message;
 
-  const PublishRequestDto({required this.ad, required this.status, required this.message});
+  const PublishRequestDto({required this.adImage, required this.status, required this.message});
 
   factory PublishRequestDto.fromJson(Map<String, dynamic> json) => _$PublishRequestDtoFromJson(json);
   Map<String, dynamic> toJson() => _$PublishRequestDtoToJson(this);
 
   factory PublishRequestDto.fromEntity(PublishRequest pr) =>
-      PublishRequestDto(ad: VehicleAdDto.fromEntity(pr.ad), status: pr.status, message: pr.message);
-  PublishRequest toEntity() => PublishRequest(ad: ad.toEntity(), status: status, message: message);
+      PublishRequestDto(adImage: pr.adImageUrl, status: pr.status, message: pr.message);
+  PublishRequest toEntity() => PublishRequest(adImageUrl: adImage, status: status, message: message);
 }
