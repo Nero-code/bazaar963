@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProfileState {
 
- Profile? get profile; bool get isLoading; bool get isError; AccountFailure? get failure;
+ Profile? get profile; bool get isLoading; bool get isError; ProfileFailure? get failure;
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $ProfileStateCopyWith<$Res>  {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) _then) = _$ProfileStateCopyWithImpl;
 @useResult
 $Res call({
- Profile? profile, bool isLoading, bool isError, AccountFailure? failure
+ Profile? profile, bool isLoading, bool isError, ProfileFailure? failure
 });
 
 
-$AccountFailureCopyWith<$Res>? get failure;
+$ProfileFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -68,19 +68,19 @@ profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_t
 as Profile?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,isError: null == isError ? _self.isError : isError // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as AccountFailure?,
+as ProfileFailure?,
   ));
 }
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AccountFailureCopyWith<$Res>? get failure {
+$ProfileFailureCopyWith<$Res>? get failure {
     if (_self.failure == null) {
     return null;
   }
 
-  return $AccountFailureCopyWith<$Res>(_self.failure!, (value) {
+  return $ProfileFailureCopyWith<$Res>(_self.failure!, (value) {
     return _then(_self.copyWith(failure: value));
   });
 }
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Profile? profile,  bool isLoading,  bool isError,  AccountFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Profile? profile,  bool isLoading,  bool isError,  ProfileFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
 return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case _:
@@ -186,7 +186,7 @@ return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Profile? profile,  bool isLoading,  bool isError,  AccountFailure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Profile? profile,  bool isLoading,  bool isError,  ProfileFailure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState():
 return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case _:
@@ -206,7 +206,7 @@ return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Profile? profile,  bool isLoading,  bool isError,  AccountFailure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Profile? profile,  bool isLoading,  bool isError,  ProfileFailure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
 return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case _:
@@ -221,13 +221,13 @@ return $default(_that.profile,_that.isLoading,_that.isError,_that.failure);case 
 
 
 class _ProfileState implements ProfileState {
-  const _ProfileState({this.profile, this.isLoading = true, this.isError = false, this.failure});
+  const _ProfileState({this.profile, this.isLoading = false, this.isError = false, this.failure});
   
 
 @override final  Profile? profile;
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool isError;
-@override final  AccountFailure? failure;
+@override final  ProfileFailure? failure;
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
@@ -259,11 +259,11 @@ abstract mixin class _$ProfileStateCopyWith<$Res> implements $ProfileStateCopyWi
   factory _$ProfileStateCopyWith(_ProfileState value, $Res Function(_ProfileState) _then) = __$ProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- Profile? profile, bool isLoading, bool isError, AccountFailure? failure
+ Profile? profile, bool isLoading, bool isError, ProfileFailure? failure
 });
 
 
-@override $AccountFailureCopyWith<$Res>? get failure;
+@override $ProfileFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -282,7 +282,7 @@ profile: freezed == profile ? _self.profile : profile // ignore: cast_nullable_t
 as Profile?,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,isError: null == isError ? _self.isError : isError // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as AccountFailure?,
+as ProfileFailure?,
   ));
 }
 
@@ -290,12 +290,12 @@ as AccountFailure?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AccountFailureCopyWith<$Res>? get failure {
+$ProfileFailureCopyWith<$Res>? get failure {
     if (_self.failure == null) {
     return null;
   }
 
-  return $AccountFailureCopyWith<$Res>(_self.failure!, (value) {
+  return $ProfileFailureCopyWith<$Res>(_self.failure!, (value) {
     return _then(_self.copyWith(failure: value));
   });
 }

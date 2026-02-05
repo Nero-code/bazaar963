@@ -1,3 +1,4 @@
+import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/blocs/language/language_cubit.dart';
 import 'package:bazaar963/app/router/router.dart';
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (context) => AccountCubit(sl())..checkAuthStatus(), lazy: false),
         BlocProvider(create: (context) => LanguageCubit(sharedPreferences: sl())),
         BlocProvider(create: (context) => AdsBloc(sl())..add(AdsEvent.loadFirstPage())),
       ],

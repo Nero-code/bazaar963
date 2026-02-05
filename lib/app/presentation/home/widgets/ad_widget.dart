@@ -1,14 +1,25 @@
+import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
+import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
+import 'package:bazaar963/app/router/router.dart';
+import 'package:bazaar963/core/views/dialogs/login_alert_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class AdWidget extends StatelessWidget {
-  const AdWidget({super.key, required this.onTap});
-  final void Function() onTap;
+  const AdWidget({super.key, required this.ad, required this.isFav});
+
+  final VehicleAd ad;
+  final bool isFav;
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == .rtl;
+    final isLogged = context.watch<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
     return Material(
       child: InkWell(
-        onTap: onTap,
+        onTap: () => context.push(AppRoutes.adDetailsPath('${ad.id}')),
         borderRadius: .circular(10),
         child: Container(
           decoration: BoxDecoration(borderRadius: .circular(10), border: .all(width: .5)),
@@ -16,17 +27,20 @@ class AdWidget extends StatelessWidget {
             crossAxisAlignment: .start,
             children: [
               AspectRatio(
-                aspectRatio: 17 / 10, // 1.696078431
+                aspectRatio: 4 / 3,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
-                  child: Image.network('https://placehold.co/170x100.png'),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
+                  child: Image.network('https://placehold.co/400x300.png'),
                 ),
               ),
-              Text(
-                'اسم المركبة',
-                maxLines: 1,
-                overflow: .ellipsis,
-                style: TextStyle(fontWeight: .bold),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                child: Text(
+                  ad.manModel.name,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: const TextStyle(fontWeight: .bold),
+                ),
               ),
 
               Row(
@@ -38,9 +52,14 @@ class AdWidget extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: .start,
                         children: [
-                          Text('\$14,000'),
-                          Row(children: [Text('السويداء'), Icon(Icons.location_on, size: 15)]),
-                          Row(spacing: 5, children: [Text('000'), Icon(Icons.visibility, size: 15)]),
+                          Text('\$${ad.price}'),
+                          Row(
+                            children: [
+                              Text((rtl ? ad.city.arabicName : ad.city.englishName) ?? ''),
+                              const Icon(Icons.location_on, size: 15),
+                            ],
+                          ),
+                          const Row(spacing: 5, children: [Text('000'), Icon(Icons.visibility, size: 15)]),
                         ],
                       ),
                     ),
@@ -50,12 +69,22 @@ class AdWidget extends StatelessWidget {
                       SizedBox(
                         width: 35,
                         height: 35,
-                        child: IconButton(onPressed: () {}, icon: Icon(Icons.favorite_border), padding: .zero),
+                        child: IconButton(
+                          onPressed: () {
+                            if (isLogged) {
+                              context.read<AdsBloc>().add(AdsEvent.like(adId: ad.id.toString()));
+                            } else {
+                              showDialog(context: context, builder: (context) => const LoginAlertDialog());
+                            }
+                          },
+                          icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+                          padding: .zero,
+                        ),
                       ),
                       SizedBox(
                         width: 35,
                         height: 35,
-                        child: IconButton(onPressed: () {}, icon: Icon(Icons.share), padding: .zero),
+                        child: IconButton(onPressed: () {}, icon: const Icon(Icons.share), padding: .zero),
                       ),
                     ],
                   ),

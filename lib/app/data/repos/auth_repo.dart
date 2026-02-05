@@ -40,7 +40,7 @@ class AuthRepo implements AuthContract {
         final res = await request();
         return Right(onSuccess(res));
       } on DioException catch (e) {
-        logger.e('DioException in _handleRequest', error: e);
+        logger.e('DioException in _handleRequest', error: e, stackTrace: e.stackTrace);
         switch (e.type) {
           case DioExceptionType.connectionError:
           case DioExceptionType.connectionTimeout:

@@ -1,4 +1,3 @@
-import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
 import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:json_annotation/json_annotation.dart';

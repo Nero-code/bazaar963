@@ -3,7 +3,10 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/auth/blocs/auth_cubit.dart';
+import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
+import 'package:bazaar963/app/presentation/favs/blocs/favorites_cubit.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
+import 'package:bazaar963/app/presentation/home/blocs/profile/profile_cubit.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
@@ -30,14 +33,15 @@ abstract class AppRouter {
         // The builder for your shell UI.
         builder: (context, state, navigationShell) {
           final locale = AppLocalizations.of(context)!;
+          final hasAccount = context.watch<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
           return Scaffold(
             body: navigationShell,
             floatingActionButtonLocation: .startFloat,
-            floatingActionButton: navigationShell.currentIndex == 0
+            floatingActionButton: navigationShell.currentIndex == 0 && hasAccount
                 ? FloatingActionButton.extended(
                     onPressed: () => context.push(AppRoutes.editMyAds()),
-                    label: Text(locale.addAd, style: TextStyle(fontWeight: .bold)),
-                    icon: Icon(Icons.add),
+                    label: Text(locale.addAd, style: const TextStyle(fontWeight: .bold)),
+                    icon: const Icon(Icons.add),
                   )
                 : null,
             bottomNavigationBar: NavigationBar(
@@ -48,9 +52,9 @@ abstract class AppRouter {
                 navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
               },
               destinations: [
-                NavigationDestination(icon: Icon(Icons.add), label: locale.myAds),
-                NavigationDestination(icon: Icon(Icons.home), label: locale.home),
-                NavigationDestination(icon: Icon(Icons.person), label: locale.account),
+                NavigationDestination(icon: const Icon(Icons.add), label: locale.myAds),
+                NavigationDestination(icon: const Icon(Icons.home), label: locale.home),
+                NavigationDestination(icon: const Icon(Icons.person), label: locale.account),
               ],
             ),
           );
@@ -70,7 +74,16 @@ abstract class AppRouter {
 
           // Branch for the third tab (Account).
           StatefulShellBranch(
-            routes: [GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountPage())],
+            routes: [
+              GoRoute(
+                path: AppRoutes.account,
+                builder: (context, state) => BlocProvider(
+                  lazy: false,
+                  create: (context) => ProfileCubit(sl())..getProfile(),
+                  child: const AccountPage(),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -101,7 +114,12 @@ abstract class AppRouter {
           );
         },
       ),
-      GoRoute(path: AppRoutes.favs, builder: (context, state) => const FavsScreen()),
+      GoRoute(
+        path: AppRoutes.favs,
+        builder: (context, state) {
+          return BlocProvider(create: (context) => FavoritesCubit(sl())..loadFirstPage(), child: const FavsScreen());
+        },
+      ),
       GoRoute(
         path: AppRoutes.search,
         builder: (context, state) {

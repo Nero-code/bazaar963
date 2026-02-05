@@ -35,22 +35,25 @@ class Filter {
     this.isFav,
   });
 
-  Map<String, dynamic> toJson() => {
-    'searchQuery': searchQuery,
-    'city': city?.id,
-    'manufacturer': manufacturer?.id,
-    'isUsed': isUsed,
-    'fuelType': fuelType,
-    'minPriceRange': priceRange?.$1,
-    'maxPriceRange': priceRange?.$2,
-    'category': category,
-    'availability': availability,
-    'usedKilometers': usedKilometers,
-    'isFav': isFav,
-    ...?carSpecs?.toJson(),
-    ...?truckSpecs?.toJson(),
-    ...?motorSpecs?.toJson(),
-  }..removeWhere((key, value) => value == null);
+  Map<String, dynamic> toJson() {
+    final json = {
+      'searchQuery': searchQuery,
+      'city': city?.id,
+      'manufacturer': manufacturer?.id,
+      'isUsed': isUsed,
+      'fuelType': fuelType?.name,
+      'priceFrom': priceRange?.$1,
+      'priceTo': priceRange?.$2,
+      'category': category?.name,
+      'availability': availability?.name,
+      'usedKilometers': usedKilometers,
+      'isFavorite': isFav?.toString(),
+      ...?carSpecs?.toJson(),
+      ...?truckSpecs?.toJson(),
+      ...?motorSpecs?.toJson(),
+    }..removeWhere((key, value) => value == null);
+    return json.map((key, value) => MapEntry(key, value.toString()));
+  }
 
   Filter copyWith({
     String? searchQuery,

@@ -5,7 +5,7 @@ import 'package:logger/logger.dart';
 
 abstract class AccountRemoteSource {
   Future<ProfileDto> getProfile();
-  Future<String> createProfile(ProfileDto profileDto);
+  Future<int> createProfile(ProfileDto profileDto);
   Future<void> updateProfile(ProfileDto profileDto);
 }
 
@@ -15,12 +15,8 @@ class AccountRemoteSourceImpl implements AccountRemoteSource {
 
   const AccountRemoteSourceImpl({required this.client, required this.logger});
   @override
-  Future<String> createProfile(ProfileDto profileDto) async {
-    final res = await client.postHandler(
-      ApiRoutes.profile,
-      profileDto.toJson(),
-      fromJson: (json) => json['id'] as String,
-    );
+  Future<int> createProfile(ProfileDto profileDto) async {
+    final res = await client.postHandler(ApiRoutes.profile, profileDto.toJson(), fromJson: (json) => json['id'] as int);
     return res!;
   }
 
@@ -31,6 +27,6 @@ class AccountRemoteSourceImpl implements AccountRemoteSource {
 
   @override
   Future<void> updateProfile(ProfileDto profileDto) {
-    return client.putHandler(ApiRoutes.profileEdit(profileDto.id), profileDto.toJson());
+    return client.putHandler(ApiRoutes.profileEdit(profileDto.id.toString()), profileDto.toJson());
   }
 }

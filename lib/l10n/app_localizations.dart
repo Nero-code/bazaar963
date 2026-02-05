@@ -134,24 +134,6 @@ abstract class AppLocalizations {
   /// **'Gender'**
   String get gender;
 
-  /// No description provided for @male.
-  ///
-  /// In en, this message translates to:
-  /// **'Male'**
-  String get male;
-
-  /// No description provided for @female.
-  ///
-  /// In en, this message translates to:
-  /// **'Female'**
-  String get female;
-
-  /// No description provided for @other.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get other;
-
   /// No description provided for @phoneNumber.
   ///
   /// In en, this message translates to:
@@ -361,6 +343,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Truck BodyType'**
   String get truckBodyType;
+
+  /// No description provided for @sellerType.
+  ///
+  /// In en, this message translates to:
+  /// **'ٍSeller Type'**
+  String get sellerType;
 
   /// No description provided for @axisCount.
   ///
@@ -589,6 +577,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unexpected error'**
   String get unexpectedError;
+
+  /// No description provided for @logoutQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout?'**
+  String get logoutQuestion;
+
+  /// No description provided for @areYouSureYouWantToLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get areYouSureYouWantToLogout;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
 }
 
 class _AppLocalizationsDelegate

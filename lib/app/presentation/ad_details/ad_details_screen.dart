@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
@@ -20,7 +20,7 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     // Placeholder data - replace with actual data from your model
-    final vehicleAd = VehicleAd.empty();
+    final vehicleAd = VehicleFull.empty();
 
     return Scaffold(
       body: CustomScrollView(
@@ -163,12 +163,12 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
     );
   }
 
-  Widget _buildDetailsTable(BuildContext context, VehicleAd ad) {
+  Widget _buildDetailsTable(BuildContext context, VehicleFull ad) {
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Table(
       columnWidths: const {0: FlexColumnWidth(), 1: FlexColumnWidth()},
-      border: TableBorder.all(borderRadius: BorderRadius.vertical(top: Radius.circular(false ? 15 : 0)), width: .1),
+      border: TableBorder.all(borderRadius: BorderRadius.vertical(top: Radius.circular(0)), width: .1),
       children: [
         _buildTableRow(l10n.category, rtl ? ad.category.ar : ad.category.en, true, true),
         _buildTableRow(l10n.manufacturer, ad.manufacturer?.name ?? 'N/A', false),

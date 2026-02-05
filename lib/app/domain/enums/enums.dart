@@ -191,7 +191,7 @@ enum TruckBodyType {
 }
 
 enum Gender {
-  other(en: 'other', ar: 'اخر'),
+  notSpecified(en: 'other', ar: 'اخر'),
   male(en: 'Male', ar: 'ذكر'),
   female(en: 'Female', ar: 'انثى');
 

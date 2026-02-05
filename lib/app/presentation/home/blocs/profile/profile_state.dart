@@ -4,8 +4,8 @@ part of 'profile_cubit.dart';
 abstract class ProfileState with _$ProfileState {
   const factory ProfileState({
     Profile? profile,
-    @Default(true) bool isLoading,
+    @Default(false) bool isLoading,
     @Default(false) bool isError,
-    AccountFailure? failure,
+    ProfileFailure? failure,
   }) = _ProfileState;
 }

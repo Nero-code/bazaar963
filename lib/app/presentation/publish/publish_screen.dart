@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
-import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/publish/blocs/publish_cubit.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
@@ -24,14 +24,14 @@ class PublishScreen extends StatefulWidget {
 
 class _PublishScreenState extends State<PublishScreen> {
   final _formKey = GlobalKey<FormState>();
-  late VehicleAd _ad;
+  late VehicleFull _ad;
   final List<XFile> _vehicleImages = [];
   late bool isCreate;
 
   @override
   void initState() {
     super.initState();
-    _ad = VehicleAd.empty();
+    _ad = VehicleFull.empty();
     // TODO: If idOfCurrentPosting is not null, fetch the ad from your data source and populate _ad with the fetched data.
     isCreate = widget.idOfCurrentPosting == '0';
     if (!isCreate) {
@@ -54,7 +54,7 @@ class _PublishScreenState extends State<PublishScreen> {
             context: context,
             builder: (context) => AlertDialog(
               icon: Icon(Icons.close),
-              title: Text('Something Went Wrong!'),
+              title: Text(l10n.unexpectedError),
               content: Text(
                 state.failure?.when(
                       noMoreContent: () => l10n.noMoreContent,

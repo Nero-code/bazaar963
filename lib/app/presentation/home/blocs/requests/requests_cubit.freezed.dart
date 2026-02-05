@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RequestsState {
 
- List<PublishRequest> get requests; bool get isLoading; dynamic get hasError; AdsFailure? get failure;
+ List<PublishRequest> get requests; int get page; bool get isLoading; dynamic get hasError; AdsFailure? get failure;
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $RequestsStateCopyWith<RequestsState> get copyWith => _$RequestsStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestsState&&const DeepCollectionEquality().equals(other.requests, requests)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.hasError, hasError)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestsState&&const DeepCollectionEquality().equals(other.requests, requests)&&(identical(other.page, page) || other.page == page)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.hasError, hasError)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(requests),isLoading,const DeepCollectionEquality().hash(hasError),failure);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(requests),page,isLoading,const DeepCollectionEquality().hash(hasError),failure);
 
 @override
 String toString() {
-  return 'RequestsState(requests: $requests, isLoading: $isLoading, hasError: $hasError, failure: $failure)';
+  return 'RequestsState(requests: $requests, page: $page, isLoading: $isLoading, hasError: $hasError, failure: $failure)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $RequestsStateCopyWith<$Res>  {
   factory $RequestsStateCopyWith(RequestsState value, $Res Function(RequestsState) _then) = _$RequestsStateCopyWithImpl;
 @useResult
 $Res call({
- List<PublishRequest> requests, bool isLoading, dynamic hasError, AdsFailure? failure
+ List<PublishRequest> requests, int page, bool isLoading, dynamic hasError, AdsFailure? failure
 });
 
 
@@ -62,10 +62,11 @@ class _$RequestsStateCopyWithImpl<$Res>
 
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? requests = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? requests = null,Object? page = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
-as List<PublishRequest>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as List<PublishRequest>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hasError: freezed == hasError ? _self.hasError : hasError // ignore: cast_nullable_to_non_nullable
 as dynamic,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AdsFailure?,
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RequestsState() when $default != null:
-return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);case _:
+return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  bool isLoading,  dynamic hasError,  AdsFailure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _RequestsState():
-return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);case _:
+return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);cas
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PublishRequest> requests,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _RequestsState() when $default != null:
-return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);case _:
+return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.requests,_that.isLoading,_that.hasError,_that.failure);cas
 
 
 class _RequestsState implements RequestsState {
-  const _RequestsState({required final  List<PublishRequest> requests, this.isLoading = false, this.hasError = false, this.failure}): _requests = requests;
+  const _RequestsState({required final  List<PublishRequest> requests, this.page = 1, this.isLoading = false, this.hasError = false, this.failure}): _requests = requests;
   
 
  final  List<PublishRequest> _requests;
@@ -231,6 +232,7 @@ class _RequestsState implements RequestsState {
   return EqualUnmodifiableListView(_requests);
 }
 
+@override@JsonKey() final  int page;
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  dynamic hasError;
 @override final  AdsFailure? failure;
@@ -245,16 +247,16 @@ _$RequestsStateCopyWith<_RequestsState> get copyWith => __$RequestsStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RequestsState&&const DeepCollectionEquality().equals(other._requests, _requests)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.hasError, hasError)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RequestsState&&const DeepCollectionEquality().equals(other._requests, _requests)&&(identical(other.page, page) || other.page == page)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&const DeepCollectionEquality().equals(other.hasError, hasError)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_requests),isLoading,const DeepCollectionEquality().hash(hasError),failure);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_requests),page,isLoading,const DeepCollectionEquality().hash(hasError),failure);
 
 @override
 String toString() {
-  return 'RequestsState(requests: $requests, isLoading: $isLoading, hasError: $hasError, failure: $failure)';
+  return 'RequestsState(requests: $requests, page: $page, isLoading: $isLoading, hasError: $hasError, failure: $failure)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$RequestsStateCopyWith<$Res> implements $RequestsStateCopy
   factory _$RequestsStateCopyWith(_RequestsState value, $Res Function(_RequestsState) _then) = __$RequestsStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<PublishRequest> requests, bool isLoading, dynamic hasError, AdsFailure? failure
+ List<PublishRequest> requests, int page, bool isLoading, dynamic hasError, AdsFailure? failure
 });
 
 
@@ -282,10 +284,11 @@ class __$RequestsStateCopyWithImpl<$Res>
 
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? requests = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? requests = null,Object? page = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
   return _then(_RequestsState(
 requests: null == requests ? _self._requests : requests // ignore: cast_nullable_to_non_nullable
-as List<PublishRequest>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
+as List<PublishRequest>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hasError: freezed == hasError ? _self.hasError : hasError // ignore: cast_nullable_to_non_nullable
 as dynamic,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AdsFailure?,

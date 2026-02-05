@@ -5,9 +5,6 @@
   "name": "Name",
   "dateOfBirth": "Date of Birth",
   "gender": "Gender",
-  "male": "Male",
-  "female": "Female",
-  "other": "Other",
   "phoneNumber": "Phone Number",
   "language": "Language",
   "save": "Save",
@@ -43,6 +40,7 @@
   "motorTransmission": "Motorcycle Transmission",
   "truckSpecifications": "Truck Specifications",
   "truckBodyType": "Truck BodyType",
+  "sellerType": "ٍSeller Type",
   "axisCount": "Axis Count",
   "backstorageLength": "Backstorage Length",
   "backstorageHeight": "Backstorage Height",
@@ -122,5 +120,9 @@
   "noMoreContent": "No more content",
   "noInternetConnection": "No internet connection",
   "serverError": "Server error",
-  "unexpectedError": "Unexpected error"
+  "unexpectedError": "Unexpected error",
+  "logoutQuestion": "Logout?",
+  "areYouSureYouWantToLogout": "Are you sure you want to logout?",
+  "cancel": "Cancel",
+  "logout": "Logout"
 }

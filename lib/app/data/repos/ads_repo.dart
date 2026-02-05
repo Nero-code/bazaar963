@@ -1,12 +1,14 @@
-import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
+import 'package:bazaar963/app/data/dtos/vehicles/vehicle_full_dto.dart';
 import 'package:bazaar963/app/data/sources/remote/ads_remote_source.dart';
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/entities/ads/extra.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/entities/publish_request.dart';
 import 'package:bazaar963/app/services/network_info.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
+import 'package:bazaar963/core/errors/exceptions.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
@@ -21,16 +23,35 @@ class AdsRepo implements AdsContract {
   final Logger _logger;
 
   @override
-  Future<Either<AdsFailure, List<VehicleAd>>> getAds({required int page, Filter? filter}) async {
+  Future<Either<AdsFailure, List<VehicleAd>>> getAds({
+    required int page,
+    Filter? filter,
+    bool searchMode = false,
+  }) async {
+    _logger.t('getAds');
     return _handleRequest(
-      () => _remoteSource.getAds(page: page, filter: filter),
+      () => _remoteSource.getAds(page: page, filter: filter, searchMode: searchMode),
       (res) => res.map((e) => e.toEntity()).toList(),
     );
   }
 
   @override
-  Future<Either<AdsFailure, VehicleAd>> getAdDetails({required String id}) {
+  Future<Either<AdsFailure, VehicleFull>> getAdDetails({required String id}) {
+    _logger.t('getAdDetails');
     return _handleRequest(() => _remoteSource.getAdDetails(id: id), (res) => res.toEntity());
+  }
+
+  @override
+  Future<Either<AdsFailure, List<VehicleAd>>> getFavoriteAds({required int page}) async {
+    return _handleRequest(() => _remoteSource.getFavoriteAds(page: page), (r) => r.map((e) => e.toEntity()).toList());
+  }
+
+  @override
+  Future<Either<AdsFailure, List<VehicleAd>>> searchAds({required int page, Filter? filter}) async {
+    return _handleRequest(
+      () => _remoteSource.searchAds(page: page, filter: filter),
+      (r) => r.map((e) => e.toEntity()).toList(),
+    );
   }
 
   @override
@@ -40,6 +61,7 @@ class AdsRepo implements AdsContract {
 
   @override
   Future<Either<AdsFailure, Extra>> getExtras() async {
+    _logger.t('getExtras');
     if (await _networkInfo.hasInternetAccess) {
       try {
         final res = await _remoteSource.getExtras();
@@ -60,18 +82,21 @@ class AdsRepo implements AdsContract {
   }
 
   @override
-  Future<Either<AdsFailure, List<PublishRequest>>> getPublishRequests() async {
-    return _handleRequest(() => _remoteSource.getPublishRequests(), (res) => res.map((e) => e.toEntity()).toList());
+  Future<Either<AdsFailure, List<PublishRequest>>> getPublishRequests({int page = 1}) async {
+    return _handleRequest(
+      () => _remoteSource.getPublishRequests(page: page),
+      (res) => res.map((e) => e.toEntity()).toList(),
+    );
   }
 
   @override
-  Future<Either<AdsFailure, VehicleAd>> getPublishRequestDetails(String id) {
+  Future<Either<AdsFailure, VehicleFull>> getPublishRequestDetails(String id) {
     return _handleRequest(() => _remoteSource.getPublishRequestDetails(id), (res) => res.toEntity());
   }
 
   @override
-  Future<Either<AdsFailure, Unit>> addRequest({required VehicleAd ad}) {
-    return _handleRequest(() => _remoteSource.addRequest(VehicleAdDto.fromEntity(ad)), (res) => unit);
+  Future<Either<AdsFailure, Unit>> addRequest({required VehicleFull ad}) {
+    return _handleRequest(() => _remoteSource.addRequest(VehicleFullDto.fromEntity(ad)), (res) => unit);
   }
 
   @override
@@ -82,11 +107,12 @@ class AdsRepo implements AdsContract {
   /// A reusable wrapper for handling API requests and their specific errors.
   Future<Either<AdsFailure, R>> _handleRequest<T, R>(Future<T> Function() request, R Function(T res) onSuccess) async {
     if (await _networkInfo.hasInternetAccess) {
+      _logger.d('Ads Repo has connection!');
       try {
         final res = await request();
         return Right(onSuccess(res));
-      } on DioException catch (e) {
-        _logger.e('DioException in _handleRequest', error: e);
+      } on DioException catch (e, s) {
+        _logger.e('DioException in _handleRequest', error: e, stackTrace: s);
         switch (e.type) {
           case DioExceptionType.connectionError:
           case DioExceptionType.connectionTimeout:
@@ -102,8 +128,10 @@ class AdsRepo implements AdsContract {
             break; // Fall through for other types like 'cancel'
         }
         return Left(AdsFailure.unexpectedError()); // Default for unhandled Dio errors
-      } catch (e) {
-        _logger.e('Error from `AdsRepo` -> `getAds`', error: e);
+      } on NoContentException {
+        return Left(AdsFailure.noMoreContent());
+      } catch (e, s) {
+        _logger.e('Error $e', error: e, stackTrace: s);
         return Left(AdsFailure.unexpectedError());
       }
     }

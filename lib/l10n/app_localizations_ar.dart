@@ -27,15 +27,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gender => 'الجنس';
 
   @override
-  String get male => 'ذكر';
-
-  @override
-  String get female => 'أنثى';
-
-  @override
-  String get other => 'آخر';
-
-  @override
   String get phoneNumber => 'رقم الهاتف';
 
   @override
@@ -139,6 +130,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get truckBodyType => 'نوع جسم الشاحنة';
+
+  @override
+  String get sellerType => 'نوع البائع';
 
   @override
   String get axisCount => 'عدد المحاور';
@@ -319,4 +313,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unexpectedError => 'خطأ غير متوقع';
+
+  @override
+  String get logoutQuestion => 'تسجيل الخروج؟';
+
+  @override
+  String get areYouSureYouWantToLogout => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get logout => 'تسجيل الخروج';
 }

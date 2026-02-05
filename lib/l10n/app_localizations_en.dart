@@ -27,15 +27,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gender => 'Gender';
 
   @override
-  String get male => 'Male';
-
-  @override
-  String get female => 'Female';
-
-  @override
-  String get other => 'Other';
-
-  @override
   String get phoneNumber => 'Phone Number';
 
   @override
@@ -139,6 +130,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get truckBodyType => 'Truck BodyType';
+
+  @override
+  String get sellerType => 'ٍSeller Type';
 
   @override
   String get axisCount => 'Axis Count';
@@ -301,4 +295,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unexpectedError => 'Unexpected error';
+
+  @override
+  String get logoutQuestion => 'Logout?';
+
+  @override
+  String get areYouSureYouWantToLogout => 'Are you sure you want to logout?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get logout => 'Logout';
 }

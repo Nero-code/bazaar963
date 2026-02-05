@@ -7,7 +7,7 @@ import 'package:bazaar963/app/domain/entities/filters/truck_specs_filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
-import 'package:bazaar963/app/presentation/search/blocs/filters_cubit.dart';
+import 'package:bazaar963/app/presentation/search/blocs/filters/filters_cubit.dart';
 import 'package:bazaar963/app/presentation/search/widgets/price_range_filter.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
@@ -30,10 +30,6 @@ class _SearchScreenState extends State<SearchScreen> {
   final spacing = 10.0;
   final specsSpacing = 10.0;
 
-  // Dummy data for cities and manufacturers
-  final List<City> _cities = [];
-  final List<ManufacturerModel> _manufacturers = [];
-
   @override
   void initState() {
     super.initState();
@@ -50,6 +46,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return PopScope(
       onPopInvokedWithResult: (didPop, result) => context.read<AdsBloc>().add(const AdsEvent.loadFirstPage()),
@@ -86,17 +83,17 @@ class _SearchScreenState extends State<SearchScreen> {
                 return Center(
                   child: Text(
                     state.failure?.when(
-                          noInternetConnection: () => 'noInternetConnection',
-                          unexpectedError: () => 'unexpectedError',
-                          noMoreContent: () => 'noMoreContent',
-                          serverError: () => 'serverError',
+                          noInternetConnection: () => l10n.noInternetConnection,
+                          unexpectedError: () => l10n.unexpectedError,
+                          noMoreContent: () => l10n.noMoreContent,
+                          serverError: () => l10n.serverError,
                         ) ??
-                        '',
+                        l10n.unexpectedError,
                   ),
                 );
               }
               if (ads.isEmpty) {
-                return const Center(child: Text('No ads found'));
+                return Center(child: Text(l10n.noAdsFound));
               }
               return CustomScrollView(
                 slivers: [
@@ -105,12 +102,12 @@ class _SearchScreenState extends State<SearchScreen> {
                     sliver: SliverGrid(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
-                        childAspectRatio: 43 / 50, // 81.99%
+                        childAspectRatio: 3 / 4, // 81.99%
                         mainAxisSpacing: spacing,
                         crossAxisSpacing: spacing,
                       ),
                       delegate: SliverChildBuilderDelegate((context, index) {
-                        return AdWidget(onTap: () {});
+                        return AdWidget(ad: state.ads[index],isFav: state.favIds.contains(state.ads[index].id.toString()),);
                       }, childCount: ads.length),
                     ),
                   ),

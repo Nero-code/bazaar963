@@ -2,7 +2,7 @@ class InvalidTokenException implements Exception {}
 
 //%%%%%%%%%%%%%%%%%%%%%%%%%%%
 //  Remote-Source Exceptions.
-// class NoContentException implements Exception {}
+class NoContentException implements Exception {}
 //
 // class NotFoundException implements Exception {}
 //

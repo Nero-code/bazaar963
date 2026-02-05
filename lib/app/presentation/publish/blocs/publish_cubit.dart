@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
+import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/usecases/ads_usecases.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,7 +18,7 @@ class PublishCubit extends Cubit<PublishState> {
     );
   }
 
-  Future<void> addRequest(VehicleAd ad) async {
+  Future<void> addRequest(VehicleFull ad) async {
     emit(state.copyWith(isLoading: true));
     final either = await _usecases.addRequest(ad);
     either.fold(

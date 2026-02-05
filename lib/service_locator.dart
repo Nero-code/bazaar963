@@ -28,7 +28,7 @@ Future<void> init() async {
   final prefs = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => prefs);
 
-  final logger = Logger();
+  final logger = Logger(printer: PrettyPrinter(methodCount: 8, errorMethodCount: 15));
   sl.registerLazySingleton(() => logger);
 
   sl.registerLazySingleton(
@@ -40,7 +40,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => DioClientHelper(client: sl(), tokenService: sl(), logger: sl()));
 
   //  L O C A L     S O U R C E S
-  sl.registerFactory<AccountLocalSource>(() => AccountLocalSourceImpl(tokenService: sl(), logger: sl()));
+  sl.registerFactory<AccountLocalSource>(() => AccountLocalSourceImpl(tokenService: sl()));
 
   //  R E M O T E   S O U R C E S
   sl.registerFactory<AdsRemoteSource>(() => AdsRemoteSourceImpl(sl()));
@@ -49,7 +49,9 @@ Future<void> init() async {
 
   //  R E P O S I T O R I E S
   sl.registerLazySingleton<AdsContract>(() => AdsRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
-  sl.registerLazySingleton<AccountContract>(() => AccountRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
+  sl.registerLazySingleton<AccountContract>(
+    () => AccountRepo(remoteSource: sl(), localSource: sl(), networkInfo: sl(), logger: sl()),
+  );
   sl.registerLazySingleton<AuthContract>(
     () => AuthRepo(remoteSource: sl(), localSource: sl(), networkInfo: sl(), logger: sl()),
   );

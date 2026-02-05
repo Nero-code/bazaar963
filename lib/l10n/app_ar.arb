@@ -5,9 +5,7 @@
   "name": "الاسم",
   "dateOfBirth": "تاريخ الميلاد",
   "gender": "الجنس",
-  "male": "ذكر",
-  "female": "أنثى",
-  "other": "آخر",
+
   "phoneNumber": "رقم الهاتف",
   "language": "اللغة",
   "save": "حفظ",
@@ -47,6 +45,7 @@
   "backstorageLength": "طول التخزين الخلفي",
   "backstorageHeight": "ارتفاع التخزين الخلفي",
   "trucksUsageType": "نوع استخدام الشاحنة",
+  "sellerType": "نوع البائع",
   "contactSeller": "تواصل مع البائع",
   "details": "التفاصيل",
   "manufactureYear": "سنة الصنع",
@@ -122,5 +121,9 @@
   "noMoreContent": "لا يوجد المزيد من المحتوى",
   "noInternetConnection": "لا يوجد اتصال بالإنترنت",
   "serverError": "خطأ في الخادم",
-  "unexpectedError": "خطأ غير متوقع"
+  "unexpectedError": "خطأ غير متوقع",
+  "logoutQuestion": "تسجيل الخروج؟",
+  "areYouSureYouWantToLogout": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "cancel": "إلغاء",
+  "logout": "تسجيل الخروج"
 }

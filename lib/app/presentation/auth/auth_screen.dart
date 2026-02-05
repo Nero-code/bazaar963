@@ -56,6 +56,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       enabled: !codeSent,
                       decoration: InputDecoration(
                         labelText: 'Email',
+                        hintText: 'john.doe@gmail.com',
                         icon: Icon(Icons.person),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                       ),
@@ -67,6 +68,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         maxLength: 6,
                         decoration: InputDecoration(
                           labelText: 'Code',
+                          hintText: '000 000',
                           icon: Icon(Icons.lock),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                         ),

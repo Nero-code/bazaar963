@@ -34,7 +34,7 @@ class SingleTokenService {
   Future<bool> isTokenValid() async {
     final token = await _storage.read(key: _accessTokenKey);
     final expirationDateString = await _storage.read(key: _expirationDate);
-    _logger.t('token: ${token?.length},\nexpirationDate$expirationDateString)');
+    _logger.t('token: ${token?.length},\nexpirationDate $expirationDateString)');
     if (token == null || token.isEmpty || expirationDateString == null || expirationDateString.isEmpty) {
       _logger.i('Token either not found or has expired!');
       return false;

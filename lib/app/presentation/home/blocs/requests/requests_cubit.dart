@@ -10,12 +10,12 @@ part 'requests_state.dart';
 class RequestsCubit extends Cubit<RequestsState> {
   final AdsUsecases _usecases;
   RequestsCubit(this._usecases) : super(const RequestsState(requests: []));
-  Future<void> getRequests() async {
+  Future<void> getRequests({int page = 1}) async {
     emit(state.copyWith(isLoading: true));
-    final either = await _usecases.getRequests();
+    final either = await _usecases.getRequests(page: page);
     either.fold(
       (l) => emit(state.copyWith(failure: l, isLoading: false, hasError: true)),
-      (r) => emit(state.copyWith(requests: r, isLoading: false, hasError: false)),
+      (r) => emit(state.copyWith(requests: state.requests + r, isLoading: false, hasError: false, page: page)),
     );
   }
 }

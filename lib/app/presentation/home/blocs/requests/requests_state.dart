@@ -4,6 +4,7 @@ part of 'requests_cubit.dart';
 abstract class RequestsState with _$RequestsState {
   const factory RequestsState({
     required List<PublishRequest> requests,
+    @Default(1) int page,
     @Default(false) bool isLoading,
     @Default(false) hasError,
     AdsFailure? failure,

@@ -125,11 +125,11 @@ return like(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Filter? filter)?  loadFirstPage,TResult Function( int page,  Filter? filter)?  loadMorePages,TResult Function( String adId)?  like,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Filter? filter,  bool searchMode)?  loadFirstPage,TResult Function( int page,  Filter? filter,  bool searchMode)?  loadMorePages,TResult Function( String adId)?  like,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoadFirstPage() when loadFirstPage != null:
-return loadFirstPage(_that.filter);case _LoadMorePages() when loadMorePages != null:
-return loadMorePages(_that.page,_that.filter);case _Like() when like != null:
+return loadFirstPage(_that.filter,_that.searchMode);case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that.page,_that.filter,_that.searchMode);case _Like() when like != null:
 return like(_that.adId);case _:
   return orElse();
 
@@ -148,11 +148,11 @@ return like(_that.adId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Filter? filter)  loadFirstPage,required TResult Function( int page,  Filter? filter)  loadMorePages,required TResult Function( String adId)  like,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Filter? filter,  bool searchMode)  loadFirstPage,required TResult Function( int page,  Filter? filter,  bool searchMode)  loadMorePages,required TResult Function( String adId)  like,}) {final _that = this;
 switch (_that) {
 case _LoadFirstPage():
-return loadFirstPage(_that.filter);case _LoadMorePages():
-return loadMorePages(_that.page,_that.filter);case _Like():
+return loadFirstPage(_that.filter,_that.searchMode);case _LoadMorePages():
+return loadMorePages(_that.page,_that.filter,_that.searchMode);case _Like():
 return like(_that.adId);case _:
   throw StateError('Unexpected subclass');
 
@@ -170,11 +170,11 @@ return like(_that.adId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Filter? filter)?  loadFirstPage,TResult? Function( int page,  Filter? filter)?  loadMorePages,TResult? Function( String adId)?  like,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Filter? filter,  bool searchMode)?  loadFirstPage,TResult? Function( int page,  Filter? filter,  bool searchMode)?  loadMorePages,TResult? Function( String adId)?  like,}) {final _that = this;
 switch (_that) {
 case _LoadFirstPage() when loadFirstPage != null:
-return loadFirstPage(_that.filter);case _LoadMorePages() when loadMorePages != null:
-return loadMorePages(_that.page,_that.filter);case _Like() when like != null:
+return loadFirstPage(_that.filter,_that.searchMode);case _LoadMorePages() when loadMorePages != null:
+return loadMorePages(_that.page,_that.filter,_that.searchMode);case _Like() when like != null:
 return like(_that.adId);case _:
   return null;
 
@@ -187,10 +187,11 @@ return like(_that.adId);case _:
 
 
 class _LoadFirstPage implements AdsEvent {
-  const _LoadFirstPage({this.filter});
+  const _LoadFirstPage({this.filter, this.searchMode = false});
   
 
  final  Filter? filter;
+@JsonKey() final  bool searchMode;
 
 /// Create a copy of AdsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -202,16 +203,16 @@ _$LoadFirstPageCopyWith<_LoadFirstPage> get copyWith => __$LoadFirstPageCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadFirstPage&&(identical(other.filter, filter) || other.filter == filter));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadFirstPage&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.searchMode, searchMode) || other.searchMode == searchMode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,filter);
+int get hashCode => Object.hash(runtimeType,filter,searchMode);
 
 @override
 String toString() {
-  return 'AdsEvent.loadFirstPage(filter: $filter)';
+  return 'AdsEvent.loadFirstPage(filter: $filter, searchMode: $searchMode)';
 }
 
 
@@ -222,7 +223,7 @@ abstract mixin class _$LoadFirstPageCopyWith<$Res> implements $AdsEventCopyWith<
   factory _$LoadFirstPageCopyWith(_LoadFirstPage value, $Res Function(_LoadFirstPage) _then) = __$LoadFirstPageCopyWithImpl;
 @useResult
 $Res call({
- Filter? filter
+ Filter? filter, bool searchMode
 });
 
 
@@ -239,10 +240,11 @@ class __$LoadFirstPageCopyWithImpl<$Res>
 
 /// Create a copy of AdsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? filter = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? filter = freezed,Object? searchMode = null,}) {
   return _then(_LoadFirstPage(
 filter: freezed == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as Filter?,
+as Filter?,searchMode: null == searchMode ? _self.searchMode : searchMode // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -253,11 +255,12 @@ as Filter?,
 
 
 class _LoadMorePages implements AdsEvent {
-  const _LoadMorePages({required this.page, this.filter});
+  const _LoadMorePages({required this.page, this.filter, this.searchMode = false});
   
 
  final  int page;
  final  Filter? filter;
+@JsonKey() final  bool searchMode;
 
 /// Create a copy of AdsEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -269,16 +272,16 @@ _$LoadMorePagesCopyWith<_LoadMorePages> get copyWith => __$LoadMorePagesCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadMorePages&&(identical(other.page, page) || other.page == page)&&(identical(other.filter, filter) || other.filter == filter));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoadMorePages&&(identical(other.page, page) || other.page == page)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.searchMode, searchMode) || other.searchMode == searchMode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,page,filter);
+int get hashCode => Object.hash(runtimeType,page,filter,searchMode);
 
 @override
 String toString() {
-  return 'AdsEvent.loadMorePages(page: $page, filter: $filter)';
+  return 'AdsEvent.loadMorePages(page: $page, filter: $filter, searchMode: $searchMode)';
 }
 
 
@@ -289,7 +292,7 @@ abstract mixin class _$LoadMorePagesCopyWith<$Res> implements $AdsEventCopyWith<
   factory _$LoadMorePagesCopyWith(_LoadMorePages value, $Res Function(_LoadMorePages) _then) = __$LoadMorePagesCopyWithImpl;
 @useResult
 $Res call({
- int page, Filter? filter
+ int page, Filter? filter, bool searchMode
 });
 
 
@@ -306,11 +309,12 @@ class __$LoadMorePagesCopyWithImpl<$Res>
 
 /// Create a copy of AdsEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? page = null,Object? filter = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? page = null,Object? filter = freezed,Object? searchMode = null,}) {
   return _then(_LoadMorePages(
 page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,filter: freezed == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
-as Filter?,
+as Filter?,searchMode: null == searchMode ? _self.searchMode : searchMode // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -386,7 +390,7 @@ as String,
 /// @nodoc
 mixin _$AdsState {
 
- AdsStatus get status; List<VehicleAd> get ads; Set<String> get favIds; int get currentPage; AdsFailure? get failure;
+ AdsStatus get status; List<VehicleAd> get ads; Set<String> get favIds; int get currentPage; bool get searchMode; AdsFailure? get failure;
 /// Create a copy of AdsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -397,16 +401,16 @@ $AdsStateCopyWith<AdsState> get copyWith => _$AdsStateCopyWithImpl<AdsState>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.ads, ads)&&const DeepCollectionEquality().equals(other.favIds, favIds)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.ads, ads)&&const DeepCollectionEquality().equals(other.favIds, favIds)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.searchMode, searchMode) || other.searchMode == searchMode)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(ads),const DeepCollectionEquality().hash(favIds),currentPage,failure);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(ads),const DeepCollectionEquality().hash(favIds),currentPage,searchMode,failure);
 
 @override
 String toString() {
-  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, currentPage: $currentPage, failure: $failure)';
+  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, currentPage: $currentPage, searchMode: $searchMode, failure: $failure)';
 }
 
 
@@ -417,7 +421,7 @@ abstract mixin class $AdsStateCopyWith<$Res>  {
   factory $AdsStateCopyWith(AdsState value, $Res Function(AdsState) _then) = _$AdsStateCopyWithImpl;
 @useResult
 $Res call({
- AdsStatus status, List<VehicleAd> ads, Set<String> favIds, int currentPage, AdsFailure? failure
+ AdsStatus status, List<VehicleAd> ads, Set<String> favIds, int currentPage, bool searchMode, AdsFailure? failure
 });
 
 
@@ -434,13 +438,14 @@ class _$AdsStateCopyWithImpl<$Res>
 
 /// Create a copy of AdsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? currentPage = null,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? currentPage = null,Object? searchMode = null,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AdsStatus,ads: null == ads ? _self.ads : ads // ignore: cast_nullable_to_non_nullable
 as List<VehicleAd>,favIds: null == favIds ? _self.favIds : favIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
-as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as int,searchMode: null == searchMode ? _self.searchMode : searchMode // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AdsFailure?,
   ));
 }
@@ -538,10 +543,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  bool searchMode,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AdsState() when $default != null:
-return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.failure);case _:
+return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.searchMode,_that.failure);case _:
   return orElse();
 
 }
@@ -559,10 +564,10 @@ return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.fail
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  AdsFailure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  bool searchMode,  AdsFailure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _AdsState():
-return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.failure);case _:
+return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.searchMode,_that.failure);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -579,10 +584,10 @@ return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.fail
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  AdsFailure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( AdsStatus status,  List<VehicleAd> ads,  Set<String> favIds,  int currentPage,  bool searchMode,  AdsFailure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _AdsState() when $default != null:
-return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.failure);case _:
+return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.searchMode,_that.failure);case _:
   return null;
 
 }
@@ -594,7 +599,7 @@ return $default(_that.status,_that.ads,_that.favIds,_that.currentPage,_that.fail
 
 
 class _AdsState implements AdsState {
-  const _AdsState({this.status = AdsStatus.initial, final  List<VehicleAd> ads = const [], final  Set<String> favIds = const {}, this.currentPage = 0, this.failure}): _ads = ads,_favIds = favIds;
+  const _AdsState({this.status = AdsStatus.initial, final  List<VehicleAd> ads = const [], final  Set<String> favIds = const {}, this.currentPage = 1, this.searchMode = false, this.failure}): _ads = ads,_favIds = favIds;
   
 
 @override@JsonKey() final  AdsStatus status;
@@ -613,6 +618,7 @@ class _AdsState implements AdsState {
 }
 
 @override@JsonKey() final  int currentPage;
+@override@JsonKey() final  bool searchMode;
 @override final  AdsFailure? failure;
 
 /// Create a copy of AdsState
@@ -625,16 +631,16 @@ _$AdsStateCopyWith<_AdsState> get copyWith => __$AdsStateCopyWithImpl<_AdsState>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._ads, _ads)&&const DeepCollectionEquality().equals(other._favIds, _favIds)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AdsState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other._ads, _ads)&&const DeepCollectionEquality().equals(other._favIds, _favIds)&&(identical(other.currentPage, currentPage) || other.currentPage == currentPage)&&(identical(other.searchMode, searchMode) || other.searchMode == searchMode)&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_ads),const DeepCollectionEquality().hash(_favIds),currentPage,failure);
+int get hashCode => Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_ads),const DeepCollectionEquality().hash(_favIds),currentPage,searchMode,failure);
 
 @override
 String toString() {
-  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, currentPage: $currentPage, failure: $failure)';
+  return 'AdsState(status: $status, ads: $ads, favIds: $favIds, currentPage: $currentPage, searchMode: $searchMode, failure: $failure)';
 }
 
 
@@ -645,7 +651,7 @@ abstract mixin class _$AdsStateCopyWith<$Res> implements $AdsStateCopyWith<$Res>
   factory _$AdsStateCopyWith(_AdsState value, $Res Function(_AdsState) _then) = __$AdsStateCopyWithImpl;
 @override @useResult
 $Res call({
- AdsStatus status, List<VehicleAd> ads, Set<String> favIds, int currentPage, AdsFailure? failure
+ AdsStatus status, List<VehicleAd> ads, Set<String> favIds, int currentPage, bool searchMode, AdsFailure? failure
 });
 
 
@@ -662,13 +668,14 @@ class __$AdsStateCopyWithImpl<$Res>
 
 /// Create a copy of AdsState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? currentPage = null,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? ads = null,Object? favIds = null,Object? currentPage = null,Object? searchMode = null,Object? failure = freezed,}) {
   return _then(_AdsState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AdsStatus,ads: null == ads ? _self._ads : ads // ignore: cast_nullable_to_non_nullable
 as List<VehicleAd>,favIds: null == favIds ? _self._favIds : favIds // ignore: cast_nullable_to_non_nullable
 as Set<String>,currentPage: null == currentPage ? _self.currentPage : currentPage // ignore: cast_nullable_to_non_nullable
-as int,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as int,searchMode: null == searchMode ? _self.searchMode : searchMode // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as AdsFailure?,
   ));
 }

@@ -7,56 +7,34 @@ part of 'vehicle_ad_dto.dart';
 // **************************************************************************
 
 VehicleAdDto _$VehicleAdDtoFromJson(Map<String, dynamic> json) => VehicleAdDto(
-  id: (json['id'] as num?)?.toInt(),
-  city: json['city'] == null
-      ? null
-      : CityDto.fromJson(json['city'] as Map<String, dynamic>),
-  manufacturer: json['manufacturer'] == null
-      ? null
-      : ManufacturerDto.fromJson(json['manufacturer'] as Map<String, dynamic>),
+  id: (json['id'] as num).toInt(),
+  isFavorite: json['isFavorite'] as bool,
+  city: CityDto.fromJson(json['city'] as Map<String, dynamic>),
+  manModel: ManufacturerDto.fromJson(
+    json['vehicleModel'] as Map<String, dynamic>,
+  ),
   manufactureYear: (json['manufactureYear'] as num).toInt(),
-  isUsed: json['isUsed'] as bool,
+  thumbnail: json['thumbnail'] as String,
   fuelType: $enumDecode(_$FuelTypeEnumMap, json['fuelType']),
   installment: json['installment'] as bool,
-  postDate: DateTime.parse(json['postDate'] as String),
-  price: (json['price'] as num).toDouble(),
+  price: (json['price'] as num).toInt(),
   category: $enumDecode(_$CategoryEnumMap, json['category']),
-  availability: $enumDecode(_$AvailabilityEnumMap, json['availability']),
-  rentDuration: $enumDecode(_$RentDurationEnumMap, json['rentDuration']),
-  usedKilometers: (json['usedKilometers'] as num).toDouble(),
-  color: json['color'] as String,
-  carSpecs: json['carSpecs'] == null
-      ? null
-      : CarSpecsDto.fromJson(json['carSpecs'] as Map<String, dynamic>),
-  truckSpecs: json['truckSpecs'] == null
-      ? null
-      : TruckSpecsDto.fromJson(json['truckSpecs'] as Map<String, dynamic>),
-  motorSpecs: json['motorSpecs'] == null
-      ? null
-      : MotorSpecsDto.fromJson(json['motorSpecs'] as Map<String, dynamic>),
-  isFav: json['isFav'] as bool,
+  slug: json['slug'] as String,
 );
 
 Map<String, dynamic> _$VehicleAdDtoToJson(VehicleAdDto instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'city': instance.city?.toJson(),
-      'manufacturer': instance.manufacturer?.toJson(),
+      'isFavorite': instance.isFavorite,
+      'city': instance.city.toJson(),
+      'vehicleModel': instance.manModel.toJson(),
       'manufactureYear': instance.manufactureYear,
-      'isUsed': instance.isUsed,
+      'thumbnail': instance.thumbnail,
       'fuelType': _$FuelTypeEnumMap[instance.fuelType]!,
       'installment': instance.installment,
-      'postDate': instance.postDate.toIso8601String(),
       'price': instance.price,
       'category': _$CategoryEnumMap[instance.category]!,
-      'availability': _$AvailabilityEnumMap[instance.availability]!,
-      'rentDuration': _$RentDurationEnumMap[instance.rentDuration]!,
-      'usedKilometers': instance.usedKilometers,
-      'color': instance.color,
-      'carSpecs': instance.carSpecs?.toJson(),
-      'truckSpecs': instance.truckSpecs?.toJson(),
-      'motorSpecs': instance.motorSpecs?.toJson(),
-      'isFav': instance.isFav,
+      'slug': instance.slug,
     };
 
 const _$FuelTypeEnumMap = {
@@ -72,20 +50,4 @@ const _$CategoryEnumMap = {
   Category.passenger: 'passenger',
   Category.motorcycles: 'motorcycles',
   Category.trucks: 'trucks',
-};
-
-const _$AvailabilityEnumMap = {
-  Availability.notSpecified: 'notSpecified',
-  Availability.rent: 'rent',
-  Availability.sale: 'sale',
-  Availability.sold: 'sold',
-  Availability.closed: 'closed',
-};
-
-const _$RentDurationEnumMap = {
-  RentDuration.notSpecified: 'notSpecified',
-  RentDuration.daily: 'daily',
-  RentDuration.monthly: 'monthly',
-  RentDuration.weekly: 'weekly',
-  RentDuration.yearly: 'yearly',
 };

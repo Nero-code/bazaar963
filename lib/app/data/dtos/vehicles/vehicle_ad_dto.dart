@@ -1,97 +1,67 @@
-import 'package:bazaar963/app/data/dtos/vehicles/car_specs_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/city_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/manufacturer_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/motor_specs_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/truck_specs_dto.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 
 part 'vehicle_ad_dto.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class VehicleAdDto {
-  final int? id;
-  final CityDto? city;
-  final ManufacturerDto? manufacturer;
+  final int id;
+  final bool isFavorite;
+  final CityDto city;
+  @JsonKey(name: 'vehicleModel')
+  final ManufacturerDto manModel;
   final int manufactureYear;
-  final bool isUsed;
+  final String thumbnail;
   final FuelType fuelType;
   final bool installment;
-  final DateTime postDate;
-  final double price;
+  final int price;
   final Category category;
-  final Availability availability;
-  final RentDuration rentDuration;
-  final double usedKilometers;
-  final String color;
-  final CarSpecsDto? carSpecs;
-  final TruckSpecsDto? truckSpecs;
-  final MotorSpecsDto? motorSpecs;
-  final bool isFav;
+  final String slug;
 
   const VehicleAdDto({
     required this.id,
+    required this.isFavorite,
     required this.city,
-    required this.manufacturer,
+    required this.manModel,
     required this.manufactureYear,
-    required this.isUsed,
+    required this.thumbnail,
     required this.fuelType,
     required this.installment,
-    required this.postDate,
     required this.price,
     required this.category,
-    required this.availability,
-    required this.rentDuration,
-    required this.usedKilometers,
-    required this.color,
-    required this.carSpecs,
-    required this.truckSpecs,
-    required this.motorSpecs,
-    required this.isFav,
+    required this.slug,
   });
 
   factory VehicleAdDto.fromJson(Map<String, dynamic> json) => _$VehicleAdDtoFromJson(json);
   Map<String, dynamic> toJson() => _$VehicleAdDtoToJson(this);
 
-  factory VehicleAdDto.fromEntity(VehicleAd e) => VehicleAdDto(
+  VehicleAdDto fromEntity(VehicleAd e) => VehicleAdDto(
     id: e.id,
-    city: e.city != null ? CityDto.fromEntity(e.city!) : null,
-    manufacturer: e.manufacturer != null ? ManufacturerDto.fromEntity(e.manufacturer!) : null,
+    isFavorite: e.isFavorite,
+    city: CityDto.fromEntity(e.city),
+    manModel: ManufacturerDto.fromEntity(e.manModel),
     manufactureYear: e.manufactureYear,
-    isUsed: e.isUsed,
+    thumbnail: e.thumbnail,
     fuelType: e.fuelType,
     installment: e.installment,
-    postDate: e.postDate,
     price: e.price,
     category: e.category,
-    availability: e.availability,
-    rentDuration: e.rentDuration,
-    usedKilometers: e.usedKilometers,
-    color: e.color,
-    carSpecs: e.carSpecs != null ? CarSpecsDto.fromEntity(e.carSpecs!) : null,
-    truckSpecs: e.truckSpecs != null ? TruckSpecsDto.fromEntity(e.truckSpecs!) : null,
-    motorSpecs: e.motorSpecs != null ? MotorSpecsDto.fromEntity(e.motorSpecs!) : null,
-    isFav: e.isFav,
+    slug: e.slug,
   );
   VehicleAd toEntity() => VehicleAd(
     id: id,
-    city: city?.toEntity(),
-    manufacturer: manufacturer?.toEntity(),
+    isFavorite: isFavorite,
+    city: city.toEntity(),
+    manModel: manModel.toEntity(),
     manufactureYear: manufactureYear,
-    isUsed: isUsed,
+    thumbnail: thumbnail,
     fuelType: fuelType,
     installment: installment,
-    postDate: postDate,
     price: price,
     category: category,
-    availability: availability,
-    rentDuration: rentDuration,
-    usedKilometers: usedKilometers,
-    color: color,
-    carSpecs: carSpecs?.toEntity(),
-    truckSpecs: truckSpecs?.toEntity(),
-    motorSpecs: motorSpecs?.toEntity(),
-    isFav: isFav,
+    slug: slug,
   );
 }
