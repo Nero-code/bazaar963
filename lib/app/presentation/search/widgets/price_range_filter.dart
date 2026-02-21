@@ -1,63 +1,101 @@
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-class PriceRangeFilter extends StatefulWidget {
-  const PriceRangeFilter({
-    super.key,
-    required this.initialPriceRange,
-    required this.onPriceRangeChanged,
-    required this.l10n,
-  });
+class PriceRangeFilter extends FormField<(int?, int?)> {
+  PriceRangeFilter({super.key, required AppLocalizations l10n, super.onSaved, super.validator, super.initialValue})
+    : super(
+        builder: (field) {
+          final state = field as _PriceRangeFilterState;
+          final screen = MediaQuery.sizeOf(field.context);
 
-  final (int, int) initialPriceRange;
-  final void Function((int, int)) onPriceRangeChanged;
-  final AppLocalizations l10n;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 10,
+            children: [
+              Text(l10n.price),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SizedBox(
+                    width: screen.width * .3,
+                    child: TextField(
+                      controller: state._startPriceController,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.startPrice,
+                        border: const OutlineInputBorder(),
+                        labelStyle: const TextStyle(fontSize: 10),
+                      ),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                  const Icon(Icons.arrow_forward, size: 15),
+                  SizedBox(
+                    width: screen.width * .3,
+                    child: TextField(
+                      controller: state._endPriceController,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.endPrice,
+                        border: const OutlineInputBorder(),
+                        labelStyle: const TextStyle(fontSize: 10),
+                      ),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ),
+                ],
+              ),
+              if (field.hasError)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8.0),
+                  child: Text(field.errorText!, style: TextStyle(color: Theme.of(field.context).colorScheme.error)),
+                ),
+            ],
+          );
+        },
+      );
 
   @override
-  State<PriceRangeFilter> createState() => _PriceRangeFilterState();
+  FormFieldState<(int?, int?)> createState() => _PriceRangeFilterState();
 }
 
-class _PriceRangeFilterState extends State<PriceRangeFilter> {
-  late (int, int) _currentPriceRange;
+class _PriceRangeFilterState extends FormFieldState<(int?, int?)> {
+  late final TextEditingController _startPriceController;
+  late final TextEditingController _endPriceController;
 
   @override
   void initState() {
     super.initState();
-    _currentPriceRange = widget.initialPriceRange;
+    _startPriceController = TextEditingController(text: (value?.$1 ?? '').toString());
+    _endPriceController = TextEditingController(text: (value?.$2 ?? '').toString());
+
+    _startPriceController.addListener(_onChanged);
+    _endPriceController.addListener(_onChanged);
   }
 
   @override
-  void didUpdateWidget(covariant PriceRangeFilter oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.initialPriceRange != oldWidget.initialPriceRange) {
-      setState(() {
-        _currentPriceRange = widget.initialPriceRange;
-      });
+  void dispose() {
+    _startPriceController.removeListener(_onChanged);
+    _endPriceController.removeListener(_onChanged);
+    _startPriceController.dispose();
+    _endPriceController.dispose();
+    super.dispose();
+  }
+
+  @override
+  void reset() {
+    super.reset();
+    _startPriceController.text = (value?.$1 ?? '').toString();
+    _endPriceController.text = (value?.$2 ?? '').toString();
+  }
+
+  void _onChanged() {
+    final start = int.tryParse(_startPriceController.text);
+    final end = int.tryParse(_endPriceController.text);
+    final newTuple = (start, end);
+    if (newTuple.$1 != value?.$1 || newTuple.$2 != value?.$2) {
+      didChange(newTuple);
     }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(widget.l10n.priceRange),
-        RangeSlider(
-          values: RangeValues(_currentPriceRange.$1.toDouble(), _currentPriceRange.$2.toDouble()),
-          min: 0,
-          max: 1000000,
-          divisions: 50,
-          labels: RangeLabels('${_currentPriceRange.$1}', '${_currentPriceRange.$2}'),
-          onChanged: (values) {
-            setState(() {
-              _currentPriceRange = (values.start.toInt(), values.end.toInt());
-            });
-          },
-          onChangeEnd: (values) {
-            widget.onPriceRangeChanged((values.start.toInt(), values.end.toInt()));
-          },
-        ),
-      ],
-    );
   }
 }

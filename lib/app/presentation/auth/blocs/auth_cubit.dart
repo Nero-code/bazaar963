@@ -11,14 +11,14 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit(this._usecases) : super(const AuthState.initial());
 
   Future<void> registerEmail({required String email}) async {
-    emit(AuthState.loading());
+    emit(const AuthState.loading());
     final either = await _usecases.registerEmail(email: email);
-    either.fold((l) => emit(AuthState.error(failure: l)), (r) => emit(AuthState.codeSent()));
+    either.fold((l) => emit(AuthState.error(failure: l)), (r) => emit(const AuthState.codeSent()));
   }
 
   Future<void> verifyCode({required String email, required String code}) async {
-    emit(AuthState.loading());
+    emit(const AuthState.loading());
     final either = await _usecases.verifyCode(email: email, code: code);
-    either.fold((l) => emit(AuthState.error(failure: l)), (r) => emit(AuthState.done()));
+    either.fold((l) => emit(AuthState.error(failure: l)), (r) => emit(const AuthState.done()));
   }
 }

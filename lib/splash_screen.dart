@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       body: Center(
         child: Opacity(
           opacity: _animation.value,
-          child: Image(image: AssetImage('images/logo.png'), width: screen.width * .5),
+          child: Image(image: const AssetImage('images/logo.png'), width: screen.width * .5),
         ),
       ),
     );

@@ -6,20 +6,22 @@ part 'car_specs_dto.g.dart';
 
 @JsonSerializable()
 class CarSpecsDto {
-  final int id;
-  final int vehicleId;
+  @JsonKey(defaultValue: Transmission.notSpecified)
   final Transmission transmission;
+  @JsonKey(defaultValue: RegistrationType.notSpecified)
   final RegistrationType registrationType;
+  @JsonKey(defaultValue: CarBodyType.notSpecified)
   final CarBodyType carBodyType;
+  @JsonKey(defaultValue: DriveSystem.notSpecified)
   final DriveSystem driveSystem;
   final bool isModified;
   final String modificationDescription;
   final int seatsCount;
   final int doorsCount;
+  @JsonKey(defaultValue: UsageType.notSpecified)
   final UsageType usageType;
+
   const CarSpecsDto({
-    required this.id,
-    required this.vehicleId,
     required this.transmission,
     required this.registrationType,
     required this.carBodyType,
@@ -31,12 +33,17 @@ class CarSpecsDto {
     required this.usageType,
   });
 
-  factory CarSpecsDto.fromJson(Map<String, dynamic> json) => _$CarSpecsDtoFromJson(json);
+  factory CarSpecsDto.fromJson(Map<String, dynamic> json) {
+    for (final entry in json.entries) {
+      print(
+        '${entry.key} ${entry.value.runtimeType}: ${keys.firstWhere((e) => e == entry.key, orElse: () => 'NOT FOUND')}',
+      );
+    }
+    return _$CarSpecsDtoFromJson(json);
+  }
   Map<String, dynamic> toJson() => _$CarSpecsDtoToJson(this);
 
   factory CarSpecsDto.fromEntity(CarSpecs e) => CarSpecsDto(
-    id: e.id,
-    vehicleId: e.vehicleId,
     transmission: e.transmission,
     registrationType: e.registrationType,
     carBodyType: e.carBodyType,
@@ -48,8 +55,6 @@ class CarSpecsDto {
     usageType: e.usageType,
   );
   CarSpecs toEntity() => CarSpecs(
-    id: id,
-    vehicleId: vehicleId,
     transmission: transmission,
     registrationType: registrationType,
     carBodyType: carBodyType,
@@ -61,3 +66,15 @@ class CarSpecsDto {
     usageType: usageType,
   );
 }
+
+final keys = const [
+  'transmission',
+  'registrationType',
+  'carBodyType',
+  'driveSystem',
+  'isModified',
+  'modificationDescription',
+  'seatsCount',
+  'doorsCount',
+  'usageType',
+];

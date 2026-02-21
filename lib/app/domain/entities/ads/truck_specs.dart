@@ -1,6 +1,7 @@
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:equatable/equatable.dart';
 
-class TruckSpecs {
+class TruckSpecs extends Equatable {
   final int axisCount;
   final double backstorageLength;
   final double backstorageHeight;
@@ -38,4 +39,14 @@ class TruckSpecs {
       truckBodyType: truckBodyType ?? this.truckBodyType,
     );
   }
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [
+    axisCount,
+    backstorageLength,
+    backstorageHeight,
+    trucksUsageType.name,
+    truckBodyType.name,
+  ];
 }

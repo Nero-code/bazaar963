@@ -1,17 +1,18 @@
-import 'package:bazaar963/app/domain/entities/ads/city.dart';
-import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
+import 'package:bazaar963/app/domain/entities/extras/city.dart';
+import 'package:bazaar963/app/domain/entities/extras/manufacturer.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 
 class VehicleAd {
   final int id;
   final bool isFavorite;
   final City city;
-  final ManufacturerModel manModel;
+  final VehicleModel manModel;
   final int manufactureYear;
   final String thumbnail;
   final FuelType fuelType;
   final bool installment;
   final int price;
+  final int views;
   final Category category;
   final String slug;
 
@@ -25,6 +26,7 @@ class VehicleAd {
     required this.fuelType,
     required this.installment,
     required this.price,
+    required this.views,
     required this.category,
     required this.slug,
   });
@@ -33,12 +35,13 @@ class VehicleAd {
     int? id,
     bool? isFavorite,
     City? city,
-    ManufacturerModel? manModel,
+    VehicleModel? manModel,
     int? manufactureYear,
     String? thumbnail,
     FuelType? fuelType,
     bool? installment,
     int? price,
+    int? views,
     Category? category,
     String? slug,
   }) {
@@ -52,6 +55,7 @@ class VehicleAd {
       fuelType: fuelType ?? this.fuelType,
       installment: installment ?? this.installment,
       price: price ?? this.price,
+      views: views ?? this.views,
       category: category ?? this.category,
       slug: slug ?? this.slug,
     );

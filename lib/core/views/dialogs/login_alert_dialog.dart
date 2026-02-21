@@ -1,7 +1,7 @@
-import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
+import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginAlertDialog extends StatelessWidget {
   const LoginAlertDialog({super.key});
@@ -10,22 +10,22 @@ class LoginAlertDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AlertDialog(
-      icon: const Icon(Icons.logout, size: 50),
-      title: Text(l10n.logoutQuestion),
-      content: Text(l10n.areYouSureYouWantToLogout),
+      icon: const Icon(Icons.key, size: 50),
+      title: Text(l10n.login),
+      content: Text(l10n.loginToUnlock),
       actions: [
         ElevatedButton(
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text(l10n.cancel),
+          child: Text(l10n.cancel, style: const TextStyle(fontSize: 12)),
         ),
         ElevatedButton(
           onPressed: () {
-            context.read<AccountCubit>().logout();
             Navigator.pop(context);
+            context.push(AppRoutes.auth);
           },
-          child: Text(l10n.logout),
+          child: Text(l10n.login, style: const TextStyle(fontSize: 12)),
         ),
       ],
     );

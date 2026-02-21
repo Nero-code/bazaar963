@@ -56,13 +56,13 @@ class SingleTokenService {
       ApiRoutes.requestOtp,
       options: Options(
         headers: {
-          'Authorization': "Bearer $oldToken",
+          'Authorization': 'Bearer $oldToken',
           'content-type': 'application/json;charset=utf-8',
           'accept': 'application/json',
         },
       ),
     );
-    _logger.d("Token: ${res.statusCode} : ${res.data}");
+    _logger.d('Token: ${res.statusCode} : ${res.data}');
     if (res.statusCode == 200 || res.statusCode == 201) {
       final token = jsonDecode(res.data)['token'] as String;
       await _storage.write(key: _accessTokenKey, value: token);

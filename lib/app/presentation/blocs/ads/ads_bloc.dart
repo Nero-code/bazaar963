@@ -16,6 +16,8 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
   final AdsUsecases _usecases;
   late final StreamSubscription<Either<Like, Like>> likesSub;
 
+  final List<VehicleAd> _ads = [];
+
   AdsBloc(this._usecases) : super(const AdsState()) {
     likesSub = _usecases.likesStream.listen((event) {
       final newSet = Set<String>.from(state.favIds);
@@ -37,6 +39,7 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           }
         },
       );
+      // ignore: invalid_use_of_visible_for_testing_member
       emit(state.copyWith(favIds: newSet));
     });
     on<_LoadFirstPage>((event, emit) async {
@@ -48,7 +51,7 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           state.copyWith(
             status: AdsStatus.success,
             ads: success,
-            favIds: success.where((element) => element.isFavorite).map((e) => e.id.toString()).toSet(),
+            favIds: success.where((e) => e.isFavorite).map((e) => e.id.toString()).toSet(),
             currentPage: 1,
           ),
         ),
@@ -67,7 +70,7 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
           emit(
             state.copyWith(
               status: AdsStatus.success,
-              ads: state.ads + success,
+              ads: (state.ads + success),
               favIds: updatedFavs,
               currentPage: event.page + 1,
             ),
@@ -75,64 +78,6 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
         },
       );
     });
-
-    // on<_Like>((event, emit) async {
-    //   // 1. CAPTURE the original favorite IDs from the current state. This is our 'undo' information.
-    //   final originalFavIds = state.favIds;
-    //
-    //   // 2. Determine the new state by toggling the presence of the adId.
-    //   final newFavIds = Set<String>.from(originalFavIds);
-    //   final isCurrentlyLiked = newFavIds.contains(event.adId);
-    //
-    //   if (isCurrentlyLiked) {
-    //     newFavIds.remove(event.adId);
-    //   } else {
-    //     newFavIds.add(event.adId);
-    //   }
-    //
-    //   // 3. Emit the new optimistic state INSTANTLY for a responsive UI.
-    //   emit(state.copyWith(favIds: newFavIds));
-    //
-    //   // // The final state to be sent to the backend is the opposite of the original state.
-    //   // final newLikeStatus = !isCurrentlyLiked;
-    //   // final either = await _usecases.like(adId: event.adId, liked: newLikeStatus);
-    //   //
-    //   // // 5. After the network call, handle the failure case.
-    //   // either.fold(
-    //   //   (failure) {
-    //   //     // The API call failed! Revert the UI back to its original state.
-    //   //     // We must read the state again in case other events have changed it,
-    //   //     // but we revert using the 'originalFavIds' we captured at the beginning.
-    //   //     emit(state.copyWith(favIds: originalFavIds));
-    //   //   },
-    //   //   (success) {
-    //   //     // The API call succeeded. The optimistic UI was correct. Do nothing.
-    //   //   },
-    //   // );
-    //
-    //   // 4. Debounce the network call (the side-effect).
-    //   _likeDebounceTimer?.cancel();
-    //   _likeDebounceTimer = Timer(const Duration(milliseconds: 500), () async {
-    //     // The final state to be sent to the backend is the opposite of the original state.
-    //     final newLikeStatus = !isCurrentlyLiked;
-    //     final either = await _usecases.like(adId: event.adId, liked: newLikeStatus);
-    //
-    //     // 5. After the network call, handle the failure case.
-    //     either.fold(
-    //       (failure) {
-    //         // The API call failed! Revert the UI back to its original state.
-    //         // We must read the state again in case other events have changed it,
-    //         // but we revert using the 'originalFavIds' we captured at the beginning.
-    //         emit(state.copyWith(favIds: originalFavIds));
-    //       },
-    //       (success) {
-    //         // The API call succeeded. The optimistic UI was correct. Do nothing.
-    //       },
-    //     );
-    //   });
-    // });
-
-    //
 
     on<_Like>((event, emit) {
       _usecases.add(Like(event.adId, !state.favIds.contains(event.adId)));

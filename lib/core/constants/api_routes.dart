@@ -2,37 +2,43 @@ abstract class ApiRoutes {
   static const domain = String.fromEnvironment('API', defaultValue: 'bazaar963.com');
 
   //  AUTH
-  static const requestOtp = '$domain/Authentication/RequestOtp';
-  static const verifyOtp = '$domain/Authentication/VerifyOtp';
-  static const refreshToken = '$domain/Authentication/VerifyOtp';
+  static const requestOtp = '$domain/api/Authentication/RequestOtp';
+  static const verifyOtp = '$domain/api/Authentication/VerifyOtp';
+  static const refreshToken = '$domain/api/Authentication/VerifyOtp';
 
   //  PROFILE
-  static const profile = '$domain/Profile';
-  static String profileEdit(String id) => '$domain/Profile/$id';
+  static const profile = '$domain/api/Profile';
+  static String profileEdit(String id) => '$domain/api/Profile/$id';
 
   //  PACKAGES
-  static const packages = '$domain/Packages';
+  static const packages = '$domain/api/Packages';
+  static const myPackages = '$domain/api/Packages/my';
 
   //  ADS
-  static const ads = '$domain/Ads/home';
-  static String adDetails(String id) => '$domain/Ads/home/$id';
-  static const like = '$domain/Ads/like';
-  static const search = '$domain/Ads/search';
+  static const ads = '$domain/api/Ads/home';
+  static String adDetails(String slug) => '$domain/api/Ads/ad/$slug';
+  static const like = '$domain/api/Ads/like';
+  static const search = '$domain/api/Ads/search';
 
-  /// `Post / Get: $domain/MyAds`
+  static const banners = '$domain/api/AdBanners';
+
+  /// `Post / Get: $domain/api/MyAds`
   ///
-  /// `Get / Put / Delete: $domain/MyAds/{id}`
-  static const myAds = '$domain/MyAds';
-  static String myAdDetails(String id) => '$domain/MyAds/$id';
+  /// `Get / Put / Delete: $domain/api/MyAds/{id}`
+  static const myAds = '$domain/api/MyAds';
+  static const imageUpload = '$domain/api/MyAds/upload-image';
+  static String myAdDetails(String id) => '$domain/api/MyAds/$id';
 
-  static const favorites = '$domain/favorites';
+  static const favorites = '$domain/api/ads/favorites';
 
   /// Use `extras` (Masters) to get both **cities** and **manufacturers** in a single request.
-  static const extras = '$domain/Masters', cities = '$domain/Cities', manufacturers = '$domain/Manufacturers';
+  static const extras = '$domain/api/Masters',
+      cities = '$domain/api/Cities',
+      manufacturers = '$domain/api/Manufacturers';
 
   /// `vehicleModels` is a route for specific data regarding the models, like:
   ///   * model Name.
   ///   * manufacturer Name.
   ///   * category
-  static const vehicleModels = '$domain/VehicleModels';
+  static const vehicleModels = '$domain/api/VehicleModels';
 }

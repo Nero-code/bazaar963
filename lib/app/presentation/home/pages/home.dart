@@ -2,12 +2,15 @@ import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
-import 'package:bazaar963/app/presentation/favs/blocs/favorites_cubit.dart';
+import 'package:bazaar963/app/presentation/home/blocs/banner/banner_cubit.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/presentation/home/widgets/auto_play_list.dart';
 import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/core/views/dialogs/language_dialog.dart';
+import 'package:bazaar963/core/views/widgets/error_with_refresh_widget.dart';
+import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,15 +70,22 @@ class _HomePageState extends State<HomePage> {
     final l10n = AppLocalizations.of(context)!;
     final account = context.watch<AccountCubit>();
     return RefreshIndicator(
-      onRefresh: () async => context.read<AdsBloc>().add(const AdsEvent.loadFirstPage()),
+      onRefresh: () async {
+        context.read<AdsBloc>().add(const AdsEvent.loadFirstPage());
+        context.read<BannerCubit>().getBanners();
+      },
       child: CustomScrollView(
-        controller: _scrollController, // Assign the controller here
+        controller: _scrollController,
         slivers: [
           SliverAppBar(
             pinned: true,
             title: Row(
               children: [
-                IconButton(onPressed: () => context.push(AppRoutes.favs), icon: const Icon(Icons.favorite)),
+                IconButton(
+                  onPressed: () => context.push(AppRoutes.favs),
+                  icon: const Icon(Icons.favorite),
+                  color: AppColors.bluePrimary,
+                ),
                 Expanded(
                   child: Material(
                     child: InkWell(
@@ -131,7 +141,28 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
 
-          SliverToBoxAdapter(child: AutoPlayList(screen: screen)),
+          SliverToBoxAdapter(
+            child: BlocBuilder<BannerCubit, BannerState>(
+              builder: (context, state) => state.when(
+                initial: () => const SizedBox(),
+                loading: () => const SizedBox(height: 100, child: LoadingIndicator(size: 25)),
+                success: (banners) => AutoPlayList(banners: banners),
+                failure: (failure) => SizedBox(
+                  height: 100,
+                  child: ErrorWithRefreshWidget(
+                    massage: failure.when(
+                      noInternetConnection: () => l10n.noInternetConnection,
+                      unexpectedError: () => l10n.unexpectedError,
+                      noMoreContent: () => l10n.noMoreContent,
+                      serverError: () => l10n.serverError,
+                    ),
+                    onRefresh: () => context.read<BannerCubit>().getBanners(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // SliverToBoxAdapter(child: AutoPlayList(banners: [])),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -141,13 +172,13 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   InkWell(
                     onTap: () async {
-                      context.push('${AppRoutes.search}?category=${Category.motorcycles.name}');
-                      if (context.mounted) {
-                        context.read<AdsBloc>().add(const AdsEvent.loadFirstPage(searchMode: false, filter: null));
-                      }
+                      context.pushNamed(
+                        AppRoutes.search,
+                        queryParameters: const Filter(category: Category.motorcycles).toJson(),
+                      );
                     },
                     borderRadius: BorderRadius.circular(5),
-                    child: Ink(
+                    child: Container(
                       padding: const EdgeInsets.all(8),
                       width: screen.width * .3,
                       decoration: BoxDecoration(
@@ -157,7 +188,7 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.motorcycle),
+                          const Icon(Icons.motorcycle, color: AppColors.bluePrimary),
                           const SizedBox(height: 5),
                           Text(rtl ? Category.motorcycles.ar : Category.motorcycles.en),
                         ],
@@ -166,10 +197,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                   InkWell(
                     onTap: () async {
-                      context.push('${AppRoutes.search}?category=${Category.trucks.name}');
-                      if (context.mounted) {
-                        context.read<AdsBloc>().add(const AdsEvent.loadFirstPage(searchMode: false, filter: null));
-                      }
+                      context.pushNamed(
+                        AppRoutes.search,
+                        queryParameters: const Filter(category: Category.trucks).toJson(),
+                      );
                     },
                     borderRadius: BorderRadius.circular(5),
                     child: Ink(
@@ -182,7 +213,7 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.fire_truck),
+                          const Icon(Icons.fire_truck, color: AppColors.bluePrimary),
                           const SizedBox(height: 5),
                           Text(rtl ? Category.trucks.ar : Category.trucks.en),
                         ],
@@ -191,10 +222,10 @@ class _HomePageState extends State<HomePage> {
                   ),
                   InkWell(
                     onTap: () async {
-                      context.push('${AppRoutes.search}?category=${Category.passenger.name}');
-                      if (context.mounted) {
-                        context.read<AdsBloc>().add(const AdsEvent.loadFirstPage(searchMode: false, filter: null));
-                      }
+                      context.pushNamed(
+                        AppRoutes.search,
+                        queryParameters: const Filter(category: Category.passenger).toJson(),
+                      );
                     },
                     borderRadius: BorderRadius.circular(5),
                     child: Ink(
@@ -207,7 +238,7 @@ class _HomePageState extends State<HomePage> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.directions_car),
+                          const Icon(Icons.directions_car, color: AppColors.bluePrimary),
                           const SizedBox(height: 5),
                           Text(rtl ? Category.passenger.ar : Category.passenger.en),
                         ],
@@ -218,13 +249,16 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
+
           SliverToBoxAdapter(child: SizedBox(height: spacing)),
 
           BlocBuilder<AdsBloc, AdsState>(
             buildWhen: (p, c) =>
-                p.status == AdsStatus.loading || p.status == AdsStatus.initial || (p.favIds.length != c.favIds.length),
+                (c.currentPage == 1 && c.status == AdsStatus.failure) ||
+                p.status == AdsStatus.loading ||
+                (p.favIds.length != c.favIds.length),
             builder: (context, state) {
-              if (state.status == AdsStatus.failure && state.ads.isEmpty) {
+              if (state.status == AdsStatus.failure && state.currentPage == 1) {
                 // check for empty ads
                 return SliverFillRemaining(
                   hasScrollBody: false,
@@ -233,7 +267,7 @@ class _HomePageState extends State<HomePage> {
                       state.failure?.when(
                             noInternetConnection: () => l10n.noInternetConnection,
                             unexpectedError: () => l10n.unexpectedError,
-                            noMoreContent: () => l10n.noMoreContent,
+                            noMoreContent: () => state.ads.isEmpty ? l10n.emptyList : l10n.noMoreContent,
                             serverError: () => l10n.serverError,
                           ) ??
                           l10n.unexpectedError,

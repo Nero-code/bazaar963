@@ -11,13 +11,17 @@ class TruckSpecsDto {
   final double backstorageHeight;
   final TrucksUsageType trucksUsageType;
   final TruckBodyType truckBodyType;
+  final bool isRegistered;
+  final double payload;
 
   const TruckSpecsDto({
-    required this.axisCount,
-    required this.backstorageLength,
-    required this.backstorageHeight,
-    required this.trucksUsageType,
-    required this.truckBodyType,
+    this.axisCount = 0,
+    this.backstorageLength = 0,
+    this.backstorageHeight = 0,
+    this.trucksUsageType = TrucksUsageType.notSpecified,
+    this.truckBodyType = TruckBodyType.notSpecified,
+    this.isRegistered = false,
+    this.payload = 0,
   });
 
   factory TruckSpecsDto.fromJson(Map<String, dynamic> json) => _$TruckSpecsDtoFromJson(json);

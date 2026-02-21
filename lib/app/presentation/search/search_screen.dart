@@ -1,5 +1,3 @@
-import 'package:bazaar963/app/domain/entities/ads/city.dart';
-import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
 import 'package:bazaar963/app/domain/entities/filters/car_specs_filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/motor_specs_filter.dart';
@@ -13,6 +11,7 @@ import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -25,7 +24,9 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
+  final _scrollController = ScrollController(); // Controller for the main scroll view
   final _searchController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
   late Filter _filter;
   final spacing = 10.0;
   final specsSpacing = 10.0;
@@ -33,9 +34,10 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     _filter = widget.filter ?? const Filter();
     _searchController.text = _filter.searchQuery ?? '';
-    context.read<AdsBloc>().add(AdsEvent.loadFirstPage(filter: _filter));
+    context.read<AdsBloc>().add(AdsEvent.loadFirstPage(searchMode: true, filter: _filter));
   }
 
   void _updateFilter(Filter newFilter) {
@@ -44,76 +46,113 @@ class _SearchScreenState extends State<SearchScreen> {
     });
   }
 
+  bool canRequest = true;
+
+  @override
+  void dispose() {
+    // Dispose both controllers and the timer
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+
+    super.dispose();
+  }
+
+  void _onScroll() {
+    // Check if the user is at the end of the scroll view
+    if (_scrollController.position.atEdge) {
+      // The `atEdge` is true at both top and bottom, so we check pixels > 0
+      // to only trigger at the bottom.
+      if (_scrollController.position.pixels != 0) {
+        final adsBloc = context.read<AdsBloc>();
+        // Check if the bloc is not already loading to prevent duplicate requests
+        final hasNotReachedMax =
+            adsBloc.state.failure?.maybeWhen(noMoreContent: () => false, orElse: () => true) ?? true;
+        if (hasNotReachedMax && adsBloc.state.status != AdsStatus.loading && canRequest) {
+          adsBloc.add(AdsEvent.loadMorePages(page: adsBloc.state.currentPage + 1, searchMode: true));
+          canRequest = false;
+        }
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return PopScope(
       onPopInvokedWithResult: (didPop, result) => context.read<AdsBloc>().add(const AdsEvent.loadFirstPage()),
-      child: BlocProvider(
-        lazy: false,
-        create: (context) => FiltersCubit(sl())..getExtras(),
-        child: Scaffold(
-          appBar: AppBar(
-            actions: [
-              Builder(
-                builder: (context) => IconButton(
-                  icon: const Icon(Icons.filter_list),
-                  onPressed: () {
-                    Scaffold.of(context).openEndDrawer();
-                  },
+      child: Form(
+        key: _formKey,
+        child: BlocProvider(
+          lazy: false,
+          create: (context) => FiltersCubit(sl())..getExtras(),
+          child: Scaffold(
+            appBar: AppBar(
+              actions: [
+                Builder(
+                  builder: (context) => IconButton(
+                    icon: const Icon(Icons.filter_list),
+                    onPressed: () {
+                      Scaffold.of(context).openEndDrawer();
+                    },
+                  ),
                 ),
+              ],
+            ),
+            endDrawer: Drawer(
+              child: StatefulBuilder(
+                builder: (BuildContext context, StateSetter setState) {
+                  return _buildFilterDrawer(rtl, setState);
+                },
               ),
-            ],
-          ),
-          endDrawer: Drawer(
-            child: StatefulBuilder(
-              builder: (BuildContext context, StateSetter setState) {
-                return _buildFilterDrawer(rtl, setState);
+            ),
+            body: BlocBuilder<AdsBloc, AdsState>(
+              builder: (context, state) {
+                final ads = state.ads;
+                if (state.status == AdsStatus.loading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state.status == AdsStatus.failure) {
+                  return Center(
+                    child: Text(
+                      state.failure?.when(
+                            noInternetConnection: () => l10n.noInternetConnection,
+                            unexpectedError: () => l10n.unexpectedError,
+                            noMoreContent: () => state.ads.isEmpty ? l10n.emptyList : l10n.noMoreContent,
+                            serverError: () => l10n.serverError,
+                          ) ??
+                          l10n.unexpectedError,
+                    ),
+                  );
+                }
+                if (ads.isEmpty) {
+                  return Center(child: Text(l10n.noAdsFound));
+                }
+                return CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(horizontal: spacing),
+                      sliver: SliverGrid(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          childAspectRatio: 3 / 4, // 81.99%
+                          mainAxisSpacing: spacing,
+                          crossAxisSpacing: spacing,
+                        ),
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          return AdWidget(
+                            ad: state.ads[index],
+                            isFav: state.favIds.contains(state.ads[index].id.toString()),
+                          );
+                        }, childCount: ads.length),
+                      ),
+                    ),
+                  ],
+                );
               },
             ),
-          ),
-          body: BlocBuilder<AdsBloc, AdsState>(
-            builder: (context, state) {
-              final ads = state.ads;
-              if (state.status == AdsStatus.loading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (state.status == AdsStatus.failure) {
-                return Center(
-                  child: Text(
-                    state.failure?.when(
-                          noInternetConnection: () => l10n.noInternetConnection,
-                          unexpectedError: () => l10n.unexpectedError,
-                          noMoreContent: () => l10n.noMoreContent,
-                          serverError: () => l10n.serverError,
-                        ) ??
-                        l10n.unexpectedError,
-                  ),
-                );
-              }
-              if (ads.isEmpty) {
-                return Center(child: Text(l10n.noAdsFound));
-              }
-              return CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: EdgeInsets.symmetric(horizontal: spacing),
-                    sliver: SliverGrid(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        childAspectRatio: 3 / 4, // 81.99%
-                        mainAxisSpacing: spacing,
-                        crossAxisSpacing: spacing,
-                      ),
-                      delegate: SliverChildBuilderDelegate((context, index) {
-                        return AdWidget(ad: state.ads[index],isFav: state.favIds.contains(state.ads[index].id.toString()),);
-                      }, childCount: ads.length),
-                    ),
-                  ),
-                ],
-              );
-            },
           ),
         ),
       ),
@@ -143,16 +182,20 @@ class _SearchScreenState extends State<SearchScreen> {
                 _buildCategoryFilter(rtl, setState),
                 _buildCityFilter(rtl, setState),
                 _buildManufacturerFilter(rtl, setState),
+                _buildModelFilter(rtl, setState),
                 _buildUsedFilter(setState, l10n),
                 _buildFuelTypeFilter(rtl, setState),
+                SizedBox(height: spacing),
                 PriceRangeFilter(
                   l10n: l10n,
-                  initialPriceRange: _filter.priceRange ?? (0, 1000000),
-                  onPriceRangeChanged: (newRange) {
-                    _filter = _filter.copyWith(priceRange: newRange);
+                  initialValue: _filter.priceRange,
+                  onSaved: (newValue) {
+                    print('-----------------------------');
+                    print('on Saved Price Filter');
+                    print('-----------------------------');
+                    _updateFilter(_filter.copyWith(priceRange: newValue));
                   },
                 ),
-                _buildAvailabilityFilter(rtl, setState),
                 _buildUsedKilometersFilter(setState),
                 if (_filter.category == Category.passenger) _buildCarSpecsFilters(rtl, setState, l10n),
                 if (_filter.category == Category.trucks) _buildTruckSpecsFilters(rtl, setState, l10n),
@@ -180,8 +223,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: () {
+                      _formKey.currentState!.save();
                       Navigator.of(context).pop();
-                      context.read<AdsBloc>().add(AdsEvent.loadFirstPage(filter: _filter));
+                      context.read<AdsBloc>().add(AdsEvent.loadFirstPage(filter: _filter, searchMode: true));
                     },
                     child: Text(l10n.apply),
                   ),
@@ -213,15 +257,15 @@ class _SearchScreenState extends State<SearchScreen> {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<FiltersCubit, FiltersState>(
       builder: (context, state) {
-        return DropdownButtonFormField<City>(
-          initialValue: _filter.city,
+        return DropdownButtonFormField<int>(
+          initialValue: _filter.cityId,
           decoration: InputDecoration(labelText: l10n.city),
           items: state.extra.cities
-              .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.arabicName! : e.englishName!)))
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(rtl ? e.arabicName! : e.englishName!)))
               .toList(),
           onChanged: (value) {
             setState(() {
-              _filter = _filter.copyWith(city: value);
+              _filter = _filter.copyWith(cityId: value);
             });
           },
         );
@@ -233,19 +277,43 @@ class _SearchScreenState extends State<SearchScreen> {
     final l10n = AppLocalizations.of(context)!;
     return BlocBuilder<FiltersCubit, FiltersState>(
       builder: (context, state) {
-        return DropdownButtonFormField<ManufacturerModel>(
-          initialValue: _filter.manufacturer,
+        return DropdownButtonFormField<int>(
+          initialValue: _filter.manufacturerId,
+          decoration: InputDecoration(labelText: l10n.manufacturer),
+          items: state.extra.manufacturers
+              .where((m) => _filter.category == null || m.categories.contains(_filter.category))
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              _filter = _filter.copyWith(manufacturerId: value);
+            });
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildModelFilter(bool rtl, StateSetter setState) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<FiltersCubit, FiltersState>(
+      builder: (context, state) {
+        return DropdownButtonFormField<int>(
+          initialValue: _filter.modelId,
           decoration: InputDecoration(labelText: l10n.manufacturer),
           items: state.extra.models
               .where(
                 (m) =>
-                    _filter.category == null || m.category == _filter.category || m.category == Category.notSpecified,
+                    _filter.category == null ||
+                    ((_filter.category == null ? true : m.category == _filter.category) &&
+                        (_filter.manufacturerId == null ? true : m.manufacturerId == _filter.manufacturerId)) ||
+                    m.category == Category.notSpecified,
               )
-              .map((e) => DropdownMenuItem(value: e, child: Text(e.name)))
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
               .toList(),
           onChanged: (value) {
             setState(() {
-              _filter = _filter.copyWith(manufacturer: value);
+              _filter = _filter.copyWith(manufacturerId: value);
             });
           },
         );
@@ -284,24 +352,11 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  Widget _buildAvailabilityFilter(bool rtl, StateSetter setState) {
-    final l10n = AppLocalizations.of(context)!;
-    return DropdownButtonFormField<Availability>(
-      initialValue: _filter.availability,
-      decoration: InputDecoration(labelText: l10n.availability),
-      items: Availability.values.map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en))).toList(),
-      onChanged: (value) {
-        setState(() {
-          _filter = _filter.copyWith(availability: value);
-        });
-      },
-    );
-  }
-
   Widget _buildUsedKilometersFilter(StateSetter setState) {
     final l10n = AppLocalizations.of(context)!;
     return TextFormField(
       initialValue: _filter.usedKilometers?.toString(),
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       decoration: InputDecoration(labelText: l10n.usedKilometers),
       keyboardType: TextInputType.number,
       onChanged: (value) {
@@ -311,7 +366,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildCarSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
-    CarSpecsFilter carSpecs = _filter.carSpecs ?? CarSpecsFilter();
+    CarSpecsFilter carSpecs = _filter.carSpecs ?? const CarSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,7 +468,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildMotorSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
-    MotorSpecsFilter motorSpecs = _filter.motorSpecs ?? MotorSpecsFilter();
+    MotorSpecsFilter motorSpecs = _filter.motorSpecs ?? const MotorSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -500,7 +555,7 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildTruckSpecsFilters(bool rtl, StateSetter setState, AppLocalizations l10n) {
-    TruckSpecsFilter truckSpecs = _filter.truckSpecs ?? TruckSpecsFilter();
+    TruckSpecsFilter truckSpecs = _filter.truckSpecs ?? const TruckSpecsFilter();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

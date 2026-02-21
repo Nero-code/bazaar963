@@ -1,5 +1,6 @@
-import 'package:bazaar963/app/data/dtos/vehicles/city_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/manufacturer_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/city_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/manufacturer_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/vehicle_model_dto.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -12,12 +13,13 @@ class VehicleAdDto {
   final bool isFavorite;
   final CityDto city;
   @JsonKey(name: 'vehicleModel')
-  final ManufacturerDto manModel;
+  final VehicleModelDto model;
   final int manufactureYear;
   final String thumbnail;
   final FuelType fuelType;
   final bool installment;
   final int price;
+  final int viewsCount;
   final Category category;
   final String slug;
 
@@ -25,29 +27,36 @@ class VehicleAdDto {
     required this.id,
     required this.isFavorite,
     required this.city,
-    required this.manModel,
+    required this.model,
     required this.manufactureYear,
     required this.thumbnail,
     required this.fuelType,
     required this.installment,
     required this.price,
+    required this.viewsCount,
     required this.category,
     required this.slug,
   });
 
-  factory VehicleAdDto.fromJson(Map<String, dynamic> json) => _$VehicleAdDtoFromJson(json);
+  factory VehicleAdDto.fromJson(Map<String, dynamic> json) {
+    for (var i in json.entries) {
+      print('${i.key}: ${i.value.runtimeType}');
+    }
+    return _$VehicleAdDtoFromJson(json);
+  }
   Map<String, dynamic> toJson() => _$VehicleAdDtoToJson(this);
 
-  VehicleAdDto fromEntity(VehicleAd e) => VehicleAdDto(
+  factory VehicleAdDto.fromEntity(VehicleAd e) => VehicleAdDto(
     id: e.id,
     isFavorite: e.isFavorite,
     city: CityDto.fromEntity(e.city),
-    manModel: ManufacturerDto.fromEntity(e.manModel),
+    model: VehicleModelDto.fromEntity(e.manModel),
     manufactureYear: e.manufactureYear,
     thumbnail: e.thumbnail,
     fuelType: e.fuelType,
     installment: e.installment,
     price: e.price,
+    viewsCount: e.views,
     category: e.category,
     slug: e.slug,
   );
@@ -55,12 +64,13 @@ class VehicleAdDto {
     id: id,
     isFavorite: isFavorite,
     city: city.toEntity(),
-    manModel: manModel.toEntity(),
+    manModel: model.toEntity(),
     manufactureYear: manufactureYear,
     thumbnail: thumbnail,
     fuelType: fuelType,
     installment: installment,
     price: price,
+    views: viewsCount,
     category: category,
     slug: slug,
   );

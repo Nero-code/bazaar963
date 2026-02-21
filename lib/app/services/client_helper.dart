@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:dio/dio.dart';
 
 abstract class ClientHelper {
   Future<T> getHandler<T>(
@@ -26,6 +26,19 @@ abstract class ClientHelper {
   Future<void> putHandler(String urlPart, Map<String, dynamic> body, {bool needsToken = true});
   Future<void> deleteHandler(String urlPart, {Map<String, dynamic>? body, bool needsToken = true});
 
-  Stream<double> uploadFile({required String url, required File file, bool needsToken = true});
-  // Stream<T> downloadFile<T>({required String url, bool needsToken = true});
+  Stream<Result<T>> uploadFile<T>({
+    required String url,
+    required FormData formData,
+    required T Function(Map<String, dynamic> json) onResult,
+    bool needsToken = true,
+  });
+}
+
+class Result<T> {
+  final T? data;
+  final String? error;
+  final double progress;
+  const Result({required this.data, required this.error, required this.progress});
+
+  Result<R> map<R>(R? Function(T? res) mapper) => Result(data: mapper(data), error: error, progress: progress);
 }

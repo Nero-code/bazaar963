@@ -2,6 +2,8 @@ import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/router/router.dart';
+import 'package:bazaar963/core/constants/api_routes.dart';
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/core/views/dialogs/login_alert_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,10 +21,13 @@ class AdWidget extends StatelessWidget {
     final isLogged = context.watch<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
     return Material(
       child: InkWell(
-        onTap: () => context.push(AppRoutes.adDetailsPath('${ad.id}')),
+        onTap: () => context.push(AppRoutes.adDetailsPath(ad.slug)),
         borderRadius: .circular(10),
         child: Container(
-          decoration: BoxDecoration(borderRadius: .circular(10), border: .all(width: .5)),
+          decoration: BoxDecoration(
+            borderRadius: .circular(10),
+            border: .all(width: .5, color: AppColors.bluePrimary),
+          ),
           child: Column(
             crossAxisAlignment: .start,
             children: [
@@ -30,7 +35,7 @@ class AdWidget extends StatelessWidget {
                 aspectRatio: 4 / 3,
                 child: ClipRRect(
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
-                  child: Image.network('https://placehold.co/400x300.png'),
+                  child: Image.network('${ApiRoutes.domain}/${ad.thumbnail}'),
                 ),
               ),
               Padding(
@@ -39,7 +44,7 @@ class AdWidget extends StatelessWidget {
                   ad.manModel.name,
                   maxLines: 1,
                   overflow: .ellipsis,
-                  style: const TextStyle(fontWeight: .bold),
+                  style: const TextStyle(fontWeight: .bold, color: AppColors.bluePrimary),
                 ),
               ),
 
@@ -52,14 +57,21 @@ class AdWidget extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: .start,
                         children: [
-                          Text('\$${ad.price}'),
+                          Text('\$${ad.price}', style: const TextStyle(color: AppColors.orangePrimary)),
                           Row(
                             children: [
                               Text((rtl ? ad.city.arabicName : ad.city.englishName) ?? ''),
                               const Icon(Icons.location_on, size: 15),
                             ],
                           ),
-                          const Row(spacing: 5, children: [Text('000'), Icon(Icons.visibility, size: 15)]),
+                          const SizedBox(height: 10),
+                          Row(
+                            spacing: 5,
+                            children: [
+                              Text('${ad.views}', style: const TextStyle(fontSize: 10)),
+                              const Icon(Icons.visibility, size: 10),
+                            ],
+                          ),
                         ],
                       ),
                     ),
@@ -77,7 +89,7 @@ class AdWidget extends StatelessWidget {
                               showDialog(context: context, builder: (context) => const LoginAlertDialog());
                             }
                           },
-                          icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+                          icon: Icon(isFav ? Icons.favorite : Icons.favorite_border, color: AppColors.bluePrimary),
                           padding: .zero,
                         ),
                       ),

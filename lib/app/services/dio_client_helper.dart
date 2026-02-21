@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -29,6 +30,7 @@ class DioClientHelper implements ClientHelper {
     bool? needsToken,
     Map<String, String>? queryParams,
   }) async {
+    _logger.t('getHandler: $url');
     final Response<Map<String, dynamic>> res;
     try {
       final r = await _client.get(
@@ -38,12 +40,12 @@ class DioClientHelper implements ClientHelper {
       );
       res = castResponse(r);
     } catch (e) {
-      _logger.e("caught Exception in getHandler ${e.toString()}");
+      _logger.e('caught Exception in getHandler ${e.toString()}');
       // if (e is DioException) _catchException(e);
       rethrow;
     }
-    _logger.t("getHandler code: ${res.statusCode}");
-    _logger.t("getHandler body: ${res.data}");
+    _logger.t('getHandler code: ${res.statusCode}');
+    _logger.t('getHandler body: ${res.data}');
 
     // if (res.data == null || res.data!.isEmpty) throw NoContentException();
     return fromJson(res.data!);
@@ -56,7 +58,7 @@ class DioClientHelper implements ClientHelper {
     bool? needsToken,
     Map<String, String>? queryParams,
   }) async {
-    _logger.t("getListHandler: $url");
+    _logger.t('getListHandler: $url');
     final Response<List<Map<String, dynamic>>> res;
     try {
       final r = await _client.get(
@@ -64,29 +66,30 @@ class DioClientHelper implements ClientHelper {
         queryParameters: queryParams,
         options: Options(headers: await getHeader(needsToken ?? true)),
       );
-      res = Response(
-        requestOptions: r.requestOptions,
-        extra: r.extra,
-        statusMessage: r.statusMessage,
-        statusCode: r.statusCode,
-        isRedirect: r.isRedirect,
-        redirects: r.redirects,
-        headers: r.headers,
-        data: r.data as List<Map<String, dynamic>>,
-      );
-    } catch (e) {
+      // res = Response(
+      //   requestOptions: r.requestOptions,
+      //   extra: r.extra,
+      //   statusMessage: r.statusMessage,
+      //   statusCode: r.statusCode,
+      //   isRedirect: r.isRedirect,
+      //   redirects: r.redirects,
+      //   headers: r.headers,
+      //   data: r.data as List<Map<String, dynamic>>,
+      // );
+
+      _logger.t('getListHandler code: ${r.statusCode}');
+      _logger.t('getListHandler body: ${r.data}');
+
+      final data = r.data as List;
+      return data.map((e) => fromJson(e)).toList();
+    } catch (e, s) {
       // if (e is DioException) _catchException(e);
 
-      _logger.e('Error!', error: e);
+      _logger.e('Error in getListHandler!', error: e, stackTrace: s);
       rethrow;
     }
-    _logger.t("getListHandler code: ${res.statusCode}");
-    _logger.t("getListHandler body: ${res.data}");
 
     // if ((res.data as List).isEmpty) throw NoContentException();
-
-    final data = res.data as List;
-    return data.map((e) => fromJson(e)).toList();
   }
 
   @override
@@ -97,7 +100,7 @@ class DioClientHelper implements ClientHelper {
     T Function(Map<String, dynamic> json)? fromJson,
     void Function(Map<String, dynamic> body)? orElse,
   }) async {
-    _logger.t("postHandler: $url");
+    _logger.t('postHandler: $url');
 
     final Response<Map<String, dynamic>> res;
     try {
@@ -113,8 +116,8 @@ class DioClientHelper implements ClientHelper {
       rethrow;
     }
 
-    _logger.t("postHandler code: ${res.statusCode}");
-    _logger.t("postHandler body: ${res.data}");
+    _logger.t('postHandler code: ${res.statusCode}');
+    _logger.t('postHandler body: ${res.data}');
 
     if (res.statusCode == HttpStatus.created) {
       if (fromJson != null) {
@@ -135,70 +138,78 @@ class DioClientHelper implements ClientHelper {
       final r = await _client.put(
         url,
         options: Options(headers: await getHeader(needsToken ?? true)),
-        data: body,
+        data: (body),
       );
+      _logger.d(r.data);
       res = castResponse(r);
     } catch (e) {
+      _logger.d(e.toString());
       // if (e is DioException) _catchException(e);
       rethrow;
     }
 
-    _logger.t("putHandler code: ${res.statusCode}");
-    _logger.t("putHandler body: ${res.data}");
+    _logger.t('putHandler code: ${res.statusCode}');
+    _logger.t('putHandler body: ${res.data}');
   }
 
   @override
   Future<void> deleteHandler(String url, {Map<String, dynamic>? body, needsToken = true}) async {
-    final Response<Map<String, dynamic>> res;
-
     try {
-      res = await _client.delete(
+      final res = await _client.delete(
         url,
         options: Options(headers: await getHeader(needsToken)),
         data: body,
       );
+
+      _logger.t('deleteHandler code: ${res.statusCode}');
+      _logger.t('deleteHandler body: ${res.data}');
     } catch (e) {
       // if (e is DioException) _catchException(e);
       rethrow;
     }
-    _logger.t("deleteHandler code: ${res.statusCode}");
-    _logger.t("deleteHandler body: ${res.data}");
   }
 
   Future<Map<String, String>> getHeader(bool needToken) async {
-    return {if (needToken) 'Authorization': "Bearer ${await _tokenService.getAccessToken()}"};
+    return {if (needToken) 'Authorization': 'Bearer ${await _tokenService.getAccessToken()}'};
   }
 
   @override
-  Stream<double> uploadFile({required String url, required File file, bool? needsToken}) async* {
-    _logger.t("postMultipart: $url");
+  Stream<Result<T>> uploadFile<T>({
+    required String url,
+    required FormData formData,
+    required T Function(Map<String, dynamic> json) onResult,
+    bool needsToken = true,
+  }) async* {
+    _logger.t('DioClient -- uploadFile -- postMultipart: $url');
 
-    final fileName = file.path.split('/').last;
-    final formData = FormData.fromMap({
-      "file": await MultipartFile.fromFile(
-        file.path,
-        filename: fileName,
-        contentType: DioMediaType('image', fileName.split('.').last),
-      ),
-    });
-
-    final Response<Map<String, dynamic>> res;
-    try {
-      res = await _client.post(
-        url,
-        data: formData,
-        options: Options(headers: await getHeader(needsToken ?? true)),
-        onSendProgress: (sent, total) {
-          _logger.t('Upload progress: ${(sent / total * 100).toStringAsFixed(2)}%');
-        },
-      );
-    } catch (e) {
-      // if (e is DioException) _catchException(e);
-      rethrow;
+    final stream = StreamController<Result<T>>();
+    _client
+        .post<Map<String, dynamic>>(
+          url,
+          data: formData,
+          options: Options(headers: await getHeader(needsToken)),
+          onSendProgress: (sent, total) {
+            print('DioClient -- uploadFile -- onSendProgress -- ${((sent / total) * 100).toInt()}% -- $sent/$total');
+            stream.add(Result(data: null, error: null, progress: sent / total));
+          },
+        )
+        .then(
+          (value) {
+            _logger.d('DioClient -- uploadFile -- then -- ${value.data}');
+            stream
+              ..add(Result(data: onResult(value.data as Map<String, dynamic>), error: null, progress: 0))
+              ..close();
+          },
+          onError: (e, s) => stream
+            ..add(Result(data: null, error: e.toString(), progress: -1))
+            ..close(),
+        );
+    _logger.d('DioClient -- uploadFile -- Returning The Stream');
+    yield* stream.stream;
+    _logger.d('DioClient -- uploadFile -- then -- ${stream.isClosed}');
+    if (!stream.isClosed) {
+      await stream.close();
     }
-
-    _logger.t("postMultipart code: ${res.statusCode}");
-    _logger.t("postMultipart body: ${res.data}");
   }
 
   Response<Map<String, dynamic>> castResponse(Response r) {

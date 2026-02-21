@@ -1,9 +1,13 @@
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/blocs/language/language_cubit.dart';
+import 'package:bazaar963/app/presentation/blocs/my_packages/my_packages_cubit.dart';
+import 'package:bazaar963/app/presentation/home/blocs/banner/banner_cubit.dart';
 import 'package:bazaar963/app/router/router.dart';
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/service_locator.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -21,15 +25,20 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => AccountCubit(sl())..checkAuthStatus(), lazy: false),
+        BlocProvider(create: (context) => MyPackagesCubit(sl())..getMyPackage(), lazy: false),
         BlocProvider(create: (context) => LanguageCubit(sharedPreferences: sl())),
-        BlocProvider(create: (context) => AdsBloc(sl())..add(AdsEvent.loadFirstPage())),
+        BlocProvider(create: (context) => AdsBloc(sl())..add(const AdsEvent.loadFirstPage())),
+        BlocProvider(create: (context) => BannerCubit(sl())..getBanners()),
       ],
       child: Builder(
         builder: (context) {
           return MaterialApp.router(
             title: 'Bazaar963',
-            theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.blue)),
-            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              colorScheme: .fromSeed(seedColor: AppColors.bluePrimary),
+              fontFamily: 'Zain',
+            ),
+            debugShowCheckedModeBanner: kDebugMode,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             locale: context.watch<LanguageCubit>().state.locale,

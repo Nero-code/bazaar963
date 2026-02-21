@@ -1,13 +1,17 @@
-import 'dart:io';
-
 import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
-import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
+import 'package:bazaar963/app/domain/entities/extras/extra.dart';
+import 'package:bazaar963/app/domain/entities/publish/publish_request.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
-import 'package:bazaar963/app/presentation/publish/blocs/publish_cubit.dart';
-import 'package:bazaar963/core/errors/ads_failures.dart';
+import 'package:bazaar963/app/presentation/publish/blocs/publish/publish_cubit.dart';
+import 'package:bazaar963/app/presentation/publish/blocs/upload/upload_cubit.dart';
+import 'package:bazaar963/app/presentation/publish/widgets/photo_gallery.dart';
+import 'package:bazaar963/app/presentation/publish/widgets/upload_dialog.dart';
+import 'package:bazaar963/core/errors/publish_failures.dart';
+import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
+import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,19 +28,17 @@ class PublishScreen extends StatefulWidget {
 
 class _PublishScreenState extends State<PublishScreen> {
   final _formKey = GlobalKey<FormState>();
-  late VehicleFull _ad;
-  final List<XFile> _vehicleImages = [];
+  late PublishRequest _ad;
   late bool isCreate;
+  bool hasLoadedAd = false;
+  int? manufacturerId;
 
   @override
   void initState() {
     super.initState();
-    _ad = VehicleFull.empty();
-    // TODO: If idOfCurrentPosting is not null, fetch the ad from your data source and populate _ad with the fetched data.
+    _ad = PublishRequest.empty();
     isCreate = widget.idOfCurrentPosting == '0';
-    if (!isCreate) {
-      context.read<PublishCubit>().getRequestDetails(widget.idOfCurrentPosting);
-    }
+    context.read<PublishCubit>().getExtrasWithDetails(id: isCreate ? null : widget.idOfCurrentPosting);
   }
 
   @override
@@ -53,7 +55,7 @@ class _PublishScreenState extends State<PublishScreen> {
           showDialog(
             context: context,
             builder: (context) => AlertDialog(
-              icon: Icon(Icons.close),
+              icon: const Icon(Icons.close),
               title: Text(l10n.unexpectedError),
               content: Text(
                 state.failure?.when(
@@ -61,6 +63,7 @@ class _PublishScreenState extends State<PublishScreen> {
                       noInternetConnection: () => l10n.noInternetConnection,
                       serverError: () => l10n.serverError,
                       unexpectedError: () => l10n.unexpectedError,
+                      requestClosed: () => l10n.cannotEditRequest,
                     ) ??
                     '',
               ),
@@ -69,6 +72,13 @@ class _PublishScreenState extends State<PublishScreen> {
         }
       },
       builder: (context, state) {
+        print('-----------publish screen-----------');
+        print(state.request.images);
+        print('------------------------------------');
+        if (!hasLoadedAd && state.request.id != null) {
+          _ad = state.request;
+          hasLoadedAd = false;
+        }
         return Scaffold(
           appBar: AppBar(
             title: Text(isCreate ? l10n.publishNewAd : l10n.editAd),
@@ -79,131 +89,76 @@ class _PublishScreenState extends State<PublishScreen> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       _formKey.currentState!.save();
-                      // TODO: Handle form submission with the _ad object and _vehicleImages paths
+                      // print(_ad.toString());
                       context.read<PublishCubit>().addRequest(_ad);
                     }
                   },
                 ),
             ],
           ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildPhotoSelection(),
-                  const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: .spaceBetween,
-                    children: [
-                      Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
-                      if (!isCreate)
-                        IconButton(
-                          onPressed: () {
-                            context.read<PublishCubit>().deleteRequest(widget.idOfCurrentPosting);
+          body: state.isLoading
+              ? const LoadingIndicator()
+              : SingleChildScrollView(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        PhotoGallery(
+                          initialVehicleImages: state.request.images,
+                          onAddImages: () async {
+                            final images = await ImagePicker().pickMultiImage();
+                            if (images.isNotEmpty && context.mounted) {
+                              showDialog(
+                                context: context,
+                                barrierDismissible: false,
+                                builder: (_) => MultiBlocProvider(
+                                  providers: [
+                                    BlocProvider.value(value: context.read<PublishCubit>()),
+                                    BlocProvider(
+                                      lazy: false,
+                                      create: (context) => UploadCubit(sl())..uploadImages(images),
+                                    ),
+                                  ],
+                                  child: const UploadDialog(),
+                                ),
+                              );
+                            }
                           },
-                          icon: Icon(Icons.delete),
-                          color: Colors.red,
+                          onRemoveImage: (i) {},
+                          validator: (value) => value?.isEmpty ?? true ? l10n.imagesRequired : null,
+                          onSave: (value) => _ad = _ad.copyWith(images: value),
                         ),
-                    ],
+                        const SizedBox(height: 24),
+                        Row(
+                          mainAxisAlignment: .spaceBetween,
+                          children: [
+                            Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
+                            if (!isCreate)
+                              IconButton(
+                                onPressed: () {
+                                  context.read<PublishCubit>().deleteRequest(widget.idOfCurrentPosting);
+                                },
+                                icon: const Icon(Icons.delete),
+                                color: Colors.red,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        _buildMainDetailsForm(l10n, isRtl, state.extra),
+                        const SizedBox(height: 24),
+                        _buildSpecsSection(l10n, isRtl),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  _buildMainDetailsForm(l10n, isRtl),
-                  const SizedBox(height: 24),
-                  _buildSpecsSection(l10n, isRtl),
-                ],
-              ),
-            ),
-          ),
+                ),
         );
       },
     );
   }
 
-  // --- Photo Section --- //
-  Widget _buildPhotoSelection() {
-    return SizedBox(
-      height: 100,
-      child: ReorderableListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: _vehicleImages.length + 1,
-        buildDefaultDragHandles: false, //  We'll use our own handles,
-        itemBuilder: (context, index) {
-          if (index == _vehicleImages.length) {
-            // This is the 'Add Photo' button. It should not be reorderable.
-            return Container(key: const ValueKey('add_photo_button'), child: _buildAddPhotoButton());
-          }
-
-          // These are the image previews.
-          return ReorderableDelayedDragStartListener(
-            key: ValueKey(_vehicleImages[index].path),
-            index: index,
-            child: Stack(
-              alignment: Alignment.topRight,
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(right: 8),
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    image: DecorationImage(image: FileImage(File(_vehicleImages[index].path)), fit: BoxFit.cover),
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.remove_circle, color: Colors.red),
-                  onPressed: () {
-                    setState(() {
-                      _vehicleImages.removeAt(index);
-                    });
-                  },
-                ),
-              ],
-            ),
-          );
-        },
-        onReorder: (oldIndex, newIndex) {
-          setState(() {
-            if (newIndex > _vehicleImages.length) {
-              newIndex = _vehicleImages.length;
-            }
-            if (oldIndex < newIndex) {
-              newIndex -= 1;
-            }
-            final item = _vehicleImages.removeAt(oldIndex);
-            _vehicleImages.insert(newIndex, item);
-          });
-        },
-      ),
-    );
-  }
-
-  Widget _buildAddPhotoButton() {
-    return InkWell(
-      onTap: () async {
-        final images = await ImagePicker().pickMultiImage();
-        if (images.isNotEmpty) {
-          setState(() {
-            _vehicleImages.addAll(images);
-          });
-        }
-      },
-      child: Container(
-        width: 100,
-        height: 100,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(width: 2, color: Theme.of(context).primaryColor),
-        ),
-        child: Center(child: Icon(Icons.add_a_photo, size: 40, color: Theme.of(context).primaryColor)),
-      ),
-    );
-  }
-
-  // --- Main Details --- //
-  Widget _buildMainDetailsForm(AppLocalizations l10n, bool isRtl) {
+  Widget _buildMainDetailsForm(AppLocalizations l10n, bool isRtl, Extra extra) {
     return Column(
       spacing: 16,
       crossAxisAlignment: .start,
@@ -211,16 +166,44 @@ class _PublishScreenState extends State<PublishScreen> {
         _buildCategorySelector(l10n, isRtl),
 
         _buildTextFormField(
-          label: l10n.priceRange,
+          label: l10n.price,
           initialValue: _ad.price == 0.0 ? '' : _ad.price.toString(),
+          formatters: [FilteringTextInputFormatter.digitsOnly],
           keyboardType: TextInputType.number,
-          onSave: (val) => _ad = _ad.copyWith(price: double.tryParse(val ?? '0')),
+          validator: (val) => double.tryParse(val!) == null ? l10n.invalidPrice : null,
+          onSave: (val) => _ad = _ad.copyWith(price: double.parse(val!)),
         ),
 
-        _buildTextFormField(
-          label: l10n.manufacturer,
-          initialValue: _ad.manufacturer?.name,
-          // TODO: This should be a dropdown or a search to select a Manufacturer object.
+        DropdownButtonFormField(
+          initialValue: _ad.cityId,
+          validator: (value) => value == null ? l10n.selectCity : null,
+          decoration: InputDecoration(labelText: l10n.selectCity),
+          items: extra.cities
+              .map((e) => DropdownMenuItem(value: e.id, child: Text((isRtl ? e.arabicName : e.englishName) ?? '')))
+              .toList(),
+          onChanged: (value) => setState(() => _ad = _ad.copyWith(cityId: value)),
+        ),
+
+        DropdownButtonFormField(
+          initialValue: manufacturerId,
+          validator: (value) => value == null ? l10n.manufacturer : null,
+          decoration: InputDecoration(labelText: l10n.manufacturer),
+          items: extra.manufacturers
+              .where((e) => e.categories.contains(_ad.category) || _ad.category == Category.notSpecified)
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
+              .toList(),
+          onChanged: (value) => setState(() => _ad = _ad.copyWith(manufacturerId: value)),
+        ),
+
+        DropdownButtonFormField(
+          initialValue: _ad.modelId,
+          validator: (value) => value == null ? l10n.selectModel : null,
+          decoration: InputDecoration(labelText: l10n.selectModel),
+          items: extra.models
+              .where((m) => m.manufacturerId == _ad.manufacturerId || m.category == _ad.category)
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
+              .toList(),
+          onChanged: (value) => setState(() => _ad = _ad.copyWith(modelId: value)),
         ),
 
         _buildTextFormField(
@@ -253,22 +236,6 @@ class _PublishScreenState extends State<PublishScreen> {
           itemText: (v) => isRtl ? v.ar : v.en,
         ),
 
-        _buildDropdown<Availability>(
-          label: l10n.availability,
-          selectedValue: _ad.availability,
-          items: Availability.values,
-          onChanged: (v) => setState(() => _ad = _ad.copyWith(availability: v!)),
-          itemText: (v) => isRtl ? v.ar : v.en,
-        ),
-
-        _buildDropdown<RentDuration>(
-          label: l10n.rentDuration,
-          selectedValue: _ad.rentDuration,
-          items: RentDuration.values,
-          onChanged: (v) => setState(() => _ad = _ad.copyWith(rentDuration: v!)),
-          itemText: (v) => isRtl ? v.ar : v.en,
-        ),
-
         _buildSwitch(l10n.used, _ad.isUsed, (val) => setState(() => _ad = _ad.copyWith(isUsed: val))),
         _buildSwitch(l10n.installment, _ad.installment, (val) => setState(() => _ad = _ad.copyWith(installment: val))),
       ],
@@ -280,7 +247,8 @@ class _PublishScreenState extends State<PublishScreen> {
     return _buildDropdown<Category>(
       label: l10n.category,
       selectedValue: _ad.category,
-      items: Category.values.where((c) => c != Category.notSpecified).toList(),
+      items: Category.values,
+      validator: (val) => val == null || val == Category.notSpecified ? l10n.selectCategory : null,
       onChanged: (val) {
         if (val == null) return;
         setState(() {
@@ -296,6 +264,7 @@ class _PublishScreenState extends State<PublishScreen> {
               _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, truckSpecs: TruckSpecs.noSpecs());
               break;
             default:
+              _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, removeTruckSpecs: true);
           }
         });
       },
@@ -306,13 +275,13 @@ class _PublishScreenState extends State<PublishScreen> {
   Widget _buildSpecsSection(AppLocalizations l10n, bool isRtl) {
     switch (_ad.category) {
       case Category.passenger:
-        if (_ad.carSpecs == null) return const SizedBox.shrink();
+        // if (_ad.carSpecs == null) return const SizedBox.shrink();
         return _buildCarSpecsForm(l10n, isRtl);
       case Category.motorcycles:
-        if (_ad.motorSpecs == null) return const SizedBox.shrink();
+        // if (_ad.motorSpecs == null) return const SizedBox.shrink();
         return _buildMotorSpecsForm(l10n, isRtl);
       case Category.trucks:
-        if (_ad.truckSpecs == null) return const SizedBox.shrink();
+        // if (_ad.truckSpecs == null) return const SizedBox.shrink();
         return _buildTruckSpecsForm(l10n, isRtl);
       default:
         return const SizedBox.shrink();
@@ -405,14 +374,6 @@ class _PublishScreenState extends State<PublishScreen> {
       children: [
         const Divider(height: 32),
         Text(l10n.motorcycleSpecifications, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 16),
-        _buildDropdown<Suspension>(
-          label: l10n.suspension,
-          selectedValue: motorSpecs.suspension,
-          items: Suspension.values,
-          onChanged: (v) => setState(() => _ad = _ad.copyWith(motorSpecs: motorSpecs.copyWith(suspension: v))),
-          itemText: (v) => isRtl ? v.ar : v.en,
-        ),
         const SizedBox(height: 16),
         _buildDropdown<MotorBodyType>(
           label: l10n.motorBodyType,
@@ -524,14 +485,16 @@ class _PublishScreenState extends State<PublishScreen> {
 
   Widget _buildDropdown<T extends Enum>({
     required String label,
-    required T selectedValue,
+    required T? selectedValue,
     required List<T> items,
     required void Function(T?)? onChanged,
     required String Function(T) itemText,
+    String? Function(T?)? validator,
   }) {
     return DropdownButtonFormField<T>(
       initialValue: selectedValue,
       decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      validator: validator,
       items: items.map((T item) {
         return DropdownMenuItem<T>(value: item, child: Text(itemText(item)));
       }).toList(),

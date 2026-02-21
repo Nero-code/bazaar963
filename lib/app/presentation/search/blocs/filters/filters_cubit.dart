@@ -1,4 +1,4 @@
-import 'package:bazaar963/app/domain/entities/ads/extra.dart';
+import 'package:bazaar963/app/domain/entities/extras/extra.dart';
 import 'package:bazaar963/app/domain/usecases/ads_usecases.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -11,7 +11,7 @@ class FiltersCubit extends Cubit<FiltersState> {
   FiltersCubit(this._usecases)
     : super(
         const FiltersState.initial(
-          extra: Extra(cities: [], models: []),
+          extra: Extra(cities: [], models: [], manufacturers: []),
         ),
       );
 

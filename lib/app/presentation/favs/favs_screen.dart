@@ -18,6 +18,7 @@ class _FavsScreenState extends State<FavsScreen> {
   final spacing = 10.0;
 
   final _scrollController = ScrollController();
+
   // Controller for the main scroll view
   bool canRequest = true;
 
@@ -74,7 +75,7 @@ class _FavsScreenState extends State<FavsScreen> {
                   state.failure?.when(
                         noInternetConnection: () => l10n.noInternetConnection,
                         unexpectedError: () => l10n.unexpectedError,
-                        noMoreContent: () => l10n.noMoreContent,
+                        noMoreContent: () => state.ads.isEmpty ? l10n.emptyList : l10n.noMoreContent,
                         serverError: () => l10n.serverError,
                       ) ??
                       l10n.unexpectedError,
@@ -96,7 +97,8 @@ class _FavsScreenState extends State<FavsScreen> {
               ),
               itemCount: state.ads.length,
               itemBuilder: (context, index) {
-                return AdWidget(ad: state.ads[index], isFav: state.favIds.contains(state.ads[index].id.toString()));
+                var ad = state.ads[index];
+                return AdWidget(ad: ad, isFav: state.favIds.contains(ad.id.toString()));
               },
             );
           },

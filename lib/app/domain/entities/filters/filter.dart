@@ -1,5 +1,3 @@
-import 'package:bazaar963/app/domain/entities/ads/city.dart';
-import 'package:bazaar963/app/domain/entities/ads/manufacturer.dart';
 import 'package:bazaar963/app/domain/entities/filters/car_specs_filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/motor_specs_filter.dart';
 import 'package:bazaar963/app/domain/entities/filters/truck_specs_filter.dart';
@@ -7,11 +5,12 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 
 class Filter {
   final String? searchQuery;
-  final City? city;
-  final ManufacturerModel? manufacturer;
+  final int? cityId;
+  final int? manufacturerId;
+  final int? modelId;
   final bool? isUsed;
   final FuelType? fuelType;
-  final (int, int)? priceRange;
+  final (int?, int?)? priceRange;
   final Category? category;
   final Availability? availability;
   final double? usedKilometers;
@@ -19,10 +18,32 @@ class Filter {
   final TruckSpecsFilter? truckSpecs;
   final MotorSpecsFilter? motorSpecs;
   final bool? isFav;
+
+  factory Filter.fromJson(Map<String, dynamic> json) => Filter(
+    searchQuery: json['searchQuery'],
+    cityId: json['cityId'],
+    manufacturerId: json['manufacturerId'],
+    modelId: json['modelId'],
+    isUsed: json['isUsed'],
+    fuelType: json['fuelType'] != null ? FuelType.values.firstWhere((e) => e.name == json['fuelType']) : null,
+    priceRange: (json['priceFrom'], json['priceTo']),
+    category: json['category'] != null ? Category.values.firstWhere((e) => e.name == json['category']) : null,
+    availability: json['availability'] != null
+        ? Availability.values.firstWhere((e) => e.name == json['availability'])
+        : null,
+    usedKilometers: json['usedKilometers'],
+    carSpecs: json['carSpecs'] != null ? CarSpecsFilter.fromJson(json['carSpecs']) : null,
+    truckSpecs: json['truckSpecs'] != null ? TruckSpecsFilter.fromJson(json['truckSpecs']) : null,
+    motorSpecs: json['motorSpecs'] != null ? MotorSpecsFilter.fromJson(json['motorSpecs']) : null,
+
+    isFav: json['isFavorite'] == 'true',
+  );
+
   const Filter({
     this.searchQuery,
-    this.city,
-    this.manufacturer,
+    this.cityId,
+    this.manufacturerId,
+    this.modelId,
     this.isUsed,
     this.fuelType,
     this.priceRange,
@@ -35,11 +56,12 @@ class Filter {
     this.isFav,
   });
 
-  Map<String, dynamic> toJson() {
+  Map<String, String> toJson() {
     final json = {
       'searchQuery': searchQuery,
-      'city': city?.id,
-      'manufacturer': manufacturer?.id,
+      'cityId': cityId,
+      'manufacturerId': manufacturerId,
+      'modelId': modelId,
       'isUsed': isUsed,
       'fuelType': fuelType?.name,
       'priceFrom': priceRange?.$1,
@@ -57,11 +79,12 @@ class Filter {
 
   Filter copyWith({
     String? searchQuery,
-    City? city,
-    ManufacturerModel? manufacturer,
+    int? cityId,
+    int? manufacturerId,
+    int? modelId,
     bool? isUsed,
     FuelType? fuelType,
-    (int, int)? priceRange,
+    (int?, int?)? priceRange,
     Category? category,
     Availability? availability,
     double? usedKilometers,
@@ -71,8 +94,9 @@ class Filter {
     bool? isFav,
   }) => Filter(
     searchQuery: searchQuery ?? this.searchQuery,
-    city: city ?? this.city,
-    manufacturer: manufacturer ?? this.manufacturer,
+    cityId: cityId ?? this.cityId,
+    manufacturerId: manufacturerId ?? this.manufacturerId,
+    modelId: modelId ?? this.modelId,
     isUsed: isUsed ?? this.isUsed,
     fuelType: fuelType ?? this.fuelType,
     priceRange: priceRange ?? this.priceRange,

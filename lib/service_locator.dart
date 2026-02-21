@@ -1,16 +1,20 @@
 import 'package:bazaar963/app/data/repos/account_repo.dart';
 import 'package:bazaar963/app/data/repos/ads_repo.dart';
 import 'package:bazaar963/app/data/repos/auth_repo.dart';
+import 'package:bazaar963/app/data/repos/publish_repo.dart';
 import 'package:bazaar963/app/data/sources/local/account_local_source.dart';
 import 'package:bazaar963/app/data/sources/remote/account_remote_source.dart';
 import 'package:bazaar963/app/data/sources/remote/ads_remote_source.dart';
 import 'package:bazaar963/app/data/sources/remote/auth_remote_source.dart';
+import 'package:bazaar963/app/data/sources/remote/publish_remote_source.dart';
 import 'package:bazaar963/app/domain/contracts/account/account_contract.dart';
 import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/contracts/auth/auth_contract.dart';
+import 'package:bazaar963/app/domain/contracts/publish/publish_contract.dart';
 import 'package:bazaar963/app/domain/usecases/account_usecases.dart';
 import 'package:bazaar963/app/domain/usecases/ads_usecases.dart';
 import 'package:bazaar963/app/domain/usecases/auth_usecases.dart';
+import 'package:bazaar963/app/domain/usecases/publish_usecases.dart';
 import 'package:bazaar963/app/services/dio_client_helper.dart';
 import 'package:bazaar963/app/services/network_info.dart';
 import 'package:bazaar963/app/services/single_token_service.dart';
@@ -23,7 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 Future<void> init() async {
-  sl.registerLazySingleton(() => FlutterSecureStorage());
+  sl.registerLazySingleton(() => const FlutterSecureStorage());
 
   final prefs = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => prefs);
@@ -44,11 +48,13 @@ Future<void> init() async {
 
   //  R E M O T E   S O U R C E S
   sl.registerFactory<AdsRemoteSource>(() => AdsRemoteSourceImpl(sl()));
+  sl.registerFactory<PublishRemoteSource>(() => PublishRemoteSourceImpl(client: sl(), logger: sl()));
   sl.registerFactory<AccountRemoteSource>(() => AccountRemoteSourceImpl(client: sl(), logger: sl()));
   sl.registerFactory<AuthRemoteSource>(() => AuthRemoteSourceImpl(client: sl()));
 
   //  R E P O S I T O R I E S
   sl.registerLazySingleton<AdsContract>(() => AdsRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
+  sl.registerLazySingleton<PublishContract>(() => PublishRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
   sl.registerLazySingleton<AccountContract>(
     () => AccountRepo(remoteSource: sl(), localSource: sl(), networkInfo: sl(), logger: sl()),
   );
@@ -58,6 +64,7 @@ Future<void> init() async {
 
   //  U S E C A S E S
   sl.registerFactory(() => AdsUsecases(adsContract: sl()));
+  sl.registerFactory(() => PublishUsecases(publishContract: sl()));
   sl.registerFactory(() => AccountUsecases(accountContract: sl()));
   sl.registerFactory(() => AuthUsecases(authContract: sl()));
 }

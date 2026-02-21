@@ -8,7 +8,7 @@ class PageNotFoundScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     handleError();
-    return Scaffold(body: Center(child: Text('Page Not Found 404')));
+    return const Scaffold(body: Center(child: Text('Page Not Found 404')));
   }
 
   void handleError() async {

@@ -7,8 +7,6 @@ part of 'car_specs_dto.dart';
 // **************************************************************************
 
 CarSpecsDto _$CarSpecsDtoFromJson(Map<String, dynamic> json) => CarSpecsDto(
-  id: (json['id'] as num).toInt(),
-  vehicleId: (json['vehicleId'] as num).toInt(),
   transmission: $enumDecode(_$TransmissionEnumMap, json['transmission']),
   registrationType: $enumDecode(
     _$RegistrationTypeEnumMap,
@@ -25,8 +23,6 @@ CarSpecsDto _$CarSpecsDtoFromJson(Map<String, dynamic> json) => CarSpecsDto(
 
 Map<String, dynamic> _$CarSpecsDtoToJson(CarSpecsDto instance) =>
     <String, dynamic>{
-      'id': instance.id,
-      'vehicleId': instance.vehicleId,
       'transmission': _$TransmissionEnumMap[instance.transmission]!,
       'registrationType': _$RegistrationTypeEnumMap[instance.registrationType]!,
       'carBodyType': _$CarBodyTypeEnumMap[instance.carBodyType]!,

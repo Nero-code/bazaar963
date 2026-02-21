@@ -16,26 +16,30 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   FavoritesCubit(this._usecases) : super(const FavoritesState()) {
     likesSub = _usecases.likesStream.listen((event) {
-      final newSet = Set<String>.from(state.favIds);
+      final newSet = Set<String>.from({...state.favIds});
       event.fold(
         (unlike) {
           if (unlike.state && !state.favIds.contains(unlike.id)) {
+            print('unlike: ${unlike.id}: ${unlike.state}');
             newSet.add(unlike.id);
           }
           if (!unlike.state && state.favIds.contains(unlike.id)) {
+            print('unlike: ${unlike.id}: ${unlike.state}');
             newSet.remove(unlike.id);
           }
         },
         (like) {
           if (like.state && !state.favIds.contains(like.id)) {
+            print('like: ${like.id}: ${like.state}');
             newSet.remove(like.id);
           }
           if (!like.state && state.favIds.contains(like.id)) {
+            print('like: ${like.id}: ${like.state}');
             newSet.add(like.id);
           }
         },
       );
-      emit(state.copyWith(favIds: newSet));
+      emit(state.copyWith(favIds: Set.from({...newSet})));
     });
   }
 
@@ -78,7 +82,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
 
   void like(String adId) {
     _usecases.add(Like(adId, !state.favIds.contains(adId)));
-    final newSet = Set<String>.from(state.favIds);
+    final newSet = Set<String>.from({...state.favIds});
     newSet.contains(adId) ? newSet.remove(adId) : newSet.add(adId);
     emit(state.copyWith(favIds: newSet));
   }

@@ -3,7 +3,7 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/app/presentation/home/blocs/profile/profile_cubit.dart';
 import 'package:bazaar963/core/errors/profile_failures.dart';
-import 'package:bazaar963/core/views/dialogs/login_alert_dialog.dart';
+import 'package:bazaar963/core/views/dialogs/logout_alert_dialog.dart';
 import 'package:bazaar963/core/views/widgets/login_check_widget.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -78,7 +78,7 @@ class _AccountPageState extends State<AccountPage> {
                         Expanded(
                           child: IconButton(
                             onPressed: () {
-                              showDialog(context: context, builder: (context) => const LoginAlertDialog());
+                              showDialog(context: context, builder: (context) => const LogoutAlertDialog());
                             },
                             icon: const Icon(Icons.logout),
                             color: Colors.red,
@@ -125,6 +125,7 @@ class _AccountPageState extends State<AccountPage> {
                       initialValue: _profile.phoneNumber,
                       decoration: InputDecoration(labelText: l10n.phoneNumber, border: const OutlineInputBorder()),
                       keyboardType: TextInputType.phone,
+                      validator: (value) => value?.isEmpty ?? true ? l10n.phoneNumberIsRequired : null,
                       onSaved: (newValue) => _profile = _profile.copyWith(phoneNumber: newValue!),
                     ),
 

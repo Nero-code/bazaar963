@@ -6,36 +6,20 @@ part of 'motor_specs_dto.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-MotorSpecsDto _$MotorSpecsDtoFromJson(Map<String, dynamic> json) =>
-    MotorSpecsDto(
-      suspension: $enumDecode(_$SuspensionEnumMap, json['suspension']),
-      isRegistered: json['isRegistered'] as bool,
-      color: json['color'] as String,
-      motorBodyType: $enumDecode(_$MotorBodyTypeEnumMap, json['motorBodyType']),
-      motorTransmission: $enumDecode(
-        _$MotorTransmissionEnumMap,
-        json['motorTransmission'],
-      ),
-      isModified: json['isModified'] as bool,
-      modDescription: json['modDescription'] as String?,
-    );
+MotorSpecsDto _$MotorSpecsDtoFromJson(Map<String, dynamic> json) => MotorSpecsDto(
+  isRegistered: json['isRegistered'] as bool,
+  motorBodyType: $enumDecode(_$MotorBodyTypeEnumMap, json['motorBodyType']),
+  motorTransmission: $enumDecode(_$MotorTransmissionEnumMap, json['motorTransmission']),
+  isModified: json['isModified'] as bool,
+  modDescription: json['modDescription'] as String?,
+);
 
-Map<String, dynamic> _$MotorSpecsDtoToJson(
-  MotorSpecsDto instance,
-) => <String, dynamic>{
-  'suspension': _$SuspensionEnumMap[instance.suspension]!,
+Map<String, dynamic> _$MotorSpecsDtoToJson(MotorSpecsDto instance) => <String, dynamic>{
   'isRegistered': instance.isRegistered,
-  'color': instance.color,
   'motorBodyType': _$MotorBodyTypeEnumMap[instance.motorBodyType]!,
   'motorTransmission': _$MotorTransmissionEnumMap[instance.motorTransmission]!,
   'isModified': instance.isModified,
   'modDescription': instance.modDescription,
-};
-
-const _$SuspensionEnumMap = {
-  Suspension.notSpecified: 'notSpecified',
-  Suspension.manual: 'manual',
-  Suspension.automatic: 'automatic',
 };
 
 const _$MotorBodyTypeEnumMap = {

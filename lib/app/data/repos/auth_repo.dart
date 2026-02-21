@@ -46,29 +46,29 @@ class AuthRepo implements AuthContract {
           case DioExceptionType.connectionTimeout:
           case DioExceptionType.sendTimeout:
           case DioExceptionType.receiveTimeout:
-            return Left(AuthFailure.noInternetConnection());
+            return const Left(AuthFailure.noInternetConnection());
           case DioExceptionType.badResponse:
             if (e.response?.statusCode != null) {
               if (e.response!.statusCode! >= 500) {
-                return Left(AuthFailure.unexpectedError());
+                return const Left(AuthFailure.unexpectedError());
               }
               if (e.response!.statusCode! == 456) {
-                return Left(AuthFailure.invalidEmail());
+                return const Left(AuthFailure.invalidEmail());
               }
               if (e.response!.statusCode! == 457) {
-                return Left(AuthFailure.invalidCode());
+                return const Left(AuthFailure.invalidCode());
               }
             }
             break; // Fall through for other status codes
           default:
             break; // Fall through for other types like 'cancel'
         }
-        return Left(AuthFailure.unexpectedError()); // Default for unhandled Dio errors
+        return const Left(AuthFailure.unexpectedError()); // Default for unhandled Dio errors
       } catch (e) {
         logger.e('Error from `AdsRepo` -> `getAds`', error: e);
-        return Left(AuthFailure.unexpectedError());
+        return const Left(AuthFailure.unexpectedError());
       }
     }
-    return Left(AuthFailure.noInternetConnection());
+    return const Left(AuthFailure.noInternetConnection());
   }
 }

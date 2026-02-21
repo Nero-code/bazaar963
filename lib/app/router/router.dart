@@ -1,6 +1,7 @@
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/ad_details/ad_details_screen.dart';
+import 'package:bazaar963/app/presentation/ad_details/blocs/ad_details_cubit.dart';
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/auth/blocs/auth_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
@@ -10,10 +11,11 @@ import 'package:bazaar963/app/presentation/home/blocs/profile/profile_cubit.dart
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
-import 'package:bazaar963/app/presentation/publish/blocs/publish_cubit.dart';
+import 'package:bazaar963/app/presentation/publish/blocs/publish/publish_cubit.dart';
 import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
 import 'package:bazaar963/app/presentation/search/search_screen.dart';
 import 'package:bazaar963/app/router/page_not_found_screen.dart';
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/service_locator.dart';
 import 'package:bazaar963/splash_screen.dart';
@@ -25,6 +27,25 @@ abstract class AppRouter {
   static final router = GoRouter(
     initialLocation: AppRoutes.splash,
     errorBuilder: (context, state) => PageNotFoundScreen(path: state.uri),
+    redirect: (context, state) async {
+      // // final isLoggedIn = context.read<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
+      // final packBloc = context.read<MyPackagesCubit>()..getMyPackage();
+      // final packState = (await packBloc.stream.skip(1).first).when(
+      //   initial: () => false,
+      //   loading: () => false,
+      //   success: (pack) => pack.posts > 0,
+      //   failure: (failure) => false,
+      // );
+      //
+      // final location = state.uri.path;
+      // final queryParams = state.uri.queryParameters;
+      //
+      // if (location == AppRoutes.editMyAds()) {
+      //   if (queryParams.containsKey('id') && queryParams['id'] == '0' && packState) {
+      //     return location;
+      //   }
+      // }
+    },
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
       // --- 1. The StatefulShellRoute ---
@@ -51,10 +72,23 @@ abstract class AppRouter {
                 // The `initialLocation` argument is true if you want to pop to the top of the stack.
                 navigationShell.goBranch(index, initialLocation: index == navigationShell.currentIndex);
               },
+              indicatorColor: AppColors.orangeSecondary.withAlpha(100),
               destinations: [
-                NavigationDestination(icon: const Icon(Icons.add), label: locale.myAds),
-                NavigationDestination(icon: const Icon(Icons.home), label: locale.home),
-                NavigationDestination(icon: const Icon(Icons.person), label: locale.account),
+                NavigationDestination(
+                  icon: const Icon(Icons.add, color: AppColors.bluePrimary),
+                  label: locale.myAds,
+                  selectedIcon: const Icon(Icons.add, color: AppColors.orangePrimary),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.home, color: AppColors.bluePrimary),
+                  label: locale.home,
+                  selectedIcon: const Icon(Icons.home, color: AppColors.orangePrimary),
+                ),
+                NavigationDestination(
+                  icon: const Icon(Icons.person, color: AppColors.bluePrimary),
+                  label: locale.account,
+                  selectedIcon: const Icon(Icons.person, color: AppColors.orangePrimary),
+                ),
               ],
             ),
           );
@@ -92,7 +126,10 @@ abstract class AppRouter {
       // These routes will cover the entire screen, not showing the BottomNavigationBar.
       GoRoute(
         path: AppRoutes.adDetailsPath(':id'),
-        builder: (context, state) => AdDetailsScreen(id: state.pathParameters['id']!),
+        builder: (context, state) => BlocProvider(
+          create: (context) => AdDetailsCubit(sl())..getAdDetails(state.pathParameters['id']!),
+          child: AdDetailsScreen(slug: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: AppRoutes.editMyAds(id: ':id'),
@@ -122,6 +159,7 @@ abstract class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.search,
+        name: AppRoutes.search,
         builder: (context, state) {
           final filter = state.uri.queryParameters['category'];
           Filter? f = Filter(
@@ -130,6 +168,10 @@ abstract class AppRouter {
           return SearchScreen(filter: f);
         },
       ),
+      // GoRoute(
+      //   path: AppRoutes.packages,
+      //   builder:
+      // ),
     ],
   );
 }
@@ -151,4 +193,6 @@ abstract class AppRoutes {
 
   static const favs = '/favs';
   static const search = '/search';
+
+  static const packages = '/packages';
 }

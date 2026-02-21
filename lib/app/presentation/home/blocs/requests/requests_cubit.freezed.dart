@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RequestsState {
 
- List<PublishRequest> get requests; int get page; bool get isLoading; dynamic get hasError; AdsFailure? get failure;
+ List<PublishItem> get requests; int get page; bool get isLoading; dynamic get hasError; PublishFailure? get failure;
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $RequestsStateCopyWith<$Res>  {
   factory $RequestsStateCopyWith(RequestsState value, $Res Function(RequestsState) _then) = _$RequestsStateCopyWithImpl;
 @useResult
 $Res call({
- List<PublishRequest> requests, int page, bool isLoading, dynamic hasError, AdsFailure? failure
+ List<PublishItem> requests, int page, bool isLoading, dynamic hasError, PublishFailure? failure
 });
 
 
-$AdsFailureCopyWith<$Res>? get failure;
+$PublishFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -65,23 +65,23 @@ class _$RequestsStateCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? requests = null,Object? page = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
   return _then(_self.copyWith(
 requests: null == requests ? _self.requests : requests // ignore: cast_nullable_to_non_nullable
-as List<PublishRequest>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as List<PublishItem>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hasError: freezed == hasError ? _self.hasError : hasError // ignore: cast_nullable_to_non_nullable
 as dynamic,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as AdsFailure?,
+as PublishFailure?,
   ));
 }
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AdsFailureCopyWith<$Res>? get failure {
+$PublishFailureCopyWith<$Res>? get failure {
     if (_self.failure == null) {
     return null;
   }
 
-  return $AdsFailureCopyWith<$Res>(_self.failure!, (value) {
+  return $PublishFailureCopyWith<$Res>(_self.failure!, (value) {
     return _then(_self.copyWith(failure: value));
   });
 }
@@ -166,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<PublishItem> requests,  int page,  bool isLoading,  dynamic hasError,  PublishFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RequestsState() when $default != null:
 return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
@@ -187,7 +187,7 @@ return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.f
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<PublishItem> requests,  int page,  bool isLoading,  dynamic hasError,  PublishFailure? failure)  $default,) {final _that = this;
 switch (_that) {
 case _RequestsState():
 return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
@@ -207,7 +207,7 @@ return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.f
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PublishRequest> requests,  int page,  bool isLoading,  dynamic hasError,  AdsFailure? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<PublishItem> requests,  int page,  bool isLoading,  dynamic hasError,  PublishFailure? failure)?  $default,) {final _that = this;
 switch (_that) {
 case _RequestsState() when $default != null:
 return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.failure);case _:
@@ -222,11 +222,11 @@ return $default(_that.requests,_that.page,_that.isLoading,_that.hasError,_that.f
 
 
 class _RequestsState implements RequestsState {
-  const _RequestsState({required final  List<PublishRequest> requests, this.page = 1, this.isLoading = false, this.hasError = false, this.failure}): _requests = requests;
+  const _RequestsState({required final  List<PublishItem> requests, this.page = 1, this.isLoading = false, this.hasError = false, this.failure}): _requests = requests;
   
 
- final  List<PublishRequest> _requests;
-@override List<PublishRequest> get requests {
+ final  List<PublishItem> _requests;
+@override List<PublishItem> get requests {
   if (_requests is EqualUnmodifiableListView) return _requests;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_requests);
@@ -235,7 +235,7 @@ class _RequestsState implements RequestsState {
 @override@JsonKey() final  int page;
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  dynamic hasError;
-@override final  AdsFailure? failure;
+@override final  PublishFailure? failure;
 
 /// Create a copy of RequestsState
 /// with the given fields replaced by the non-null parameter values.
@@ -267,11 +267,11 @@ abstract mixin class _$RequestsStateCopyWith<$Res> implements $RequestsStateCopy
   factory _$RequestsStateCopyWith(_RequestsState value, $Res Function(_RequestsState) _then) = __$RequestsStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<PublishRequest> requests, int page, bool isLoading, dynamic hasError, AdsFailure? failure
+ List<PublishItem> requests, int page, bool isLoading, dynamic hasError, PublishFailure? failure
 });
 
 
-@override $AdsFailureCopyWith<$Res>? get failure;
+@override $PublishFailureCopyWith<$Res>? get failure;
 
 }
 /// @nodoc
@@ -287,11 +287,11 @@ class __$RequestsStateCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? requests = null,Object? page = null,Object? isLoading = null,Object? hasError = freezed,Object? failure = freezed,}) {
   return _then(_RequestsState(
 requests: null == requests ? _self._requests : requests // ignore: cast_nullable_to_non_nullable
-as List<PublishRequest>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as List<PublishItem>,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
 as int,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,hasError: freezed == hasError ? _self.hasError : hasError // ignore: cast_nullable_to_non_nullable
 as dynamic,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as AdsFailure?,
+as PublishFailure?,
   ));
 }
 
@@ -299,12 +299,12 @@ as AdsFailure?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$AdsFailureCopyWith<$Res>? get failure {
+$PublishFailureCopyWith<$Res>? get failure {
     if (_self.failure == null) {
     return null;
   }
 
-  return $AdsFailureCopyWith<$Res>(_self.failure!, (value) {
+  return $PublishFailureCopyWith<$Res>(_self.failure!, (value) {
     return _then(_self.copyWith(failure: value));
   });
 }

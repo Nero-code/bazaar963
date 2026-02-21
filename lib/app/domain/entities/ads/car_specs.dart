@@ -1,8 +1,7 @@
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:equatable/equatable.dart';
 
-class CarSpecs {
-  final int id;
-  final int vehicleId;
+class CarSpecs extends Equatable {
   final Transmission transmission;
   final RegistrationType registrationType;
   final CarBodyType carBodyType;
@@ -13,8 +12,6 @@ class CarSpecs {
   final int doorsCount;
   final UsageType usageType;
   const CarSpecs({
-    required this.id,
-    required this.vehicleId,
     required this.transmission,
     required this.registrationType,
     required this.carBodyType,
@@ -27,8 +24,6 @@ class CarSpecs {
   });
 
   factory CarSpecs.noSpecs() => const CarSpecs(
-    id: 0,
-    vehicleId: 0,
     transmission: Transmission.notSpecified,
     registrationType: RegistrationType.notSpecified,
     carBodyType: CarBodyType.notSpecified,
@@ -41,8 +36,6 @@ class CarSpecs {
   );
 
   CarSpecs copyWith({
-    int? id,
-    int? vehicleId,
     Transmission? transmission,
     RegistrationType? registrationType,
     CarBodyType? carBodyType,
@@ -54,8 +47,6 @@ class CarSpecs {
     UsageType? usageType,
   }) {
     return CarSpecs(
-      id: id ?? this.id,
-      vehicleId: vehicleId ?? this.vehicleId,
       transmission: transmission ?? this.transmission,
       registrationType: registrationType ?? this.registrationType,
       carBodyType: carBodyType ?? this.carBodyType,
@@ -67,4 +58,18 @@ class CarSpecs {
       usageType: usageType ?? this.usageType,
     );
   }
+
+  @override
+  // TODO: implement props
+  List<Object?> get props => [
+    transmission.name,
+    registrationType.name,
+    carBodyType.name,
+    driveSystem.name,
+    isModified,
+    modificationDescription,
+    seatsCount,
+    doorsCount,
+    usageType.name,
+  ];
 }

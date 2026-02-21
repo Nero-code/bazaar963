@@ -27,7 +27,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gender => 'الجنس';
 
   @override
+  String get mainPhoto => 'الرئيسية';
+
+  @override
+  String get ok => 'حسنا';
+
+  @override
+  String get posts => 'الاعلانات';
+
+  @override
+  String get stars => 'التمييزات';
+
+  @override
+  String get expirationDate => 'صالحة حتى';
+
+  @override
+  String get buy => 'شراء';
+
+  @override
+  String get buyMore => 'شراء المزيد';
+
+  @override
+  String get noPackAvailable => 'ليس لديك باقة فعالة اشتري الان';
+
+  @override
   String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get phoneNumberIsRequired => 'رقم الهاتف مطلوب';
 
   @override
   String get language => 'اللغة';
@@ -54,19 +81,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get detailsOfSearchResult => 'تفاصيل نتيجة البحث';
 
   @override
+  String get imagesRequired => 'اختر صورة على الاقل';
+
+  @override
+  String get cannotEditRequest => 'لا يمكن التعديل, الطلب مغلق';
+
+  @override
   String get category => 'الفئة';
+
+  @override
+  String get selectCategory => 'اختر الفئة';
 
   @override
   String get city => 'المدينة';
 
   @override
+  String get selectCity => 'اختر مدينة';
+
+  @override
   String get manufacturer => 'الشركة المصنعة';
+
+  @override
+  String get selectModel => 'اختر الموديل';
 
   @override
   String get used => 'مستعمل';
 
   @override
   String get fuelType => 'نوع الوقود';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get invalidPrice => 'السعر مطلوب';
+
+  @override
+  String get startPrice => 'السعر الابتدائي';
+
+  @override
+  String get endPrice => 'السعر النهائي';
 
   @override
   String get priceRange => 'نطاق السعر';
@@ -282,6 +336,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginToUnlock => 'سجل الدخول للاستمتاع بتجربة التطبيق الكاملة!';
 
   @override
+  String get uploading => 'جاري الرفع';
+
+  @override
   String get modified => 'معدل';
 
   @override
@@ -304,6 +361,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noMoreContent => 'لا يوجد المزيد من المحتوى';
+
+  @override
+  String get emptyList => 'لا يوجد محتوى';
+
+  @override
+  String get emptyStatus => 'سيتم عرض رسائل التنبيه هنا...';
 
   @override
   String get noInternetConnection => 'لا يوجد اتصال بالإنترنت';

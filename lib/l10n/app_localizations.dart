@@ -134,11 +134,65 @@ abstract class AppLocalizations {
   /// **'Gender'**
   String get gender;
 
+  /// No description provided for @mainPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Main'**
+  String get mainPhoto;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @posts.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get posts;
+
+  /// No description provided for @stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get stars;
+
+  /// No description provided for @expirationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires At'**
+  String get expirationDate;
+
+  /// No description provided for @buy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buy;
+
+  /// No description provided for @buyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy More'**
+  String get buyMore;
+
+  /// No description provided for @noPackAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No packages active buy now'**
+  String get noPackAvailable;
+
   /// No description provided for @phoneNumber.
   ///
   /// In en, this message translates to:
   /// **'Phone Number'**
   String get phoneNumber;
+
+  /// No description provided for @phoneNumberIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number is required'**
+  String get phoneNumberIsRequired;
 
   /// No description provided for @language.
   ///
@@ -188,11 +242,29 @@ abstract class AppLocalizations {
   /// **'Details of the search result'**
   String get detailsOfSearchResult;
 
+  /// No description provided for @imagesRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one is is needed'**
+  String get imagesRequired;
+
+  /// No description provided for @cannotEditRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request closed cannot edit '**
+  String get cannotEditRequest;
+
   /// No description provided for @category.
   ///
   /// In en, this message translates to:
   /// **'Category'**
   String get category;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Category'**
+  String get selectCategory;
 
   /// No description provided for @city.
   ///
@@ -200,11 +272,23 @@ abstract class AppLocalizations {
   /// **'City'**
   String get city;
 
+  /// No description provided for @selectCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Select City'**
+  String get selectCity;
+
   /// No description provided for @manufacturer.
   ///
   /// In en, this message translates to:
   /// **'Manufacturer'**
   String get manufacturer;
+
+  /// No description provided for @selectModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Model'**
+  String get selectModel;
 
   /// No description provided for @used.
   ///
@@ -217,6 +301,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fuel Type'**
   String get fuelType;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @invalidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Price'**
+  String get invalidPrice;
+
+  /// No description provided for @startPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Price'**
+  String get startPrice;
+
+  /// No description provided for @endPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'End Price'**
+  String get endPrice;
 
   /// No description provided for @priceRange.
   ///
@@ -512,6 +620,12 @@ abstract class AppLocalizations {
   /// **'Login to unlock full app experience!'**
   String get loginToUnlock;
 
+  /// No description provided for @uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get uploading;
+
   /// No description provided for @modified.
   ///
   /// In en, this message translates to:
@@ -559,6 +673,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No more content'**
   String get noMoreContent;
+
+  /// No description provided for @emptyList.
+  ///
+  /// In en, this message translates to:
+  /// **'No content'**
+  String get emptyList;
+
+  /// No description provided for @emptyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status updates will be shown here...'**
+  String get emptyStatus;
 
   /// No description provided for @noInternetConnection.
   ///

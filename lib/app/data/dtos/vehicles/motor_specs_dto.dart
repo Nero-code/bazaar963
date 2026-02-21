@@ -6,31 +6,34 @@ part 'motor_specs_dto.g.dart';
 
 @JsonSerializable()
 class MotorSpecsDto {
-  final Suspension suspension;
   final bool isRegistered;
-  final String color;
+  @JsonKey(defaultValue: MotorBodyType.notSpecified)
   final MotorBodyType motorBodyType;
+  @JsonKey(defaultValue: MotorTransmission.notSpecified)
   final MotorTransmission motorTransmission;
   final bool isModified;
   final String? modDescription;
 
   const MotorSpecsDto({
-    required this.suspension,
     required this.isRegistered,
-    required this.color,
     required this.motorBodyType,
     required this.motorTransmission,
     required this.isModified,
     required this.modDescription,
   });
 
-  factory MotorSpecsDto.fromJson(Map<String, dynamic> json) => _$MotorSpecsDtoFromJson(json);
+  factory MotorSpecsDto.fromJson(Map<String, dynamic> json) {
+    for (final entry in json.entries) {
+      print(
+        '${entry.key} ${entry.value.runtimeType}: ${keys.firstWhere((e) => e == entry.key, orElse: () => 'NOT FOUND')}',
+      );
+    }
+    return _$MotorSpecsDtoFromJson(json);
+  }
   Map<String, dynamic> toJson() => _$MotorSpecsDtoToJson(this);
 
   factory MotorSpecsDto.fromEntity(MotorSpecs e) => MotorSpecsDto(
-    suspension: e.suspension,
     isRegistered: e.isRegistered,
-    color: e.color,
     motorBodyType: e.motorBodyType,
     motorTransmission: e.motorTransmission,
     isModified: e.isModified,
@@ -38,12 +41,20 @@ class MotorSpecsDto {
   );
 
   MotorSpecs toEntity() => MotorSpecs(
-    suspension: suspension,
     isRegistered: isRegistered,
-    color: color,
     motorBodyType: motorBodyType,
     motorTransmission: motorTransmission,
     isModified: isModified,
     modDescription: modDescription,
   );
 }
+
+final keys = [
+  'suspension',
+  'isRegistered',
+  'color',
+  'motorBodyType',
+  'motorTransmission',
+  'isModified',
+  'modDescription',
+];

@@ -27,7 +27,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gender => 'Gender';
 
   @override
+  String get mainPhoto => 'Main';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get posts => 'Posts';
+
+  @override
+  String get stars => 'Stars';
+
+  @override
+  String get expirationDate => 'Expires At';
+
+  @override
+  String get buy => 'Buy';
+
+  @override
+  String get buyMore => 'Buy More';
+
+  @override
+  String get noPackAvailable => 'No packages active buy now';
+
+  @override
   String get phoneNumber => 'Phone Number';
+
+  @override
+  String get phoneNumberIsRequired => 'Phone number is required';
 
   @override
   String get language => 'Language';
@@ -54,19 +81,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailsOfSearchResult => 'Details of the search result';
 
   @override
+  String get imagesRequired => 'At least one is is needed';
+
+  @override
+  String get cannotEditRequest => 'Request closed cannot edit ';
+
+  @override
   String get category => 'Category';
+
+  @override
+  String get selectCategory => 'Select Category';
 
   @override
   String get city => 'City';
 
   @override
+  String get selectCity => 'Select City';
+
+  @override
   String get manufacturer => 'Manufacturer';
+
+  @override
+  String get selectModel => 'Select Model';
 
   @override
   String get used => 'Used';
 
   @override
   String get fuelType => 'Fuel Type';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get invalidPrice => 'Invalid Price';
+
+  @override
+  String get startPrice => 'Start Price';
+
+  @override
+  String get endPrice => 'End Price';
 
   @override
   String get priceRange => 'Price Range';
@@ -264,6 +318,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginToUnlock => 'Login to unlock full app experience!';
 
   @override
+  String get uploading => 'Uploading';
+
+  @override
   String get modified => 'Modified';
 
   @override
@@ -286,6 +343,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMoreContent => 'No more content';
+
+  @override
+  String get emptyList => 'No content';
+
+  @override
+  String get emptyStatus => 'Status updates will be shown here...';
 
   @override
   String get noInternetConnection => 'No internet connection';

@@ -1,13 +1,15 @@
-import 'package:bazaar963/app/data/dtos/publish_request_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/city_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/extra_dto.dart';
-import 'package:bazaar963/app/data/dtos/vehicles/manufacturer_dto.dart';
+import 'package:bazaar963/app/data/dtos/banner_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/city_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/extra_dto.dart';
+import 'package:bazaar963/app/data/dtos/extras/manufacturer_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/vehicle_ad_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/vehicle_full_dto.dart';
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/services/dio_client_helper.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 import 'package:bazaar963/core/errors/exceptions.dart';
+
+import '../../dtos/extras/vehicle_model_dto.dart';
 
 abstract class AdsRemoteSource {
   Future<List<VehicleAdDto>> getAds({required int page, Filter? filter, bool searchMode = false});
@@ -17,10 +19,7 @@ abstract class AdsRemoteSource {
   Future<ExtraDto> getExtras();
   Future<void> like(String adId, bool liked);
 
-  Future<List<PublishRequestDto>> getPublishRequests({int page = 1});
-  Future<VehicleFullDto> getPublishRequestDetails(String id);
-  Future<void> addRequest(VehicleFullDto publishRequestDto);
-  Future<void> deleteRequest(String publishRequestId);
+  Future<List<BannerDto>> getBanners();
 }
 
 class AdsRemoteSourceImpl implements AdsRemoteSource {
@@ -42,7 +41,7 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
 
   @override
   Future<VehicleFullDto> getAdDetails({required String id}) {
-    return _client.getHandler('${ApiRoutes.ads}/$id', VehicleFullDto.fromJson, needsToken: false);
+    return _client.getHandler(ApiRoutes.adDetails(id), VehicleFullDto.fromJson, needsToken: false);
   }
 
   @override
@@ -65,39 +64,20 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
 
   @override
   Future<void> like(String adId, bool liked) async {
-    await _client.postHandler('${ApiRoutes.like}?id=$adId', {});
+    await _client.postHandler(ApiRoutes.like, {'id': adId});
   }
 
   @override
   Future<ExtraDto> getExtras() async {
     final extras = await _client.getHandler(ApiRoutes.extras, (j) => j);
     final cities = (extras['cities'] as Iterable).map((e) => CityDto.fromJson(e)).toList();
-    final models = (extras['models'] as Iterable).map((e) => ManufacturerDto.fromJson(e)).toList();
-    return ExtraDto(cities: cities, models: models);
+    final models = (extras['models'] as Iterable).map((e) => VehicleModelDto.fromJson(e)).toList();
+    final manufs = (extras['manufacturer'] as Iterable).map((e) => ManufacturerDto.fromJson(e)).toList();
+    return ExtraDto(cities: cities, models: models, manufacturers: manufs);
   }
 
   @override
-  Future<List<PublishRequestDto>> getPublishRequests({int page = 1}) async {
-    final response = await _client.getHandler(ApiRoutes.myAds, (j) => j, queryParams: {'page': '$page'});
-    final res = <PublishRequestDto>[];
-    for (final req in response['items']) {
-      res.add(PublishRequestDto.fromJson(req));
-    }
-    return res;
-  }
-
-  @override
-  Future<VehicleFullDto> getPublishRequestDetails(String id) {
-    return _client.getHandler(ApiRoutes.myAdDetails(id), VehicleFullDto.fromJson);
-  }
-
-  @override
-  Future<void> addRequest(VehicleFullDto publishRequestDto) async {
-    await _client.postHandler(ApiRoutes.myAds, publishRequestDto.toJson());
-  }
-
-  @override
-  Future<void> deleteRequest(String publishRequestId) {
-    return _client.deleteHandler(ApiRoutes.myAdDetails(publishRequestId));
+  Future<List<BannerDto>> getBanners() async {
+    return await _client.getListHandler(ApiRoutes.banners, BannerDto.fromJson);
   }
 }

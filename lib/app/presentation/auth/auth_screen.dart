@@ -1,4 +1,5 @@
 import 'package:bazaar963/app/presentation/auth/blocs/auth_cubit.dart';
+import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,8 +40,15 @@ class _AuthScreenState extends State<AuthScreen> {
     return Scaffold(
       appBar: AppBar(),
       body: BlocConsumer<AuthCubit, AuthState>(
-        listener: (_, state) =>
-            state.maybeWhen(done: () => context.pop(), codeSent: () => codeSent = true, orElse: () => null),
+        listener: (_, state) => state.maybeWhen(
+          done: () {
+            context.read<AccountCubit>().checkAuthStatus();
+            context.pop();
+            return null;
+          },
+          codeSent: () => codeSent = true,
+          orElse: () => null,
+        ),
         builder: (context, state) {
           return Center(
             child: SizedBox(
@@ -57,7 +65,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       decoration: InputDecoration(
                         labelText: 'Email',
                         hintText: 'john.doe@gmail.com',
-                        icon: Icon(Icons.person),
+                        icon: const Icon(Icons.person),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                       ),
                     ),
@@ -65,11 +73,12 @@ class _AuthScreenState extends State<AuthScreen> {
                       TextField(
                         controller: code,
                         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                        keyboardType: TextInputType.number,
                         maxLength: 6,
                         decoration: InputDecoration(
                           labelText: 'Code',
                           hintText: '000 000',
-                          icon: Icon(Icons.lock),
+                          icon: const Icon(Icons.lock),
                           border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                       ),
@@ -86,7 +95,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         done: () => null,
                       ),
                       icon: state.maybeWhen(
-                        loading: () => SizedBox.square(
+                        loading: () => const SizedBox.square(
                           dimension: 10,
                           child: CircularProgressIndicator(strokeWidth: 1, strokeCap: .round),
                         ),
