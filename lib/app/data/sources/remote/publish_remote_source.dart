@@ -22,6 +22,8 @@ abstract class PublishRemoteSource {
 
   Stream<Result<PublishImageDto>> uploadImage(XFile image);
   Future<void> deleteImage(String imageId);
+
+  Future<void> boostAd(String id);
 }
 
 class PublishRemoteSourceImpl implements PublishRemoteSource {
@@ -93,5 +95,10 @@ class PublishRemoteSourceImpl implements PublishRemoteSource {
     final models = (extras['models'] as Iterable).map((e) => VehicleModelDto.fromJson(e)).toList();
     final manufs = (extras['manufacturer'] as Iterable).map((e) => ManufacturerDto.fromJson(e)).toList();
     return ExtraDto(cities: cities, models: models, manufacturers: manufs);
+  }
+
+  @override
+  Future<void> boostAd(String id) async {
+    return await _client.postHandler(ApiRoutes.boostAd(id), {});
   }
 }

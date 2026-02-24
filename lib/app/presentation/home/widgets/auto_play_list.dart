@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:bazaar963/app/domain/entities/banner.dart';
+import 'package:bazaar963/core/constants/api_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class AutoPlayList extends StatefulWidget {
   const AutoPlayList({super.key, required this.banners});
@@ -28,7 +31,7 @@ class _AutoPlayListState extends State<AutoPlayList> {
         duration: const Duration(milliseconds: 500),
         curve: Curves.ease,
       );
-      if (currentIndex == 4) {
+      if (currentIndex == widget.banners.length - 1) {
         currentIndex = 0;
         return;
       }
@@ -48,21 +51,30 @@ class _AutoPlayListState extends State<AutoPlayList> {
     final screen = MediaQuery.sizeOf(context);
     return SizedBox(
       width: screen.width,
-      height: 100,
-      child: ListView(
+      height: .4.sw,
+      child: ListView.builder(
         controller: _autoScrollController,
         scrollDirection: Axis.horizontal,
         physics: const PageScrollPhysics(),
-        children: [
-          SizedBox(
-            width: screen.width,
-            child: Container(
-              margin: const EdgeInsets.all(5),
-              decoration: BoxDecoration(border: Border.all(width: .5), borderRadius: BorderRadius.circular(10)),
-              child: const Center(child: Icon(Icons.eighteen_mp)),
+        itemCount: widget.banners.length,
+        itemBuilder: (c, i) {
+          return Material(
+            child: InkWell(
+              onTap: widget.banners[i].link != null ? () => launchUrlString(widget.banners[i].link!) : null,
+              child: SizedBox(
+                width: 1.sw,
+                child: Container(
+                  margin: EdgeInsets.all(5.w),
+                  decoration: BoxDecoration(
+                    border: Border.all(width: .5.w),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Image.network('${ApiRoutes.domain}/${widget.banners[i].imageUrl}', fit: .fill),
+                ),
+              ),
             ),
-          ),
-        ].toList(),
+          );
+        },
       ),
     );
   }

@@ -15,6 +15,7 @@ import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -31,7 +32,6 @@ class _PublishScreenState extends State<PublishScreen> {
   late PublishRequest _ad;
   late bool isCreate;
   bool hasLoadedAd = false;
-  int? manufacturerId;
 
   @override
   void initState() {
@@ -99,7 +99,7 @@ class _PublishScreenState extends State<PublishScreen> {
           body: state.isLoading
               ? const LoadingIndicator()
               : SingleChildScrollView(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: EdgeInsets.all(16.w),
                   child: Form(
                     key: _formKey,
                     child: Column(
@@ -130,7 +130,7 @@ class _PublishScreenState extends State<PublishScreen> {
                           validator: (value) => value?.isEmpty ?? true ? l10n.imagesRequired : null,
                           onSave: (value) => _ad = _ad.copyWith(images: value),
                         ),
-                        const SizedBox(height: 24),
+                        SizedBox(height: 24.w),
                         Row(
                           mainAxisAlignment: .spaceBetween,
                           children: [
@@ -145,9 +145,9 @@ class _PublishScreenState extends State<PublishScreen> {
                               ),
                           ],
                         ),
-                        const SizedBox(height: 16),
+                        SizedBox(height: 16.w),
                         _buildMainDetailsForm(l10n, isRtl, state.extra),
-                        const SizedBox(height: 24),
+                        SizedBox(height: 24.w),
                         _buildSpecsSection(l10n, isRtl),
                       ],
                     ),
@@ -177,7 +177,7 @@ class _PublishScreenState extends State<PublishScreen> {
         DropdownButtonFormField(
           initialValue: _ad.cityId,
           validator: (value) => value == null ? l10n.selectCity : null,
-          decoration: InputDecoration(labelText: l10n.selectCity),
+          decoration: InputDecoration(labelText: l10n.selectCity, border: const OutlineInputBorder()),
           items: extra.cities
               .map((e) => DropdownMenuItem(value: e.id, child: Text((isRtl ? e.arabicName : e.englishName) ?? '')))
               .toList(),
@@ -185,9 +185,9 @@ class _PublishScreenState extends State<PublishScreen> {
         ),
 
         DropdownButtonFormField(
-          initialValue: manufacturerId,
+          initialValue: _ad.manufacturerId,
           validator: (value) => value == null ? l10n.manufacturer : null,
-          decoration: InputDecoration(labelText: l10n.manufacturer),
+          decoration: InputDecoration(labelText: l10n.manufacturer, border: const OutlineInputBorder()),
           items: extra.manufacturers
               .where((e) => e.categories.contains(_ad.category) || _ad.category == Category.notSpecified)
               .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
@@ -198,11 +198,13 @@ class _PublishScreenState extends State<PublishScreen> {
         DropdownButtonFormField(
           initialValue: _ad.modelId,
           validator: (value) => value == null ? l10n.selectModel : null,
-          decoration: InputDecoration(labelText: l10n.selectModel),
+          decoration: InputDecoration(labelText: l10n.selectModel, border: const OutlineInputBorder()),
           items: extra.models
-              .where((m) => m.manufacturerId == _ad.manufacturerId || m.category == _ad.category)
-              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
+              // .where((m) => m.manufacturerId == (_ad.manufacturerId ?? m.manufacturerId))
+              .where((m) => m.manufacturerId == _ad.manufacturerId)
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name.split(' / ').last)))
               .toList(),
+
           onChanged: (value) => setState(() => _ad = _ad.copyWith(modelId: value)),
         ),
 
@@ -252,7 +254,7 @@ class _PublishScreenState extends State<PublishScreen> {
       onChanged: (val) {
         if (val == null) return;
         setState(() {
-          _ad = _ad.copyWith(category: val, carSpecs: null, motorSpecs: null, truckSpecs: null);
+          _ad = _ad.copyWith(category: val, removeManufacturerId: true, removeModelId: true);
           switch (val) {
             case Category.passenger:
               _ad = _ad.copyWith(carSpecs: CarSpecs.noSpecs(), removeMotorSpecs: true, removeTruckSpecs: true);

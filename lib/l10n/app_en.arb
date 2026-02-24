@@ -23,6 +23,7 @@
   "filters": "Filters",
   "reset": "Reset",
   "apply": "Apply",
+  "profileNotSet": "Please add your profile information",
   "searchResult": "Search Result",
   "detailsOfSearchResult": "Details of the search result",
   "imagesRequired": "At least one is is needed",
@@ -147,5 +148,7 @@
   "logoutQuestion": "Logout?",
   "areYouSureYouWantToLogout": "Are you sure you want to logout?",
   "cancel": "Cancel",
-  "logout": "Logout"
+  "logout": "Logout",
+  "buyMoreTitle": "Do you want to top up your balance?",
+  "buyMoreBody": "You will be sent to customer service via Telegram to complete the process"
 }

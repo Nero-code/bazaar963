@@ -3,6 +3,7 @@ import 'package:bazaar963/app/presentation/publish/widgets/photo_widget.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PhotoGallery extends StatefulWidget {
   const PhotoGallery({
@@ -56,16 +57,16 @@ class _PhotoGalleryState extends State<PhotoGallery> {
       validator: widget.validator,
       builder: (field) {
         return SizedBox(
-          height: 120,
+          height: 120.w,
           child: ReorderableListView.builder(
             proxyDecorator: (child, index, animation) => Container(
-              width: 100,
-              height: 100,
+              width: 100.w,
+              height: 100.w,
               decoration: BoxDecoration(
                 boxShadow: [
-                  BoxShadow(color: Colors.grey.shade300, offset: const Offset(0, 2), blurRadius: 4, spreadRadius: 1),
+                  BoxShadow(color: Colors.grey.shade300, offset: Offset(0, 2.w), blurRadius: 4, spreadRadius: 1),
                 ],
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(8.r),
                 image: DecorationImage(
                   image: NetworkImage('${ApiRoutes.domain}/${vehicleImages[index].url}'),
                   fit: BoxFit.cover,
@@ -81,17 +82,19 @@ class _PhotoGalleryState extends State<PhotoGallery> {
                 return Container(
                   key: const ValueKey('add_photo_button'),
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: EdgeInsets.all(8.w),
                     child: InkWell(
                       onTap: widget.onAddImages,
                       child: Container(
-                        width: 100,
-                        height: 100,
+                        width: 100.w,
+                        height: 100.w,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(width: 2, color: Theme.of(context).primaryColor),
+                          borderRadius: BorderRadius.circular(8.r),
+                          border: Border.all(width: 2.w, color: Theme.of(context).primaryColor),
                         ),
-                        child: Center(child: Icon(Icons.add_a_photo, size: 40, color: Theme.of(context).primaryColor)),
+                        child: Center(
+                          child: Icon(Icons.add_a_photo, size: 40.r, color: Theme.of(context).primaryColor),
+                        ),
                       ),
                     ),
                   ),

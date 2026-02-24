@@ -4,6 +4,7 @@ import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/entities/banner.dart';
+import 'package:bazaar963/app/domain/entities/bundle.dart';
 import 'package:bazaar963/app/domain/entities/extras/extra.dart';
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
@@ -47,7 +48,9 @@ class AdsUsecases {
       _adsContract.like(adId: adId, liked: liked);
   Future<Either<AdsFailure, Extra>> getExtras() => _adsContract.getExtras();
 
-  Future<Either<AdsFailure, List<AdBanner>>> getBanners() async => await _adsContract.getBanners();
+  Future<Either<AdsFailure, List<Bundle>>> getBundles() => _adsContract.getBundles();
+
+  Future<Either<AdsFailure, List<AdBanner>>> getBanners() => _adsContract.getBanners();
 
   Future<void> task(Like event) async {
     final res = await like(adId: event.id, liked: event.state);

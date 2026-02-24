@@ -5,6 +5,7 @@ import 'package:bazaar963/app/data/dtos/vehicles/motor_specs_dto.dart';
 import 'package:bazaar963/app/data/dtos/vehicles/truck_specs_dto.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:flutter/foundation.dart' as f;
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'vehicle_full_dto.g.dart';
@@ -24,6 +25,7 @@ class VehicleFullDto {
   final int viewsCount;
   final Category category;
   final double usedKilometers;
+  final String slug;
   final String color;
   final String name;
   final String phoneNumber;
@@ -49,6 +51,7 @@ class VehicleFullDto {
     required this.viewsCount,
     required this.category,
     required this.usedKilometers,
+    required this.slug,
     required this.color,
     required this.name,
     required this.phoneNumber,
@@ -61,10 +64,12 @@ class VehicleFullDto {
   });
 
   factory VehicleFullDto.fromJson(Map<String, dynamic> json) {
-    for (final entry in keys) {
-      print(
-        '$entry : ${json.entries.firstWhere((e) => e.key == entry, orElse: () => const MapEntry('NOT FOUND', 'NOT FOUND'))}',
-      );
+    if (f.kDebugMode) {
+      for (final entry in keys) {
+        print(
+          '$entry : ${json.entries.firstWhere((e) => e.key == entry, orElse: () => const MapEntry('NOT FOUND', 'NOT FOUND'))}',
+        );
+      }
     }
     return _$VehicleFullDtoFromJson(json);
   }
@@ -83,6 +88,7 @@ class VehicleFullDto {
     viewsCount: e.views,
     category: e.category,
     usedKilometers: e.usedKilometers,
+    slug: e.slug,
     color: e.color,
     name: e.name,
     phoneNumber: e.phoneNumber,
@@ -106,6 +112,7 @@ class VehicleFullDto {
     views: viewsCount,
     category: category,
     usedKilometers: usedKilometers,
+    slug: slug,
     color: color,
     name: name,
     phoneNumber: phoneNumber,

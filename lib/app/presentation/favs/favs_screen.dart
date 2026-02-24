@@ -45,7 +45,7 @@ class _FavsScreenState extends State<FavsScreen> {
       // to only trigger at the bottom.
       if (_scrollController.position.pixels != 0) {
         final adsBloc = context.read<FavoritesCubit>();
-        // Check if the bloc is not already loading to prevent duplicate requests
+        // Check if the blocs is not already loading to prevent duplicate requests
         final hasNotReachedMax =
             adsBloc.state.failure?.maybeWhen(noMoreContent: () => false, orElse: () => true) ?? true;
         if (hasNotReachedMax && adsBloc.state.status != FavoritesStatus.loading && canRequest) {

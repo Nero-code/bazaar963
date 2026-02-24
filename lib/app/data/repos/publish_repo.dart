@@ -150,4 +150,9 @@ class PublishRepo implements PublishContract {
     }
     return const Left(PublishFailure.noInternetConnection());
   }
+
+  @override
+  Future<Either<PublishFailure, Unit>> boostAd(String id) {
+    return _handleRequest(() => _remoteSource.boostAd(id), (res) => unit);
+  }
 }

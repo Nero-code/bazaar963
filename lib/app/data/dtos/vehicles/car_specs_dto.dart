@@ -1,5 +1,6 @@
 import 'package:bazaar963/app/domain/entities/ads/car_specs.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:flutter/foundation.dart' as f;
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'car_specs_dto.g.dart';
@@ -34,10 +35,12 @@ class CarSpecsDto {
   });
 
   factory CarSpecsDto.fromJson(Map<String, dynamic> json) {
-    for (final entry in json.entries) {
-      print(
-        '${entry.key} ${entry.value.runtimeType}: ${keys.firstWhere((e) => e == entry.key, orElse: () => 'NOT FOUND')}',
-      );
+    if (f.kDebugMode) {
+      for (final entry in json.entries) {
+        print(
+          '${entry.key} ${entry.value.runtimeType}: ${keys.firstWhere((e) => e == entry.key, orElse: () => 'NOT FOUND')}',
+        );
+      }
     }
     return _$CarSpecsDtoFromJson(json);
   }

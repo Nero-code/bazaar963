@@ -2,14 +2,17 @@ import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/presentation/ad_details/blocs/ad_details_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/core/views/dialogs/login_alert_dialog.dart';
 import 'package:bazaar963/core/views/widgets/error_with_refresh_widget.dart';
+import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:share_plus/share_plus.dart';
 
 class AdDetailsScreen extends StatefulWidget {
   const AdDetailsScreen({super.key, required this.slug});
@@ -33,7 +36,7 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
       body: BlocBuilder<AdDetailsCubit, AdDetailsState>(
         builder: (context, state) {
           return state.maybeWhen(
-            orElse: () => const Center(child: CircularProgressIndicator()),
+            orElse: () => const LoadingIndicator(),
             success: (ad) {
               vehicleAd = ad;
               return CustomScrollView(
@@ -62,7 +65,7 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
                                 itemBuilder: (context, index) {
                                   return Image(
                                     image: NetworkImage('${ApiRoutes.domain}/${ad.gallery[index]}'),
-                                    fit: BoxFit.fitWidth,
+                                    fit: BoxFit.cover,
                                   );
                                 },
                               ),
@@ -134,6 +137,11 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
                                 icon: const Icon(Icons.share),
                                 onPressed: () {
                                   // Handle share button tap
+                                  SharePlus.instance.share(
+                                    ShareParams(
+                                      uri: Uri.parse(AppRoutes.domain + AppRoutes.adDetailsPath(vehicleAd.slug)),
+                                    ),
+                                  );
                                 },
                               ),
                             ],

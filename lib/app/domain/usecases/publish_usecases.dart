@@ -18,6 +18,8 @@ class PublishUsecases {
 
   Future<Either<PublishFailure, Extra>> getExtras() => _repo.getExtras();
 
+  Future<Either<PublishFailure, Unit>> boostAd(String id) => _repo.boostAd(id);
+
   Stream<Result<PublishImage>> uploadImage(List<XFile> images) => _repo.uploadImages(images);
   Future<Either<PublishFailure, Unit>> addRequest(PublishRequest ad) => _repo.addRequest(ad: ad);
   Future<Either<PublishFailure, Unit>> deleteRequest(String requestId) => _repo.deleteRequest(requestId: requestId);

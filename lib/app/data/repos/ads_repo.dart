@@ -3,6 +3,7 @@ import 'package:bazaar963/app/domain/contracts/ads/ads_contract.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_full.dart';
 import 'package:bazaar963/app/domain/entities/banner.dart';
+import 'package:bazaar963/app/domain/entities/bundle.dart';
 import 'package:bazaar963/app/domain/entities/extras/extra.dart';
 import 'package:bazaar963/app/domain/entities/filters/filter.dart';
 import 'package:bazaar963/app/services/network_info.dart';
@@ -75,6 +76,11 @@ class AdsRepo implements AdsContract {
     }
 
     return const Left(AdsFailure.noInternetConnection());
+  }
+
+  @override
+  Future<Either<AdsFailure, List<Bundle>>> getBundles() {
+    return _handleRequest(() => _remoteSource.getBundles(), (res) => res.map((e) => e.toEntity()).toList());
   }
 
   @override

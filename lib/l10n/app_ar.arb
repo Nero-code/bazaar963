@@ -22,6 +22,7 @@
   "filters": "عوامل التصفية",
   "reset": "إعادة تعيين",
   "apply": "تطبيق",
+  "profileNotSet": "الرجاء تعبئة معلومات الحساب",
   "searchResult": "نتيجة البحث",
   "detailsOfSearchResult": "تفاصيل نتيجة البحث",
   "imagesRequired": "اختر صورة على الاقل",
@@ -146,5 +147,7 @@
   "logoutQuestion": "تسجيل الخروج؟",
   "areYouSureYouWantToLogout": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
   "cancel": "إلغاء",
-  "logout": "تسجيل الخروج"
+  "logout": "تسجيل الخروج",
+  "buyMoreTitle": "هل تريد شحن رصيدك؟",
+  "buyMoreBody": "سيتم ارسالك الى خدمة العملاء عبر تيلغرام لاتمام العملية"
 }

@@ -1,8 +1,8 @@
 import 'package:bazaar963/app/data/dtos/extras/city_dto.dart';
-import 'package:bazaar963/app/data/dtos/extras/manufacturer_dto.dart';
 import 'package:bazaar963/app/data/dtos/extras/vehicle_model_dto.dart';
 import 'package:bazaar963/app/domain/entities/ads/vehicle_ad.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:flutter/foundation.dart' as f;
 import 'package:json_annotation/json_annotation.dart';
 
 part 'vehicle_ad_dto.g.dart';
@@ -39,8 +39,10 @@ class VehicleAdDto {
   });
 
   factory VehicleAdDto.fromJson(Map<String, dynamic> json) {
-    for (var i in json.entries) {
-      print('${i.key}: ${i.value.runtimeType}');
+    if (f.kDebugMode) {
+      for (var i in json.entries) {
+        print('${i.key}: ${i.value.runtimeType}');
+      }
     }
     return _$VehicleAdDtoFromJson(json);
   }

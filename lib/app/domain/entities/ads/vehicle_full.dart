@@ -19,6 +19,7 @@ class VehicleFull extends Equatable {
   final int views;
   final Category category;
   final double usedKilometers;
+  final String slug;
   final String color;
   final String name;
   final String phoneNumber;
@@ -42,6 +43,7 @@ class VehicleFull extends Equatable {
     required this.views,
     required this.category,
     required this.usedKilometers,
+    required this.slug,
     required this.color,
     required this.name,
     required this.phoneNumber,
@@ -66,6 +68,7 @@ class VehicleFull extends Equatable {
     views: 0,
     category: Category.passenger,
     usedKilometers: 0,
+    slug: '',
     color: '',
     phoneNumber: '',
     description: '',
@@ -92,6 +95,7 @@ class VehicleFull extends Equatable {
     Availability? availability,
     RentDuration? rentDuration,
     double? usedKilometers,
+
     String? color,
     String? name,
     String? phoneNumber,
@@ -132,6 +136,7 @@ class VehicleFull extends Equatable {
       truckSpecs: removeTruckSpecs ? null : truckSpecs ?? this.truckSpecs,
       motorSpecs: removeMotorSpecs ? null : motorSpecs ?? this.motorSpecs,
       gallery: gallery ?? this.gallery,
+      slug: slug,
     );
   }
 

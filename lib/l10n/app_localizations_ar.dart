@@ -75,6 +75,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get apply => 'تطبيق';
 
   @override
+  String get profileNotSet => 'الرجاء تعبئة معلومات الحساب';
+
+  @override
   String get searchResult => 'نتيجة البحث';
 
   @override
@@ -388,4 +391,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logout => 'تسجيل الخروج';
+
+  @override
+  String get buyMoreTitle => 'هل تريد شحن رصيدك؟';
+
+  @override
+  String get buyMoreBody =>
+      'سيتم ارسالك الى خدمة العملاء عبر تيلغرام لاتمام العملية';
 }

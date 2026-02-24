@@ -41,16 +41,19 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "Bazaar963 Dev")
+            manifestPlaceholders["hostName"] = "dev.bazaar963.com"
         }
         create("staging") {
             dimension = "build"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
             resValue("string", "app_name", "Bazaar963 Staging")
+            manifestPlaceholders["hostName"] = "staging.bazaar963.com"
         }
         create("prod") {
             dimension = "build"
             resValue("string", "app_name", "Bazaar963")
+            manifestPlaceholders["hostName"] = "bazaar963.com"
         }
     }
 

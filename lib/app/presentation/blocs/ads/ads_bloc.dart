@@ -16,8 +16,6 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
   final AdsUsecases _usecases;
   late final StreamSubscription<Either<Like, Like>> likesSub;
 
-  final List<VehicleAd> _ads = [];
-
   AdsBloc(this._usecases) : super(const AdsState()) {
     likesSub = _usecases.likesStream.listen((event) {
       final newSet = Set<String>.from(state.favIds);
@@ -42,8 +40,9 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
       // ignore: invalid_use_of_visible_for_testing_member
       emit(state.copyWith(favIds: newSet));
     });
+
     on<_LoadFirstPage>((event, emit) async {
-      emit(state.copyWith(status: AdsStatus.loading));
+      emit(state.copyWith(status: AdsStatus.loading, currentPage: 1, failure: null));
       final either = await _usecases.getAds(page: 1, filter: event.filter, searchMode: event.searchMode);
       either.fold(
         (failure) => emit(state.copyWith(status: AdsStatus.failure, failure: failure)),
@@ -52,29 +51,22 @@ class AdsBloc extends Bloc<AdsEvent, AdsState> {
             status: AdsStatus.success,
             ads: success,
             favIds: success.where((e) => e.isFavorite).map((e) => e.id.toString()).toSet(),
-            currentPage: 1,
           ),
         ),
       );
     });
+
     on<_LoadMorePages>((event, emit) async {
-      emit(state.copyWith(status: AdsStatus.loading));
+      emit(state.copyWith(status: AdsStatus.loading, currentPage: event.page + 1));
       final either = await _usecases.getAds(page: event.page + 1, filter: event.filter, searchMode: event.searchMode);
       either.fold(
         (failure) {
-          emit(state.copyWith(status: AdsStatus.failure, failure: failure));
+          emit(state.copyWith(status: AdsStatus.failure, failure: failure, currentPage: event.page));
         },
         (success) {
           final newFavs = success.where((element) => element.isFavorite).map((e) => e.id.toString());
           final updatedFavs = <String>{...(state.favIds), ...newFavs};
-          emit(
-            state.copyWith(
-              status: AdsStatus.success,
-              ads: (state.ads + success),
-              favIds: updatedFavs,
-              currentPage: event.page + 1,
-            ),
-          );
+          emit(state.copyWith(status: AdsStatus.success, ads: (state.ads + success), favIds: updatedFavs));
         },
       );
     });

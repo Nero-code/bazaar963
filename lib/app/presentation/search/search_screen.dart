@@ -13,6 +13,7 @@ import 'package:bazaar963/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key, this.filter});
@@ -28,8 +29,8 @@ class _SearchScreenState extends State<SearchScreen> {
   final _searchController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   late Filter _filter;
-  final spacing = 10.0;
-  final specsSpacing = 10.0;
+  final spacing = 10.0.w;
+  final specsSpacing = 10.0.w;
 
   @override
   void initState() {
@@ -65,7 +66,7 @@ class _SearchScreenState extends State<SearchScreen> {
       // to only trigger at the bottom.
       if (_scrollController.position.pixels != 0) {
         final adsBloc = context.read<AdsBloc>();
-        // Check if the bloc is not already loading to prevent duplicate requests
+        // Check if the blocs is not already loading to prevent duplicate requests
         final hasNotReachedMax =
             adsBloc.state.failure?.maybeWhen(noMoreContent: () => false, orElse: () => true) ?? true;
         if (hasNotReachedMax && adsBloc.state.status != AdsStatus.loading && canRequest) {
@@ -300,7 +301,7 @@ class _SearchScreenState extends State<SearchScreen> {
       builder: (context, state) {
         return DropdownButtonFormField<int>(
           initialValue: _filter.modelId,
-          decoration: InputDecoration(labelText: l10n.manufacturer),
+          decoration: InputDecoration(labelText: l10n.selectModel),
           items: state.extra.models
               .where(
                 (m) =>
@@ -309,7 +310,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         (_filter.manufacturerId == null ? true : m.manufacturerId == _filter.manufacturerId)) ||
                     m.category == Category.notSpecified,
               )
-              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
+              .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name.split(' / ').last)))
               .toList(),
           onChanged: (value) {
             setState(() {

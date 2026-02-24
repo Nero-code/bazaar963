@@ -8,6 +8,7 @@ import 'package:bazaar963/core/views/widgets/login_check_widget.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 
 class AccountPage extends StatefulWidget {
@@ -69,12 +70,15 @@ class _AccountPageState extends State<AccountPage> {
               child: Form(
                 key: _formKey,
                 child: Column(
-                  spacing: 16,
+                  spacing: 16.w,
                   children: [
                     Row(
                       children: [
                         const Expanded(child: SizedBox()),
-                        const Expanded(flex: 8, child: Icon(Icons.person, size: 80, color: Color(0xFFDADADA))),
+                        Expanded(
+                          flex: 8,
+                          child: Icon(Icons.person, size: 80.r, color: Color(0xFFDADADA)),
+                        ),
                         Expanded(
                           child: IconButton(
                             onPressed: () {
@@ -127,6 +131,16 @@ class _AccountPageState extends State<AccountPage> {
                       keyboardType: TextInputType.phone,
                       validator: (value) => value?.isEmpty ?? true ? l10n.phoneNumberIsRequired : null,
                       onSaved: (newValue) => _profile = _profile.copyWith(phoneNumber: newValue!),
+                    ),
+
+                    TextFormField(
+                      initialValue: _profile.phoneNumber2,
+                      decoration: InputDecoration(
+                        labelText: '${l10n.phoneNumber} 2',
+                        border: const OutlineInputBorder(),
+                      ),
+                      keyboardType: TextInputType.phone,
+                      onSaved: (newValue) => _profile = _profile.copyWith(phoneNumber2: newValue),
                     ),
 
                     DropdownButtonFormField<Gender>(

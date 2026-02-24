@@ -1,11 +1,12 @@
 import 'package:bazaar963/app/domain/entities/publish/publish_item.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
-import 'package:bazaar963/app/router/router.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class PublishItemWidget extends StatelessWidget {
@@ -27,13 +28,13 @@ class PublishItemWidget extends StatelessWidget {
           }
         },
         child: Container(
-          height: 120,
-          margin: const EdgeInsets.all(8),
+          height: 120.w,
+          margin: EdgeInsets.all(8.w),
 
           decoration: BoxDecoration(
             color: Colors.grey.shade100,
-            border: .all(width: .5, color: Colors.grey),
-            borderRadius: .circular(10),
+            border: .all(width: .5.w, color: Colors.grey),
+            borderRadius: .circular(10.r),
           ),
           child: Row(
             children: [
@@ -45,10 +46,13 @@ class PublishItemWidget extends StatelessWidget {
                     Expanded(
                       child: Container(
                         width: MediaQuery.sizeOf(context).width,
-                        padding: const EdgeInsets.all(3),
-                        margin: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Colors.grey.shade200),
-                        child: Text((item.message ?? l10n.emptyStatus) * 50, textAlign: TextAlign.center),
+                        padding: EdgeInsets.all(3.w),
+                        margin: EdgeInsets.all(5.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5.r),
+                          color: Colors.grey.shade200,
+                        ),
+                        child: Text(item.message ?? l10n.emptyStatus, textAlign: TextAlign.center),
                       ),
                     ),
                   ],
@@ -60,21 +64,21 @@ class PublishItemWidget extends StatelessWidget {
                   alignment: AlignmentDirectional.topEnd,
                   children: [
                     ClipRRect(
-                      borderRadius: .horizontal(end: const .circular(10)),
+                      borderRadius: .horizontal(end: .circular(10.r)),
                       child: Image(image: NetworkImage('${ApiRoutes.domain}/${item.ad.thumbnail}')),
                     ),
                     Positioned.directional(
                       textDirection: Directionality.of(context),
                       end: 0,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.w),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50),
+                          borderRadius: BorderRadius.circular(50.r),
                           color: mapStatusToColor(item.status),
                         ),
                         child: Text(
                           rtl ? item.status.ar : item.status.en,
-                          style: const TextStyle(fontSize: 9, fontWeight: .bold),
+                          style: TextStyle(fontSize: 9.sp, fontWeight: .bold),
                         ),
                       ),
                     ),

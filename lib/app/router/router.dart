@@ -5,16 +5,21 @@ import 'package:bazaar963/app/presentation/ad_details/blocs/ad_details_cubit.dar
 import 'package:bazaar963/app/presentation/auth/auth_screen.dart';
 import 'package:bazaar963/app/presentation/auth/blocs/auth_cubit.dart';
 import 'package:bazaar963/app/presentation/blocs/account/account_cubit.dart';
+import 'package:bazaar963/app/presentation/blocs/my_packages/my_packages_cubit.dart';
 import 'package:bazaar963/app/presentation/favs/blocs/favorites_cubit.dart';
 import 'package:bazaar963/app/presentation/favs/favs_screen.dart';
 import 'package:bazaar963/app/presentation/home/blocs/profile/profile_cubit.dart';
+import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/app/presentation/home/pages/account.dart';
 import 'package:bazaar963/app/presentation/home/pages/home.dart';
 import 'package:bazaar963/app/presentation/home/pages/my_ads.dart';
+import 'package:bazaar963/app/presentation/packages/blocs/bundles_cubit.dart';
+import 'package:bazaar963/app/presentation/packages/packages_screen.dart';
 import 'package:bazaar963/app/presentation/publish/blocs/publish/publish_cubit.dart';
 import 'package:bazaar963/app/presentation/publish/publish_screen.dart';
 import 'package:bazaar963/app/presentation/search/search_screen.dart';
 import 'package:bazaar963/app/router/page_not_found_screen.dart';
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:bazaar963/service_locator.dart';
@@ -27,25 +32,6 @@ abstract class AppRouter {
   static final router = GoRouter(
     initialLocation: AppRoutes.splash,
     errorBuilder: (context, state) => PageNotFoundScreen(path: state.uri),
-    redirect: (context, state) async {
-      // // final isLoggedIn = context.read<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
-      // final packBloc = context.read<MyPackagesCubit>()..getMyPackage();
-      // final packState = (await packBloc.stream.skip(1).first).when(
-      //   initial: () => false,
-      //   loading: () => false,
-      //   success: (pack) => pack.posts > 0,
-      //   failure: (failure) => false,
-      // );
-      //
-      // final location = state.uri.path;
-      // final queryParams = state.uri.queryParameters;
-      //
-      // if (location == AppRoutes.editMyAds()) {
-      //   if (queryParams.containsKey('id') && queryParams['id'] == '0' && packState) {
-      //     return location;
-      //   }
-      // }
-    },
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (context, state) => const SplashScreen()),
       // --- 1. The StatefulShellRoute ---
@@ -55,12 +41,24 @@ abstract class AppRouter {
         builder: (context, state, navigationShell) {
           final locale = AppLocalizations.of(context)!;
           final hasAccount = context.watch<AccountCubit>().state.when(unauthenticated: () => false, logged: () => true);
+          final hasProfile = context.watch<ProfileCubit>().state.profile != null;
+
           return Scaffold(
             body: navigationShell,
             floatingActionButtonLocation: .startFloat,
-            floatingActionButton: navigationShell.currentIndex == 0 && hasAccount
+            floatingActionButton: navigationShell.currentIndex == 0 && hasAccount && hasProfile
                 ? FloatingActionButton.extended(
-                    onPressed: () => context.push(AppRoutes.editMyAds()),
+                    onPressed: context.watch<MyPackagesCubit>().state.maybeWhen(
+                      orElse: () => null,
+                      success: (pack) => () {
+                        if (pack.posts > 0) {
+                          context.push(AppRoutes.editMyAds());
+                        } else {
+                          context.push(AppRoutes.packages);
+                        }
+                      },
+                    ),
+
                     label: Text(locale.addAd, style: const TextStyle(fontWeight: .bold)),
                     icon: const Icon(Icons.add),
                   )
@@ -98,7 +96,13 @@ abstract class AppRouter {
         branches: [
           // Branch for the second tab (My Ads).
           StatefulShellBranch(
-            routes: [GoRoute(path: AppRoutes.myAds, builder: (context, state) => const MyAdsPage())],
+            routes: [
+              GoRoute(
+                path: AppRoutes.myAds,
+                builder: (context, state) =>
+                    BlocProvider(create: (context) => RequestsCubit(sl())..getRequests(), child: const MyAdsPage()),
+              ),
+            ],
           ),
 
           // Branch for the first tab (Home).
@@ -108,16 +112,7 @@ abstract class AppRouter {
 
           // Branch for the third tab (Account).
           StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: AppRoutes.account,
-                builder: (context, state) => BlocProvider(
-                  lazy: false,
-                  create: (context) => ProfileCubit(sl())..getProfile(),
-                  child: const AccountPage(),
-                ),
-              ),
-            ],
+            routes: [GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountPage())],
           ),
         ],
       ),
@@ -168,31 +163,11 @@ abstract class AppRouter {
           return SearchScreen(filter: f);
         },
       ),
-      // GoRoute(
-      //   path: AppRoutes.packages,
-      //   builder:
-      // ),
+      GoRoute(
+        path: AppRoutes.packages,
+        builder: (context, state) =>
+            BlocProvider(create: (context) => BundlesCubit(sl())..getBundles(), child: const PackagesScreen()),
+      ),
     ],
   );
-}
-
-// --- Route Names ---
-abstract class AppRoutes {
-  static const splash = '/';
-  static const home = '/ads';
-  // static const adDetails = '/ads/:id';
-  static String adDetailsPath(String id) => '/ads/$id';
-  static const myAds = '/my-ads';
-  static String editMyAds({String id = '0'}) => '/my-ads/$id';
-
-  static const account = '/account';
-  static const auth = '/auth';
-  static String authQueryParams(Map<String, String> params) =>
-      '/auth?${params.entries.map((e) => "${e.key}=${e.value}").join('&')}';
-  static const profile = 'profile';
-
-  static const favs = '/favs';
-  static const search = '/search';
-
-  static const packages = '/packages';
 }

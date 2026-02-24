@@ -7,18 +7,28 @@ part of 'car_specs_dto.dart';
 // **************************************************************************
 
 CarSpecsDto _$CarSpecsDtoFromJson(Map<String, dynamic> json) => CarSpecsDto(
-  transmission: $enumDecode(_$TransmissionEnumMap, json['transmission']),
-  registrationType: $enumDecode(
-    _$RegistrationTypeEnumMap,
-    json['registrationType'],
-  ),
-  carBodyType: $enumDecode(_$CarBodyTypeEnumMap, json['carBodyType']),
-  driveSystem: $enumDecode(_$DriveSystemEnumMap, json['driveSystem']),
+  transmission:
+      $enumDecodeNullable(_$TransmissionEnumMap, json['transmission']) ??
+      Transmission.notSpecified,
+  registrationType:
+      $enumDecodeNullable(
+        _$RegistrationTypeEnumMap,
+        json['registrationType'],
+      ) ??
+      RegistrationType.notSpecified,
+  carBodyType:
+      $enumDecodeNullable(_$CarBodyTypeEnumMap, json['carBodyType']) ??
+      CarBodyType.notSpecified,
+  driveSystem:
+      $enumDecodeNullable(_$DriveSystemEnumMap, json['driveSystem']) ??
+      DriveSystem.notSpecified,
   isModified: json['isModified'] as bool,
   modificationDescription: json['modificationDescription'] as String,
   seatsCount: (json['seatsCount'] as num).toInt(),
   doorsCount: (json['doorsCount'] as num).toInt(),
-  usageType: $enumDecode(_$UsageTypeEnumMap, json['usageType']),
+  usageType:
+      $enumDecodeNullable(_$UsageTypeEnumMap, json['usageType']) ??
+      UsageType.notSpecified,
 );
 
 Map<String, dynamic> _$CarSpecsDtoToJson(CarSpecsDto instance) =>

@@ -17,4 +17,6 @@ abstract class PublishContract {
   Stream<Result<PublishImage>> uploadImages(List<XFile> images);
   Future<Either<PublishFailure, Unit>> addRequest({required PublishRequest ad});
   Future<Either<PublishFailure, Unit>> deleteRequest({required String requestId});
+
+  Future<Either<PublishFailure, Unit>> boostAd(String id);
 }

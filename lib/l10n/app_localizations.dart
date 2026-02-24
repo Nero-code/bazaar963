@@ -230,6 +230,12 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get apply;
 
+  /// No description provided for @profileNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your profile information'**
+  String get profileNotSet;
+
   /// No description provided for @searchResult.
   ///
   /// In en, this message translates to:
@@ -727,6 +733,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Logout'**
   String get logout;
+
+  /// No description provided for @buyMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to top up your balance?'**
+  String get buyMoreTitle;
+
+  /// No description provided for @buyMoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be sent to customer service via Telegram to complete the process'**
+  String get buyMoreBody;
 }
 
 class _AppLocalizationsDelegate

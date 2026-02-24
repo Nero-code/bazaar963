@@ -5,7 +5,8 @@ import 'package:bazaar963/app/presentation/blocs/ads/ads_bloc.dart';
 import 'package:bazaar963/app/presentation/home/blocs/banner/banner_cubit.dart';
 import 'package:bazaar963/app/presentation/home/widgets/ad_widget.dart';
 import 'package:bazaar963/app/presentation/home/widgets/auto_play_list.dart';
-import 'package:bazaar963/app/router/router.dart';
+import 'package:bazaar963/app/presentation/home/widgets/quick_filter_widget.dart';
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/core/views/dialogs/language_dialog.dart';
@@ -14,6 +15,7 @@ import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class HomePage extends StatefulWidget {
@@ -24,7 +26,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final spacing = 10.0;
+  final spacing = 10.0.w;
   final _scrollController = ScrollController(); // Controller for the main scroll view
 
   bool canRequest = true;
@@ -52,12 +54,12 @@ class _HomePageState extends State<HomePage> {
       // to only trigger at the bottom.
       if (_scrollController.position.pixels != 0) {
         final adsBloc = context.read<AdsBloc>();
-        // Check if the bloc is not already loading to prevent duplicate requests
+        // Check if the blocs is not already loading to prevent duplicate requests
         final hasNotReachedMax =
             adsBloc.state.failure?.maybeWhen(noMoreContent: () => false, orElse: () => true) ?? true;
         if (hasNotReachedMax && adsBloc.state.status != AdsStatus.loading && canRequest) {
-          adsBloc.add(AdsEvent.loadMorePages(page: adsBloc.state.currentPage + 1));
           canRequest = false;
+          adsBloc.add(AdsEvent.loadMorePages(page: adsBloc.state.currentPage + 1));
         }
       }
     }
@@ -73,6 +75,7 @@ class _HomePageState extends State<HomePage> {
       onRefresh: () async {
         context.read<AdsBloc>().add(const AdsEvent.loadFirstPage());
         context.read<BannerCubit>().getBanners();
+        canRequest = true;
       },
       child: CustomScrollView(
         controller: _scrollController,
@@ -117,6 +120,7 @@ class _HomePageState extends State<HomePage> {
                 IconButton(
                   onPressed: () => showDialog(context: context, builder: (context) => const LanguageDialog()),
                   icon: const Icon(Icons.language),
+                  color: Colors.grey,
                 ),
               ],
             ),
@@ -145,10 +149,13 @@ class _HomePageState extends State<HomePage> {
             child: BlocBuilder<BannerCubit, BannerState>(
               builder: (context, state) => state.when(
                 initial: () => const SizedBox(),
-                loading: () => const SizedBox(height: 100, child: LoadingIndicator(size: 25)),
+                loading: () => SizedBox(
+                  height: .4.sw,
+                  child: LoadingIndicator(size: 25.w),
+                ),
                 success: (banners) => AutoPlayList(banners: banners),
                 failure: (failure) => SizedBox(
-                  height: 100,
+                  height: .4.sw,
                   child: ErrorWithRefreshWidget(
                     massage: failure.when(
                       noInternetConnection: () => l10n.noInternetConnection,
@@ -164,88 +171,48 @@ class _HomePageState extends State<HomePage> {
           ),
           // SliverToBoxAdapter(child: AutoPlayList(banners: [])),
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  InkWell(
-                    onTap: () async {
-                      context.pushNamed(
-                        AppRoutes.search,
-                        queryParameters: const Filter(category: Category.motorcycles).toJson(),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(5),
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      width: screen.width * .3,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 0.5, color: Colors.grey),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.motorcycle, color: AppColors.bluePrimary),
-                          const SizedBox(height: 5),
-                          Text(rtl ? Category.motorcycles.ar : Category.motorcycles.en),
-                        ],
+            child: SizedBox(
+              width: 1.sw,
+              height: .25.sw,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: Row(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  spacing: 5.w,
+                  children: [
+                    Expanded(
+                      child: QuickFilterWidget(
+                        title: rtl ? Category.motorcycles.ar : Category.motorcycles.en,
+                        icon: const Icon(Icons.motorcycle, color: AppColors.bluePrimary),
+                        onPressed: () => context.pushNamed(
+                          AppRoutes.search,
+                          queryParameters: const Filter(category: Category.motorcycles).toJson(),
+                        ),
                       ),
                     ),
-                  ),
-                  InkWell(
-                    onTap: () async {
-                      context.pushNamed(
-                        AppRoutes.search,
-                        queryParameters: const Filter(category: Category.trucks).toJson(),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(5),
-                    child: Ink(
-                      padding: const EdgeInsets.all(8),
-                      width: screen.width * .3,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 0.5, color: Colors.grey),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.fire_truck, color: AppColors.bluePrimary),
-                          const SizedBox(height: 5),
-                          Text(rtl ? Category.trucks.ar : Category.trucks.en),
-                        ],
+                    Expanded(
+                      child: QuickFilterWidget(
+                        title: rtl ? Category.trucks.ar : Category.trucks.en,
+                        icon: const Icon(Icons.fire_truck, color: AppColors.bluePrimary),
+                        onPressed: () => context.pushNamed(
+                          AppRoutes.search,
+                          queryParameters: const Filter(category: Category.trucks).toJson(),
+                        ),
                       ),
                     ),
-                  ),
-                  InkWell(
-                    onTap: () async {
-                      context.pushNamed(
-                        AppRoutes.search,
-                        queryParameters: const Filter(category: Category.passenger).toJson(),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(5),
-                    child: Ink(
-                      padding: const EdgeInsets.all(8),
-                      width: screen.width * .3,
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 0.5, color: Colors.grey),
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.directions_car, color: AppColors.bluePrimary),
-                          const SizedBox(height: 5),
-                          Text(rtl ? Category.passenger.ar : Category.passenger.en),
-                        ],
+                    Expanded(
+                      child: QuickFilterWidget(
+                        icon: const Icon(Icons.directions_car, color: AppColors.bluePrimary),
+                        title: rtl ? Category.passenger.ar : Category.passenger.en,
+                        onPressed: () => context.pushNamed(
+                          AppRoutes.search,
+                          queryParameters: const Filter(category: Category.passenger).toJson(),
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -311,7 +278,7 @@ class _HomePageState extends State<HomePage> {
                 builder: (context, state) {
                   // Show indicator if loading and it's not the first page.
                   if (state.status == AdsStatus.loading && state.currentPage > 1) {
-                    return const CircularProgressIndicator();
+                    return const LoadingIndicator();
                   }
                   // If there's a failure loading more, you could show an error here too
                   if (state.status == AdsStatus.failure && state.ads.isNotEmpty) {

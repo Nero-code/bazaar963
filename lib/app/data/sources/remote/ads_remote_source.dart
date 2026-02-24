@@ -1,4 +1,5 @@
 import 'package:bazaar963/app/data/dtos/banner_dto.dart';
+import 'package:bazaar963/app/data/dtos/bundle_dto.dart';
 import 'package:bazaar963/app/data/dtos/extras/city_dto.dart';
 import 'package:bazaar963/app/data/dtos/extras/extra_dto.dart';
 import 'package:bazaar963/app/data/dtos/extras/manufacturer_dto.dart';
@@ -19,6 +20,7 @@ abstract class AdsRemoteSource {
   Future<ExtraDto> getExtras();
   Future<void> like(String adId, bool liked);
 
+  Future<List<BundleDto>> getBundles();
   Future<List<BannerDto>> getBanners();
 }
 
@@ -31,7 +33,7 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
     final res = await _client.getHandler(
       searchMode ? ApiRoutes.search : ApiRoutes.ads,
       (json) => json,
-      needsToken: false,
+      needsToken: await _client.tokenService.isTokenValid(),
       queryParams: {'pageNumber': '$page', if (filter != null) ...filter.toJson()},
     );
     final list = (res['items'] as List).map((e) => VehicleAdDto.fromJson(e)).toList();
@@ -40,8 +42,12 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
   }
 
   @override
-  Future<VehicleFullDto> getAdDetails({required String id}) {
-    return _client.getHandler(ApiRoutes.adDetails(id), VehicleFullDto.fromJson, needsToken: false);
+  Future<VehicleFullDto> getAdDetails({required String id}) async {
+    return _client.getHandler(
+      ApiRoutes.adDetails(id),
+      VehicleFullDto.fromJson,
+      needsToken: await _client.tokenService.isTokenValid(),
+    );
   }
 
   @override
@@ -77,7 +83,12 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
   }
 
   @override
+  Future<List<BundleDto>> getBundles() {
+    return _client.getListHandler(ApiRoutes.packages, BundleDto.fromJson, needsToken: false);
+  }
+
+  @override
   Future<List<BannerDto>> getBanners() async {
-    return await _client.getListHandler(ApiRoutes.banners, BannerDto.fromJson);
+    return await _client.getListHandler(ApiRoutes.banners, BannerDto.fromJson, needsToken: false);
   }
 }

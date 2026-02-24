@@ -75,6 +75,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apply => 'Apply';
 
   @override
+  String get profileNotSet => 'Please add your profile information';
+
+  @override
   String get searchResult => 'Search Result';
 
   @override
@@ -370,4 +373,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logout => 'Logout';
+
+  @override
+  String get buyMoreTitle => 'Do you want to top up your balance?';
+
+  @override
+  String get buyMoreBody =>
+      'You will be sent to customer service via Telegram to complete the process';
 }
