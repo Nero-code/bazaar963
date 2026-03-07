@@ -102,15 +102,15 @@ class _HomePageState extends State<HomePage> {
                       child: Container(
                         padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
-                          border: Border.all(width: .5),
+                          border: Border.all(width: .5, color: Colors.grey),
                           borderRadius: BorderRadius.circular(5),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.search),
+                            const Icon(Icons.search, color: Colors.grey),
                             SizedBox(width: spacing),
-                            Text(l10n.search),
+                            Text(l10n.search, style: const TextStyle(color: Colors.grey)),
                           ],
                         ),
                       ),
@@ -120,7 +120,7 @@ class _HomePageState extends State<HomePage> {
                 IconButton(
                   onPressed: () => showDialog(context: context, builder: (context) => const LanguageDialog()),
                   icon: const Icon(Icons.language),
-                  color: Colors.grey,
+                  color: AppColors.bluePrimary,
                 ),
               ],
             ),
@@ -216,8 +216,6 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
-
-          SliverToBoxAdapter(child: SizedBox(height: spacing)),
 
           BlocBuilder<AdsBloc, AdsState>(
             buildWhen: (p, c) =>

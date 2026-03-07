@@ -13,13 +13,15 @@ class PublishItemDto {
   final PubStatus status;
   @JsonKey(name: 'reasone')
   final String? message;
+  @JsonKey(name: 'canBoost')
+  final bool canBoost;
 
-  const PublishItemDto({required this.ad, required this.status, required this.message});
+  const PublishItemDto({required this.ad, required this.status, required this.message, required this.canBoost});
 
   factory PublishItemDto.fromJson(Map<String, dynamic> json) => _$PublishItemDtoFromJson(json);
   Map<String, dynamic> toJson() => _$PublishItemDtoToJson(this);
 
   factory PublishItemDto.fromEntity(PublishItem pr) =>
-      PublishItemDto(ad: VehicleAdDto.fromEntity(pr.ad), status: pr.status, message: pr.message);
-  PublishItem toEntity() => PublishItem(ad: ad.toEntity(), status: status, message: message);
+      PublishItemDto(ad: VehicleAdDto.fromEntity(pr.ad), status: pr.status, message: pr.message, canBoost: pr.canBoost);
+  PublishItem toEntity() => PublishItem(ad: ad.toEntity(), status: status, message: message, canBoost: canBoost);
 }

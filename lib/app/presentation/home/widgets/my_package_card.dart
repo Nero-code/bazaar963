@@ -50,7 +50,7 @@ class MyPackageCard extends StatelessWidget {
 
           IconButton(
             onPressed: () => context.push(AppRoutes.packages),
-            icon: Icon(Icons.arrow_forward_ios_rounded),
+            icon: const Icon(Icons.arrow_forward_ios_rounded),
             iconSize: 20.r,
             color: Colors.blue,
           ),

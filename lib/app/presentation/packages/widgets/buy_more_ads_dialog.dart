@@ -1,6 +1,8 @@
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BuyMoreAdsDialog extends StatelessWidget {
   const BuyMoreAdsDialog({super.key});
@@ -25,7 +27,7 @@ class BuyMoreAdsDialog extends StatelessWidget {
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, foregroundColor: Colors.white),
               onPressed: () {
-                // launchUrl(Uri.parse(AppRoutes.telegram));
+                launchUrl(Uri.parse(AppRoutes.telegram));
                 Navigator.pop(context);
               },
               child: Text(l10n.ok),

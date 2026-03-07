@@ -11,8 +11,10 @@ import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class AdDetailsScreen extends StatefulWidget {
   const AdDetailsScreen({super.key, required this.slug});
@@ -29,7 +31,6 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final screen = MediaQuery.sizeOf(context);
 
     final acc = context.watch<AccountCubit>();
     return Scaffold(
@@ -39,160 +40,226 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
             orElse: () => const LoadingIndicator(),
             success: (ad) {
               vehicleAd = ad;
-              return CustomScrollView(
-                slivers: [
-                  // AppBar that shows name of the vehicle,and a carousel of its images.
-                  SliverAppBar(
-                    expandedHeight: 300.0,
-                    floating: false,
-                    pinned: true,
-                    flexibleSpace: FlexibleSpaceBar(
-                      title: Text(vehicleAd.model?.name ?? 'Vehicle Name'),
-                      background: Stack(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 50.0),
-                            child: SizedBox(
-                              width: screen.width,
-                              height: screen.width * 3 / 4,
-                              child: PageView.builder(
-                                itemCount: ad.gallery.length,
-                                onPageChanged: (index) {
-                                  setState(() {
-                                    _currentIndex = index;
-                                  });
-                                },
-                                itemBuilder: (context, index) {
-                                  return Image(
-                                    image: NetworkImage('${ApiRoutes.domain}/${ad.gallery[index]}'),
-                                    fit: BoxFit.cover,
-                                  );
-                                },
-                              ),
-                            ),
+              return Stack(
+                children: [
+                  CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: SizedBox(
+                          width: 1.sw,
+                          height: 1.sw * 3 / 4,
+                          child: PageView.builder(
+                            itemCount: ad.gallery.length,
+                            onPageChanged: (index) {
+                              setState(() {
+                                _currentIndex = index;
+                              });
+                            },
+                            itemBuilder: (context, index) {
+                              return Image(
+                                image: NetworkImage('${ApiRoutes.domain}/${ad.gallery[index]}'),
+                                fit: BoxFit.cover,
+                              );
+                            },
                           ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Padding(
-                              padding: const EdgeInsets.only(bottom: 8.0),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(vehicleAd.gallery.length, (index) {
-                                  return AnimatedContainer(
-                                    duration: const Duration(milliseconds: 300),
-                                    margin: const EdgeInsets.symmetric(horizontal: 4.0),
-                                    height: 8.0,
-                                    width: _currentIndex == index ? 24.0 : 8.0,
-                                    decoration: BoxDecoration(
-                                      color: _currentIndex == index ? Colors.black : Colors.black54,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  );
-                                }),
-                              ),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ),
-                  // Body that is scrollable because content will be long.
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          //  Main section
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '\$${intl.NumberFormat.decimalPattern().format(vehicleAd.price)}',
-                                style: Theme.of(context).textTheme.headlineMedium,
-                              ),
-                              IconButton(
-                                icon: Icon(
-                                  ad.isFav ? Icons.favorite : Icons.favorite_border,
-                                  color: AppColors.bluePrimary,
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(vehicleAd.gallery.length, (index) {
+                              return AnimatedContainer(
+                                duration: const Duration(milliseconds: 300),
+                                margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                                height: 8.0,
+                                width: _currentIndex == index ? 24.0 : 8.0,
+                                decoration: BoxDecoration(
+                                  color: _currentIndex == index ? Colors.black : Colors.black54,
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                onPressed: () {
-                                  acc.state.when(
-                                    unauthenticated: () =>
-                                        showDialog(context: context, builder: (context) => const LoginAlertDialog()),
-                                    logged: () => context.read<AdDetailsCubit>().like(!vehicleAd.isFav),
-                                  );
-                                },
-                              ),
-                            ],
+                              );
+                            }),
                           ),
-                          const SizedBox(height: 8),
-                          Row(
-                            spacing: 4,
-                            children: [
-                              const Icon(Icons.location_on_outlined, size: 16),
-                              Text((rtl ? vehicleAd.city?.arabicName : vehicleAd.city?.englishName) ?? 'Location'),
-                              const Spacer(),
-                              IconButton(
-                                icon: const Icon(Icons.share),
-                                onPressed: () {
-                                  // Handle share button tap
-                                  SharePlus.instance.share(
-                                    ShareParams(
-                                      uri: Uri.parse(AppRoutes.domain + AppRoutes.adDetailsPath(vehicleAd.slug)),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
+                        ),
+                      ),
+                      // Model Name.
+                      SliverToBoxAdapter(
+                        child: Center(
+                          child: Text(
+                            vehicleAd.model!.name,
+                            style: TextStyle(fontSize: 24.sp, fontWeight: .bold),
                           ),
-                          const SizedBox(height: 8),
-                          Row(
-                            spacing: 4,
+                        ),
+                      ),
+                      // Body that is scrollable because content will be long.
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Icon(Icons.date_range, size: 16),
-                              Text(
-                                formatPostDate(
-                                  l10n,
-                                  DateTime.now().difference(vehicleAd.postDate).inDays,
-                                ), // Format date as needed
-                                style: Theme.of(context).textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                          const Divider(height: 32),
-
-                          //  Contact section
-                          Text(l10n.contactSeller, style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              const CircleAvatar(
-                                // Placeholder for seller image
-                                child: Icon(Icons.person),
-                              ),
-                              const SizedBox(width: 16),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                              //  Main section
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    ad.name, // Replace with actual seller name
+                                    '\$${intl.NumberFormat.decimalPattern().format(vehicleAd.price)}',
+                                    style: Theme.of(context).textTheme.headlineMedium,
                                   ),
-                                  Text(
-                                    ad.phoneNumber, // Replace with actual phone number
+                                  IconButton(
+                                    icon: Icon(
+                                      ad.isFav ? Icons.favorite : Icons.favorite_border,
+                                      color: AppColors.bluePrimary,
+                                    ),
+                                    onPressed: () {
+                                      acc.state.when(
+                                        unauthenticated: () => showDialog(
+                                          context: context,
+                                          builder: (context) => const LoginAlertDialog(),
+                                        ),
+                                        logged: () => context.read<AdDetailsCubit>().like(!vehicleAd.isFav),
+                                      );
+                                    },
                                   ),
                                 ],
                               ),
+                              const SizedBox(height: 8),
+                              Row(
+                                spacing: 4,
+                                children: [
+                                  const Icon(Icons.location_on_outlined, size: 16),
+                                  Text((rtl ? vehicleAd.city?.arabicName : vehicleAd.city?.englishName) ?? 'Location'),
+                                  const Spacer(),
+                                  IconButton(
+                                    icon: const Icon(Icons.share),
+                                    onPressed: () {
+                                      // Handle share button tap
+                                      SharePlus.instance.share(
+                                        ShareParams(
+                                          uri: Uri.parse(AppRoutes.domain + AppRoutes.adDetailsPath(vehicleAd.slug)),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                spacing: 4,
+                                children: [
+                                  const Icon(Icons.date_range, size: 16),
+                                  Text(
+                                    formatPostDate(
+                                      l10n,
+                                      DateTime.now().difference(vehicleAd.postDate).inDays,
+                                    ), // Format date as needed
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                              Text(vehicleAd.description),
+                              const Divider(height: 32),
+
+                              //  Contact section
+                              Text(l10n.contactSeller, style: Theme.of(context).textTheme.titleLarge),
+                              const SizedBox(height: 16),
+                              Row(
+                                children: [
+                                  const CircleAvatar(
+                                    // Placeholder for seller image
+                                    child: Icon(Icons.person),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        ad.name, // Replace with actual seller name
+                                      ),
+                                      Text(
+                                        ad.phoneNumber, // Replace with actual phone number
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              const Divider(height: 32),
+
+                              //  Details section
+                              Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
+                              const SizedBox(height: 16),
+                              _buildDetailsTable(context, vehicleAd),
                             ],
                           ),
-                          const Divider(height: 32),
-
-                          //  Details section
-                          Text(l10n.details, style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 16),
-                          _buildDetailsTable(context, vehicleAd),
-                        ],
+                        ),
                       ),
+
+                      SliverToBoxAdapter(child: SizedBox(height: 75.h)),
+                    ],
+                  ),
+                  Positioned.directional(
+                    textDirection: Directionality.of(context),
+                    top: 20.h,
+                    child: const BackButton(),
+                  ),
+                  Positioned(
+                    bottom: 25.w,
+                    width: 1.sw,
+                    child: Row(
+                      mainAxisAlignment: .spaceEvenly,
+                      children: [
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.green,
+                            foregroundColor: AppColors.white,
+                          ),
+                          label: Text(l10n.whatsapp, style: const TextStyle(fontWeight: .bold)),
+                          icon: const Icon(Icons.message_rounded),
+                          onPressed: () async {
+                            var phoneNumber = ad.phoneNumber;
+                            if (!phoneNumber.contains('+963')) {
+                              phoneNumber = '+963${phoneNumber.substring(0)}';
+                            }
+                            // Use the formatted phoneNumber variable you already created
+                            final String whatsappUrl = "https://wa.me/${phoneNumber.replaceAll('+', '')}";
+                            final Uri uri = Uri.parse(whatsappUrl);
+
+                            if (await canLaunchUrl(uri)) {
+                              await launchUrl(uri, mode: LaunchMode.externalApplication);
+                            } else if (context.mounted) {
+                              // Handle error (e.g., WhatsApp not installed)
+                              ScaffoldMessenger.of(
+                                context,
+                              ).showSnackBar(const SnackBar(content: Text('Could not open WhatsApp')));
+                            }
+                          },
+                        ),
+
+                        ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.bluePrimary,
+                            foregroundColor: AppColors.white,
+                          ),
+                          label: Text(l10n.call, style: const TextStyle(fontWeight: .bold)),
+                          icon: const Icon(Icons.phone),
+                          onPressed: () async {
+                            var phoneNumber = ad.phoneNumber;
+
+                            // Use the tel: scheme
+                            final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
+
+                            if (await canLaunchUrl(launchUri)) {
+                              await launchUrl(launchUri);
+                            } else if (context.mounted) {
+                              ScaffoldMessenger.of(
+                                context,
+                              ).showSnackBar(const SnackBar(content: Text('Could not open the dialer')));
+                            }
+                          },
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -248,7 +315,7 @@ class _AdDetailsScreenState extends State<AdDetailsScreen> {
 
         if (ad.motorSpecs != null) ...[
           _buildSectionHeader(l10n.motorcycleSpecifications, true),
-          _buildTableRow(l10n.isRegistered, ad.motorSpecs!.isRegistered ? l10n.yes : l10n.no, true),
+          _buildTableRow(l10n.isRegistered, ad.motorSpecs!.isRegistered ? l10n.yes : l10n.no, false),
           _buildTableRow(
             l10n.motorBodyType,
             rtl ? ad.motorSpecs!.motorBodyType.ar : ad.motorSpecs!.motorBodyType.en,

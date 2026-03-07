@@ -20,7 +20,7 @@ class AdsBundle extends StatelessWidget {
         borderRadius: .circular(15.r),
         child: InkWell(
           // onTap: () => launchUrl(Uri.parse(AppRoutes.telegram)),
-          onTap: () => showDialog(context: context, builder: (context) => BuyMoreAdsDialog()),
+          onTap: () => showDialog(context: context, builder: (context) => const BuyMoreAdsDialog()),
           borderRadius: .circular(15.r),
           child: Container(
             padding: .all(12.w),
@@ -47,7 +47,7 @@ class AdsBundle extends StatelessWidget {
                 Row(
                   spacing: 5.w,
                   children: [
-                    Icon(Icons.post_add, color: Colors.blue),
+                    const Icon(Icons.post_add, color: Colors.blue),
                     Text(l10n.posts),
                     Text('${bundle.posts}', style: const TextStyle(fontWeight: .bold)),
                   ],
@@ -55,7 +55,7 @@ class AdsBundle extends StatelessWidget {
                 Row(
                   spacing: 5.w,
                   children: [
-                    Icon(Icons.star, color: Colors.amber),
+                    const Icon(Icons.star, color: Colors.amber),
                     Text(l10n.stars),
                     Text('${bundle.stars}', style: const TextStyle(fontWeight: .bold)),
                   ],

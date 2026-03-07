@@ -42,5 +42,5 @@ abstract class ApiRoutes {
   ///   * category
   static const vehicleModels = '$domain/api/VehicleModels';
 
-  static String boostAd(String id) => '$domain/api/boostAd/$id';
+  static String boostAd(String id) => '$domain/api/MyAds/star-ad/$id';
 }

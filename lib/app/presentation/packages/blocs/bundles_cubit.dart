@@ -1,5 +1,4 @@
 import 'package:bazaar963/app/domain/entities/bundle.dart';
-import 'package:bazaar963/app/domain/entities/package.dart';
 import 'package:bazaar963/app/domain/usecases/ads_usecases.dart';
 import 'package:bazaar963/core/errors/ads_failures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

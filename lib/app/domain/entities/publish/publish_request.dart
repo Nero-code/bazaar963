@@ -25,6 +25,8 @@ class PublishRequest extends Equatable {
   final TruckSpecs? truckSpecs;
   final MotorSpecs? motorSpecs;
 
+  final PubStatus status;
+
   const PublishRequest({
     required this.id,
     required this.images,
@@ -44,6 +46,7 @@ class PublishRequest extends Equatable {
     required this.carSpecs,
     required this.truckSpecs,
     required this.motorSpecs,
+    this.status = .notSpecified,
   });
 
   factory PublishRequest.empty() => PublishRequest(

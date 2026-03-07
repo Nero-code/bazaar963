@@ -77,7 +77,7 @@ class _AccountPageState extends State<AccountPage> {
                         const Expanded(child: SizedBox()),
                         Expanded(
                           flex: 8,
-                          child: Icon(Icons.person, size: 80.r, color: Color(0xFFDADADA)),
+                          child: Icon(Icons.person, size: 80.r, color: const Color(0xFFDADADA)),
                         ),
                         Expanded(
                           child: IconButton(

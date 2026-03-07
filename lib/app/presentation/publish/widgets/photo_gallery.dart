@@ -15,7 +15,7 @@ class PhotoGallery extends StatefulWidget {
     this.validator,
   });
 
-  final void Function() onAddImages;
+  final void Function()? onAddImages;
   final void Function(int i) onRemoveImage;
   final String? Function(List<PublishImage>? value)? validator;
   final void Function(List<PublishImage> value) onSave;
@@ -32,9 +32,6 @@ class _PhotoGalleryState extends State<PhotoGallery> {
   @override
   void initState() {
     super.initState();
-    print('------------photo gallery------------');
-    print(widget.initialVehicleImages);
-    print('-------------------------------------');
     vehicleImages.addAll(widget.initialVehicleImages);
   }
 
@@ -47,9 +44,6 @@ class _PhotoGalleryState extends State<PhotoGallery> {
 
   @override
   Widget build(BuildContext context) {
-    print('------------photo gallery------------');
-    print(vehicleImages);
-    print('-------------------------------------');
     final l10n = AppLocalizations.of(context)!;
     return FormField<List<PublishImage>>(
       initialValue: vehicleImages,

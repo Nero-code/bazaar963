@@ -8,6 +8,11 @@
   "gender": "Gender",
   "mainPhoto": "Main",
   "ok": "OK",
+  "boost": "Boost",
+  "description": "Description",
+
+  "whatsapp": "WhatsApp",
+  "call": "Call",
 
   "posts": "Posts",
   "stars": "Stars",

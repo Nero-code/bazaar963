@@ -27,4 +27,13 @@ class RequestsCubit extends Cubit<RequestsState> {
       (r) => emit(state.copyWith(requests: state.requests + r, isLoading: false, hasError: false, page: page)),
     );
   }
+
+  Future<void> boostAd({required int id}) async {
+    emit(state.copyWith(isLoading: true));
+    final either = await _usecases.boostAd('$id');
+    either.fold(
+      (l) => emit(state.copyWith(failure: l, isLoading: false, hasError: true)),
+      (r) => emit(state.copyWith(isLoading: false, hasError: false)),
+    );
+  }
 }

@@ -6,5 +6,7 @@ class PublishItem {
   final PubStatus status; // pubStatus
   final String? message; // reason
 
-  const PublishItem({required this.ad, required this.status, required this.message});
+  final bool canBoost;
+
+  const PublishItem({required this.ad, required this.status, required this.message, required this.canBoost});
 }

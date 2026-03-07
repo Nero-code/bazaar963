@@ -8,13 +8,12 @@ class NetworkInfo {
   // bool _isConnected = false;
 
   // bool get isConnected => _isConnected;
-  FutureOr<bool> get hasInternetAccess async => _internetConnection.lastTryResults == .connected
-      ? true
-      : await _internetConnection.hasInternetAccess; // force check internet.
+  Future<bool> get hasInternetAccess => _internetConnection.lastTryResults == .connected
+      ? Future.syncValue(true)
+      : _internetConnection.hasInternetAccess; // force check internet.
 
   NetworkInfo({required InternetConnection internetConnection}) {
     _internetConnection = internetConnection;
-    // _internetSubscription = internetConnection.onStatusChange.listen((status) => _isConnected = status == .connected);
   }
   void dispose() {
     _internetSubscription?.cancel();

@@ -33,6 +33,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ok => 'حسنا';
 
   @override
+  String get boost => 'تمييز';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get whatsapp => 'واتساب';
+
+  @override
+  String get call => 'اتصال';
+
+  @override
   String get posts => 'الاعلانات';
 
   @override

@@ -72,9 +72,6 @@ class _PublishScreenState extends State<PublishScreen> {
         }
       },
       builder: (context, state) {
-        print('-----------publish screen-----------');
-        print(state.request.images);
-        print('------------------------------------');
         if (!hasLoadedAd && state.request.id != null) {
           _ad = state.request;
           hasLoadedAd = false;
@@ -107,25 +104,27 @@ class _PublishScreenState extends State<PublishScreen> {
                       children: [
                         PhotoGallery(
                           initialVehicleImages: state.request.images,
-                          onAddImages: () async {
-                            final images = await ImagePicker().pickMultiImage();
-                            if (images.isNotEmpty && context.mounted) {
-                              showDialog(
-                                context: context,
-                                barrierDismissible: false,
-                                builder: (_) => MultiBlocProvider(
-                                  providers: [
-                                    BlocProvider.value(value: context.read<PublishCubit>()),
-                                    BlocProvider(
-                                      lazy: false,
-                                      create: (context) => UploadCubit(sl())..uploadImages(images),
-                                    ),
-                                  ],
-                                  child: const UploadDialog(),
-                                ),
-                              );
-                            }
-                          },
+                          onAddImages: isCreate
+                              ? () async {
+                                  final images = await ImagePicker().pickMultiImage();
+                                  if (images.isNotEmpty && context.mounted) {
+                                    showDialog(
+                                      context: context,
+                                      barrierDismissible: false,
+                                      builder: (_) => MultiBlocProvider(
+                                        providers: [
+                                          BlocProvider.value(value: context.read<PublishCubit>()),
+                                          BlocProvider(
+                                            lazy: false,
+                                            create: (context) => UploadCubit(sl())..uploadImages(images),
+                                          ),
+                                        ],
+                                        child: const UploadDialog(),
+                                      ),
+                                    );
+                                  }
+                                }
+                              : null,
                           onRemoveImage: (i) {},
                           validator: (value) => value?.isEmpty ?? true ? l10n.imagesRequired : null,
                           onSave: (value) => _ad = _ad.copyWith(images: value),
@@ -166,7 +165,7 @@ class _PublishScreenState extends State<PublishScreen> {
         _buildCategorySelector(l10n, isRtl),
 
         _buildTextFormField(
-          label: l10n.price,
+          label: '${l10n.price}  \$\$\$',
           initialValue: _ad.price == 0.0 ? '' : _ad.price.toString(),
           formatters: [FilteringTextInputFormatter.digitsOnly],
           keyboardType: TextInputType.number,
@@ -185,6 +184,7 @@ class _PublishScreenState extends State<PublishScreen> {
         ),
 
         DropdownButtonFormField(
+          key: const ValueKey('manufacturer'),
           initialValue: _ad.manufacturerId,
           validator: (value) => value == null ? l10n.manufacturer : null,
           decoration: InputDecoration(labelText: l10n.manufacturer, border: const OutlineInputBorder()),
@@ -192,10 +192,11 @@ class _PublishScreenState extends State<PublishScreen> {
               .where((e) => e.categories.contains(_ad.category) || _ad.category == Category.notSpecified)
               .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name)))
               .toList(),
-          onChanged: (value) => setState(() => _ad = _ad.copyWith(manufacturerId: value)),
+          onChanged: isCreate ? (int? value) => setState(() => _ad = _ad.copyWith(manufacturerId: value)) : null,
         ),
 
         DropdownButtonFormField(
+          key: const ValueKey('modelId'),
           initialValue: _ad.modelId,
           validator: (value) => value == null ? l10n.selectModel : null,
           decoration: InputDecoration(labelText: l10n.selectModel, border: const OutlineInputBorder()),
@@ -205,7 +206,15 @@ class _PublishScreenState extends State<PublishScreen> {
               .map((e) => DropdownMenuItem(value: e.id, child: Text(e.name.split(' / ').last)))
               .toList(),
 
-          onChanged: (value) => setState(() => _ad = _ad.copyWith(modelId: value)),
+          onChanged: isCreate ? (int? value) => setState(() => _ad = _ad.copyWith(modelId: value)) : null,
+        ),
+
+        TextFormField(
+          decoration: InputDecoration(labelText: l10n.description, border: OutlineInputBorder()),
+          minLines: 1,
+          maxLines: 5,
+          initialValue: _ad.description,
+          onSaved: (val) => _ad = _ad.copyWith(description: val),
         ),
 
         _buildTextFormField(
@@ -251,25 +260,27 @@ class _PublishScreenState extends State<PublishScreen> {
       selectedValue: _ad.category,
       items: Category.values,
       validator: (val) => val == null || val == Category.notSpecified ? l10n.selectCategory : null,
-      onChanged: (val) {
-        if (val == null) return;
-        setState(() {
-          _ad = _ad.copyWith(category: val, removeManufacturerId: true, removeModelId: true);
-          switch (val) {
-            case Category.passenger:
-              _ad = _ad.copyWith(carSpecs: CarSpecs.noSpecs(), removeMotorSpecs: true, removeTruckSpecs: true);
-              break;
-            case Category.motorcycles:
-              _ad = _ad.copyWith(removeCarSpecs: true, motorSpecs: MotorSpecs.noSpecs(), removeTruckSpecs: true);
-              break;
-            case Category.trucks:
-              _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, truckSpecs: TruckSpecs.noSpecs());
-              break;
-            default:
-              _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, removeTruckSpecs: true);
-          }
-        });
-      },
+      onChanged: isCreate
+          ? (val) {
+              if (val == null) return;
+              setState(() {
+                _ad = _ad.copyWith(category: val, removeManufacturerId: true, removeModelId: true);
+                switch (val) {
+                  case Category.passenger:
+                    _ad = _ad.copyWith(carSpecs: CarSpecs.noSpecs(), removeMotorSpecs: true, removeTruckSpecs: true);
+                    break;
+                  case Category.motorcycles:
+                    _ad = _ad.copyWith(removeCarSpecs: true, motorSpecs: MotorSpecs.noSpecs(), removeTruckSpecs: true);
+                    break;
+                  case Category.trucks:
+                    _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, truckSpecs: TruckSpecs.noSpecs());
+                    break;
+                  default:
+                    _ad = _ad.copyWith(removeCarSpecs: true, removeMotorSpecs: true, removeTruckSpecs: true);
+                }
+              });
+            }
+          : null,
       itemText: (val) => isRtl ? val.ar : val.en,
     );
   }

@@ -1,7 +1,7 @@
 import 'package:bazaar963/app/domain/entities/package.dart';
 import 'package:bazaar963/app/domain/usecases/account_usecases.dart';
 import 'package:bazaar963/core/errors/package_failures.dart';
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'my_packages_cubit.freezed.dart';

@@ -3,20 +3,18 @@ import 'package:bazaar963/app/domain/entities/publish/publish_image.dart';
 import 'package:bazaar963/app/domain/entities/publish/publish_request.dart';
 import 'package:bazaar963/app/domain/usecases/publish_usecases.dart';
 import 'package:bazaar963/core/errors/publish_failures.dart';
-import 'package:bazaar963/service_locator.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:logger/logger.dart';
 
 part 'publish_state.dart';
 
 class PublishCubit extends Cubit<PublishState> {
   final PublishUsecases _usecases;
-  final Logger _logger = sl();
+  // final Logger _logger = sl();
   PublishCubit(this._usecases) : super(PublishState(request: PublishRequest.empty()));
 
   Future<void> getExtrasWithDetails({String? id}) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(isLoading: true, isError: false));
     if (state.extra.cities.isEmpty || state.extra.models.isEmpty) {
       final either = await _usecases.getExtras();
       either.fold(
@@ -34,7 +32,7 @@ class PublishCubit extends Cubit<PublishState> {
   }
 
   Future<void> addRequest(PublishRequest ad) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(isLoading: true, isError: false));
     final either = await _usecases.addRequest(ad);
     either.fold(
       (l) => emit(state.copyWith(failure: l, isLoading: false, isError: true)),

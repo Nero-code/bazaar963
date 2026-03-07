@@ -13,7 +13,7 @@ class PriceRangeFilter extends FormField<(int?, int?)> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10,
             children: [
-              Text(l10n.price),
+              Text('${l10n.price}   \$\$\$'),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

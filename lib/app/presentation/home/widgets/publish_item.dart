@@ -3,6 +3,7 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 import 'package:bazaar963/core/constants/app_routes.dart';
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,66 +28,89 @@ class PublishItemWidget extends StatelessWidget {
             context.read<RequestsCubit>().getRequests();
           }
         },
-        child: Container(
-          height: 120.w,
-          margin: EdgeInsets.all(8.w),
+        child: Column(
+          children: [
+            Container(
+              height: 120.w,
+              margin: EdgeInsets.all(8.w),
 
-          decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            border: .all(width: .5.w, color: Colors.grey),
-            borderRadius: .circular(10.r),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Column(
-                  children: [
-                    Text(item.ad.manModel.name),
-                    Expanded(
-                      child: Container(
-                        width: MediaQuery.sizeOf(context).width,
-                        padding: EdgeInsets.all(3.w),
-                        margin: EdgeInsets.all(5.w),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5.r),
-                          color: Colors.grey.shade200,
-                        ),
-                        child: Text(item.message ?? l10n.emptyStatus, textAlign: TextAlign.center),
-                      ),
-                    ),
-                  ],
-                ),
+              decoration: BoxDecoration(
+                color: Colors.grey.shade100,
+                border: .all(width: .5.w, color: Colors.grey),
+                borderRadius: .circular(10.r),
               ),
-              Expanded(
-                flex: 2,
-                child: Stack(
-                  alignment: AlignmentDirectional.topEnd,
-                  children: [
-                    ClipRRect(
-                      borderRadius: .horizontal(end: .circular(10.r)),
-                      child: Image(image: NetworkImage('${ApiRoutes.domain}/${item.ad.thumbnail}')),
-                    ),
-                    Positioned.directional(
-                      textDirection: Directionality.of(context),
-                      end: 0,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.w),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50.r),
-                          color: mapStatusToColor(item.status),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Column(
+                      children: [
+                        Text(item.ad.manModel.name),
+                        Expanded(
+                          child: Container(
+                            width: MediaQuery.sizeOf(context).width,
+                            padding: EdgeInsets.all(3.w),
+                            margin: EdgeInsets.all(5.w),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5.r),
+                              color: item.message?.isNotEmpty ?? false ? Colors.red : Colors.transparent,
+                            ),
+                            alignment: .center,
+                            child: item.message == null || item.message!.isEmpty
+                                ? ElevatedButton.icon(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.bluePrimary,
+                                      foregroundColor: AppColors.white,
+                                    ),
+                                    onPressed: item.status == PubStatus.accepted
+                                        ? () {
+                                            context.read<RequestsCubit>().boostAd(id: item.ad.id);
+                                          }
+                                        : null,
+                                    label: Text(l10n.boost),
+                                    icon: const Icon(Icons.rocket_launch),
+                                  )
+                                : Text(
+                                    item.message ?? l10n.emptyStatus,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(color: AppColors.white, fontSize: 12.sp),
+                                  ),
+                          ),
                         ),
-                        child: Text(
-                          rtl ? item.status.ar : item.status.en,
-                          style: TextStyle(fontSize: 9.sp, fontWeight: .bold),
-                        ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: Stack(
+                      alignment: AlignmentDirectional.topEnd,
+                      children: [
+                        ClipRRect(
+                          borderRadius: .horizontal(end: .circular(10.r)),
+                          child: Image(image: NetworkImage('${ApiRoutes.domain}/${item.ad.thumbnail}')),
+                        ),
+                        Positioned.directional(
+                          textDirection: Directionality.of(context),
+                          end: 0,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.w),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(50.r),
+                              color: mapStatusToColor(item.status),
+                            ),
+                            child: Text(
+                              rtl ? item.status.ar : item.status.en,
+                              style: TextStyle(fontSize: 9.sp, fontWeight: .bold),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

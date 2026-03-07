@@ -1,3 +1,4 @@
+import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,16 +12,18 @@ class QuickFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.transparent,
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(10.r),
+      elevation: 1,
       child: InkWell(
         onTap: onPressed,
-        borderRadius: BorderRadius.circular(5.r),
+        borderRadius: BorderRadius.circular(10.r),
         child: Container(
           padding: EdgeInsets.all(8.w),
-          height: .25.sw,
+          height: .20.sw,
           decoration: BoxDecoration(
-            border: Border.all(width: .5.w, color: Colors.grey),
-            borderRadius: BorderRadius.circular(5.r),
+            border: Border.all(width: 1.5.w, color: Colors.grey.shade300),
+            borderRadius: BorderRadius.circular(10.r),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.max,

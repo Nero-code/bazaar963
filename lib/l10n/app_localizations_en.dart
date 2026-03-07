@@ -33,6 +33,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ok => 'OK';
 
   @override
+  String get boost => 'Boost';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get whatsapp => 'WhatsApp';
+
+  @override
+  String get call => 'Call';
+
+  @override
   String get posts => 'Posts';
 
   @override

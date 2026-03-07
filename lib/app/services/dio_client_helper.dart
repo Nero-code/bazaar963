@@ -59,7 +59,7 @@ class DioClientHelper implements ClientHelper {
     Map<String, String>? queryParams,
   }) async {
     _logger.t('getListHandler: $url');
-    final Response<List<Map<String, dynamic>>> res;
+    // final Response<List<Map<String, dynamic>>> res;
     try {
       final r = await _client.get(
         url,
