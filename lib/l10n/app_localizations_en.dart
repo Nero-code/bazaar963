@@ -392,4 +392,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get buyMoreBody =>
       'You will be sent to customer service via Telegram to complete the process';
+
+  @override
+  String get splashTitle => 'Add Your Car And Sell it easily';
+
+  @override
+  String get splashContent =>
+      'Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away';
 }

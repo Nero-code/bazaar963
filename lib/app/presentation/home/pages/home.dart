@@ -82,66 +82,86 @@ class _HomePageState extends State<HomePage> {
         slivers: [
           SliverAppBar(
             pinned: true,
-            title: Row(
-              children: [
-                IconButton(
-                  onPressed: () => context.push(AppRoutes.favs),
-                  icon: const Icon(Icons.favorite),
-                  color: AppColors.bluePrimary,
-                ),
-                Expanded(
-                  child: Material(
-                    child: InkWell(
-                      onTap: () async {
-                        await context.push(AppRoutes.search);
-                        if (context.mounted) {
-                          context.read<AdsBloc>().add(const AdsEvent.loadFirstPage(searchMode: false, filter: null));
-                        }
-                      },
-                      borderRadius: BorderRadius.circular(5),
-                      child: Container(
-                        padding: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                          border: Border.all(width: .5, color: Colors.grey),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.search, color: Colors.grey),
-                            SizedBox(width: spacing),
-                            Text(l10n.search, style: const TextStyle(color: Colors.grey)),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                IconButton(
-                  onPressed: () => showDialog(context: context, builder: (context) => const LanguageDialog()),
-                  icon: const Icon(Icons.language),
-                  color: AppColors.bluePrimary,
-                ),
-              ],
+            backgroundColor: AppColors.bluePrimary,
+            title: Text(
+              'Bazaar963',
+              style: TextStyle(color: Colors.white, fontWeight: .bold),
             ),
-            bottom: account.state.when(
-              unauthenticated: () => PreferredSize(
-                preferredSize: Size(screen.width, 30),
-                child: Material(
-                  color: Colors.amber.shade100,
-                  child: InkWell(
-                    onTap: () => context.push(AppRoutes.auth),
-                    child: Padding(
-                      padding: const EdgeInsets.all(5.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [const Icon(Icons.arrow_back), const SizedBox(width: 5), Text(l10n.loginToUnlock)],
+            bottom: PreferredSize(
+              preferredSize: Size(1.sw, 50 + account.state.when(unauthenticated: () => 30, logged: () => 0)),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () => context.push(AppRoutes.favs),
+                        icon: const Icon(Icons.favorite),
+                        color: AppColors.white,
+                      ),
+                      Expanded(
+                        child: Material(
+                          borderRadius: BorderRadius.circular(5),
+                          child: InkWell(
+                            onTap: () async {
+                              await context.push(AppRoutes.search);
+                              if (context.mounted) {
+                                context.read<AdsBloc>().add(
+                                  const AdsEvent.loadFirstPage(searchMode: false, filter: null),
+                                );
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(5),
+                            child: Container(
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                border: Border.all(width: .5, color: Colors.grey),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.search, color: Colors.grey),
+                                  SizedBox(width: spacing),
+                                  Text(l10n.search, style: const TextStyle(color: Colors.grey)),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () => showDialog(context: context, builder: (context) => const LanguageDialog()),
+                        icon: const Icon(Icons.language),
+                        color: AppColors.white,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 5.h),
+                  account.state.when(
+                    unauthenticated: () => PreferredSize(
+                      preferredSize: Size(screen.width, 30),
+                      child: Material(
+                        color: Colors.amber.shade100,
+                        child: InkWell(
+                          onTap: () => context.push(AppRoutes.auth),
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                const Icon(Icons.arrow_back),
+                                const SizedBox(width: 5),
+                                Text(l10n.loginToUnlock),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
+                    logged: () => SizedBox(),
                   ),
-                ),
+                ],
               ),
-              logged: () => null,
             ),
           ),
 

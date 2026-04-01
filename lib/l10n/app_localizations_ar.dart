@@ -410,4 +410,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get buyMoreBody =>
       'سيتم ارسالك الى خدمة العملاء عبر تيلغرام لاتمام العملية';
+
+  @override
+  String get splashTitle => 'أضف سيارتك وبعها بسهولة';
+
+  @override
+  String get splashContent =>
+      'استمتع بتجربة سيارات عالية الجودة مع عملية حجز سلسة وخدمة استثنائية. سيارتك المثالية على بعد رحلة قصيرة';
 }

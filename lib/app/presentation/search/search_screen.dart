@@ -108,51 +108,129 @@ class _SearchScreenState extends State<SearchScreen> {
                 },
               ),
             ),
-            body: BlocBuilder<AdsBloc, AdsState>(
-              builder: (context, state) {
-                final ads = state.ads;
-                if (state.status == AdsStatus.loading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state.status == AdsStatus.failure) {
-                  return Center(
-                    child: Text(
-                      state.failure?.when(
-                            noInternetConnection: () => l10n.noInternetConnection,
-                            unexpectedError: () => l10n.unexpectedError,
-                            noMoreContent: () => state.ads.isEmpty ? l10n.emptyList : l10n.noMoreContent,
-                            serverError: () => l10n.serverError,
-                          ) ??
-                          l10n.unexpectedError,
+            body: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8.h),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.symmetric(horizontal: spacing),
+                    child: Row(
+                      children: Category.values.map((category) {
+                        final selected = _filter.category == category;
+                        return Padding(
+                          padding: EdgeInsetsDirectional.only(end: 8.w),
+                          child: ChoiceChip(
+                            label: Text(rtl ? category.ar : category.en),
+                            selected: selected,
+                            onSelected: (bool selected) {
+                              if (selected) {
+                                setState(() {
+                                  _filter = Filter(category: category);
+                                  context.read<AdsBloc>().add(
+                                    AdsEvent.loadFirstPage(searchMode: true, filter: _filter),
+                                  );
+                                });
+                              }
+                            },
+                          ),
+                        );
+                      }).toList(),
                     ),
-                  );
-                }
-                if (ads.isEmpty) {
-                  return Center(child: Text(l10n.noAdsFound));
-                }
-                return CustomScrollView(
-                  controller: _scrollController,
-                  slivers: [
-                    SliverPadding(
-                      padding: EdgeInsets.symmetric(horizontal: spacing),
-                      sliver: SliverGrid(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: 3 / 4, // 81.99%
-                          mainAxisSpacing: spacing,
-                          crossAxisSpacing: spacing,
-                        ),
-                        delegate: SliverChildBuilderDelegate((context, index) {
-                          return AdWidget(
-                            ad: state.ads[index],
-                            isFav: state.favIds.contains(state.ads[index].id.toString()),
-                          );
-                        }, childCount: ads.length),
-                      ),
-                    ),
-                  ],
-                );
-              },
+                  ),
+                ),
+                if (_filter.category == Category.passenger)
+                  DropdownButtonFormField<CarBodyType>(
+                    initialValue: _filter.carSpecs?.carBodyType,
+                    decoration: InputDecoration(labelText: l10n.carBodyType),
+                    items: CarBodyType.values
+                        .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en)))
+                        .toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _filter = _filter.copyWith(carSpecs: CarSpecsFilter(carBodyType: value));
+                        context.read<AdsBloc>().add(AdsEvent.loadFirstPage(searchMode: true, filter: _filter));
+                      });
+                    },
+                  ),
+                if (_filter.category == Category.motorcycles)
+                  DropdownButtonFormField<MotorBodyType>(
+                    initialValue: _filter.motorSpecs?.motorBodyType,
+                    decoration: InputDecoration(labelText: l10n.motorBodyType),
+                    items: MotorBodyType.values
+                        .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en)))
+                        .toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _filter = _filter.copyWith(motorSpecs: MotorSpecsFilter(motorBodyType: value));
+                        context.read<AdsBloc>().add(AdsEvent.loadFirstPage(searchMode: true, filter: _filter));
+                      });
+                    },
+                  ),
+                if (_filter.category == Category.trucks)
+                  DropdownButtonFormField<TruckBodyType>(
+                    initialValue: _filter.truckSpecs?.truckBodyType,
+                    decoration: InputDecoration(labelText: l10n.truckBodyType),
+                    items: TruckBodyType.values
+                        .map((e) => DropdownMenuItem(value: e, child: Text(rtl ? e.ar : e.en)))
+                        .toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        _filter = _filter.copyWith(truckSpecs: TruckSpecsFilter(truckBodyType: value));
+                        context.read<AdsBloc>().add(AdsEvent.loadFirstPage(searchMode: true, filter: _filter));
+                      });
+                    },
+                  ),
+                Expanded(
+                  child: BlocBuilder<AdsBloc, AdsState>(
+                    builder: (context, state) {
+                      final ads = state.ads;
+                      if (state.status == AdsStatus.loading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (state.status == AdsStatus.failure) {
+                        return Center(
+                          child: Text(
+                            state.failure?.when(
+                                  noInternetConnection: () => l10n.noInternetConnection,
+                                  unexpectedError: () => l10n.unexpectedError,
+                                  noMoreContent: () => state.ads.isEmpty ? l10n.emptyList : l10n.noMoreContent,
+                                  serverError: () => l10n.serverError,
+                                ) ??
+                                l10n.unexpectedError,
+                          ),
+                        );
+                      }
+                      if (ads.isEmpty) {
+                        return Center(child: Text(l10n.noAdsFound));
+                      }
+                      return CustomScrollView(
+                        controller: _scrollController,
+                        slivers: [
+                          SliverPadding(
+                            // padding: EdgeInsets.symmetric(horizontal: spacing),
+                            padding: EdgeInsets.all(spacing),
+                            sliver: SliverGrid(
+                              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                childAspectRatio: 3 / 4, // 81.99%
+                                mainAxisSpacing: spacing,
+                                crossAxisSpacing: spacing,
+                              ),
+                              delegate: SliverChildBuilderDelegate((context, index) {
+                                return AdWidget(
+                                  ad: state.ads[index],
+                                  isFav: state.favIds.contains(state.ads[index].id.toString()),
+                                );
+                              }, childCount: ads.length),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
         ),

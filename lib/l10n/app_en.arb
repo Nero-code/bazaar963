@@ -155,5 +155,10 @@
   "cancel": "Cancel",
   "logout": "Logout",
   "buyMoreTitle": "Do you want to top up your balance?",
-  "buyMoreBody": "You will be sent to customer service via Telegram to complete the process"
+  "buyMoreBody": "You will be sent to customer service via Telegram to complete the process",
+
+
+  "splashTitle": "Add Your Car And Sell it easily",
+  "splashContent": "Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away"
+
 }

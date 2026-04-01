@@ -769,6 +769,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You will be sent to customer service via Telegram to complete the process'**
   String get buyMoreBody;
+
+  /// No description provided for @splashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Your Car And Sell it easily'**
+  String get splashTitle;
+
+  /// No description provided for @splashContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away'**
+  String get splashContent;
 }
 
 class _AppLocalizationsDelegate
