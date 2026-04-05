@@ -75,7 +75,7 @@ class AdsRemoteSourceImpl implements AdsRemoteSource {
 
   @override
   Future<ExtraDto> getExtras() async {
-    final extras = await _client.getHandler(ApiRoutes.extras, (j) => j);
+    final extras = await _client.getHandler(ApiRoutes.extras, (j) => j, needsToken: false);
     final cities = (extras['cities'] as Iterable).map((e) => CityDto.fromJson(e)).toList();
     final models = (extras['models'] as Iterable).map((e) => VehicleModelDto.fromJson(e)).toList();
     final manufs = (extras['manufacturer'] as Iterable).map((e) => ManufacturerDto.fromJson(e)).toList();
