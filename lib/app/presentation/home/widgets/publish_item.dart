@@ -1,5 +1,6 @@
 import 'package:bazaar963/app/domain/entities/publish/publish_item.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
+import 'package:bazaar963/app/presentation/blocs/my_packages/my_packages_cubit.dart';
 import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
 import 'package:bazaar963/core/constants/app_routes.dart';
@@ -64,7 +65,13 @@ class PublishItemWidget extends StatelessWidget {
                                     ),
                                     onPressed: item.status == PubStatus.accepted
                                         ? () {
-                                            context.read<RequestsCubit>().boostAd(id: item.ad.id);
+                                            final hasStars = context.read<MyPackagesCubit>().state.maybeWhen(
+                                              success: (pack) => pack.stars > 0,
+                                              orElse: () => false,
+                                            );
+                                            if (item.canBoost & hasStars) {
+                                              context.read<RequestsCubit>().boostAd(id: item.ad.id);
+                                            }
                                           }
                                         : null,
                                     label: Text(l10n.boost),

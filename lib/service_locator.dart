@@ -35,24 +35,28 @@ Future<void> init() async {
   final logger = Logger(printer: PrettyPrinter(methodCount: 8, errorMethodCount: 15));
   sl.registerLazySingleton(() => logger);
 
+  //  region N E T W O R K
   sl.registerLazySingleton(
     () => NetworkInfo(internetConnection: InternetConnection.createInstance()),
     dispose: (ni) => ni.dispose(),
   );
-  sl.registerLazySingleton(() => Dio());
+  sl.registerFactory(() => Dio());
   sl.registerLazySingleton(() => SingleTokenService(storage: sl(), client: sl(), logger: sl()));
-  sl.registerLazySingleton(() => DioClientHelper(client: sl(), tokenService: sl(), logger: sl()));
+  sl.registerFactory(() => DioClientHelper(client: sl(), tokenService: sl(), logger: sl()));
+  //  endregion
 
-  //  L O C A L     S O U R C E S
+  //  region L O C A L     S O U R C E S
   sl.registerFactory<AccountLocalSource>(() => AccountLocalSourceImpl(tokenService: sl()));
+  //  endregion
 
-  //  R E M O T E   S O U R C E S
+  //  region R E M O T E   S O U R C E S
   sl.registerFactory<AdsRemoteSource>(() => AdsRemoteSourceImpl(sl()));
   sl.registerFactory<PublishRemoteSource>(() => PublishRemoteSourceImpl(client: sl(), logger: sl()));
   sl.registerFactory<AccountRemoteSource>(() => AccountRemoteSourceImpl(client: sl(), logger: sl()));
   sl.registerFactory<AuthRemoteSource>(() => AuthRemoteSourceImpl(client: sl()));
+  //  endregion
 
-  //  R E P O S I T O R I E S
+  //  region R E P O S I T O R I E S
   sl.registerLazySingleton<AdsContract>(() => AdsRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
   sl.registerLazySingleton<PublishContract>(() => PublishRepo(remoteSource: sl(), networkInfo: sl(), logger: sl()));
   sl.registerLazySingleton<AccountContract>(
@@ -61,10 +65,12 @@ Future<void> init() async {
   sl.registerLazySingleton<AuthContract>(
     () => AuthRepo(remoteSource: sl(), localSource: sl(), networkInfo: sl(), logger: sl()),
   );
+  //  endregion
 
-  //  U S E C A S E S
+  //  region U S E C A S E S
   sl.registerFactory(() => AdsUsecases(adsContract: sl()));
   sl.registerFactory(() => PublishUsecases(publishContract: sl()));
   sl.registerFactory(() => AccountUsecases(accountContract: sl()));
   sl.registerFactory(() => AuthUsecases(authContract: sl()));
+  //  endregion
 }
