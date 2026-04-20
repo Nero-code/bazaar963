@@ -14,7 +14,7 @@ class PackagesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(title: Text(l10n.buy + l10n.posts)),
       body: BlocBuilder<BundlesCubit, BundlesState>(
         builder: (context, state) => state.when(
           initial: () => const SizedBox(),
