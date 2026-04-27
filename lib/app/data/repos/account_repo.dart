@@ -99,8 +99,8 @@ class AccountRepo implements AccountContract {
             break; // Fall through for other types like 'cancel'
         }
         return const Left(ProfileFailure.unexpectedError()); // Default for unhandled Dio errors
-      } catch (e) {
-        _logger.e('Error from `AdsRepo` -> `getAds`', error: e);
+      } catch (e, s) {
+        _logger.e('Error from `AdsRepo` -> `getAds`', error: e, stackTrace: s);
         return const Left(ProfileFailure.unexpectedError());
       }
     }

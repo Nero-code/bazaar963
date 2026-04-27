@@ -1,20 +1,17 @@
 import 'package:bazaar963/app/domain/entities/publish/publish_item.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
-import 'package:bazaar963/app/presentation/blocs/my_packages/my_packages_cubit.dart';
-import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/core/constants/api_routes.dart';
-import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/core/themes/light_theme.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 class PublishItemWidget extends StatelessWidget {
-  const PublishItemWidget({super.key, required this.item});
+  const PublishItemWidget({super.key, required this.item, required this.onTap, required this.onBoost});
 
   final PublishItem item;
+  final VoidCallback onTap;
+  final VoidCallback onBoost;
 
   @override
   Widget build(BuildContext context) {
@@ -23,22 +20,16 @@ class PublishItemWidget extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () async {
-          await context.push(AppRoutes.editMyAds(id: '${item.ad.id}'));
-          if (context.mounted) {
-            context.read<RequestsCubit>().getRequests();
-          }
-        },
+        onTap: onTap,
         child: Column(
           children: [
             Container(
               height: 120.w,
               margin: EdgeInsets.all(8.w),
-
               decoration: BoxDecoration(
                 color: Colors.grey.shade100,
-                border: .all(width: .5.w, color: Colors.grey),
-                borderRadius: .circular(10.r),
+                border: Border.all(width: .5.w, color: Colors.grey),
+                borderRadius: BorderRadius.circular(10.r),
               ),
               child: Row(
                 children: [
@@ -56,24 +47,14 @@ class PublishItemWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(5.r),
                               color: item.message?.isNotEmpty ?? false ? Colors.red : Colors.transparent,
                             ),
-                            alignment: .center,
+                            alignment: Alignment.center,
                             child: item.message == null || item.message!.isEmpty
                                 ? ElevatedButton.icon(
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: AppColors.bluePrimary,
                                       foregroundColor: AppColors.white,
                                     ),
-                                    onPressed: item.status == PubStatus.accepted
-                                        ? () {
-                                            final hasStars = context.read<MyPackagesCubit>().state.maybeWhen(
-                                              success: (pack) => pack.stars > 0,
-                                              orElse: () => false,
-                                            );
-                                            if (item.canBoost & hasStars) {
-                                              context.read<RequestsCubit>().boostAd(id: item.ad.id);
-                                            }
-                                          }
-                                        : null,
+                                    onPressed: item.status == PubStatus.accepted && item.canBoost ? onBoost : null,
                                     label: Text(l10n.boost),
                                     icon: const Icon(Icons.rocket_launch),
                                   )
@@ -93,7 +74,7 @@ class PublishItemWidget extends StatelessWidget {
                       alignment: AlignmentDirectional.topEnd,
                       children: [
                         ClipRRect(
-                          borderRadius: .horizontal(end: .circular(10.r)),
+                          borderRadius: .horizontal(end: Radius.circular(10.r)),
                           child: Image(image: NetworkImage('${ApiRoutes.domain}/${item.ad.thumbnail}')),
                         ),
                         Positioned.directional(
@@ -107,7 +88,7 @@ class PublishItemWidget extends StatelessWidget {
                             ),
                             child: Text(
                               rtl ? item.status.ar : item.status.en,
-                              style: TextStyle(fontSize: 9.sp, fontWeight: .bold),
+                              style: TextStyle(fontSize: 9.sp, fontWeight: FontWeight.bold),
                             ),
                           ),
                         ),

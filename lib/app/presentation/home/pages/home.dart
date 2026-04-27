@@ -83,7 +83,8 @@ class _HomePageState extends State<HomePage> {
           SliverAppBar(
             pinned: true,
             backgroundColor: AppColors.bluePrimary,
-            title: Text(
+            centerTitle: true,
+            title: const Text(
               'Bazaar963',
               style: TextStyle(color: Colors.white, fontWeight: .bold),
             ),
@@ -158,7 +159,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                     ),
-                    logged: () => SizedBox(),
+                    logged: () => const SizedBox(),
                   ),
                 ],
               ),
@@ -173,7 +174,7 @@ class _HomePageState extends State<HomePage> {
                   height: .4.sw,
                   child: LoadingIndicator(size: 25.w),
                 ),
-                success: (banners) => AutoPlayList(banners: banners),
+                success: (banners) => banners.isEmpty ? const SizedBox() : AutoPlayList(banners: banners),
                 failure: (failure) => SizedBox(
                   height: .4.sw,
                   child: ErrorWithRefreshWidget(

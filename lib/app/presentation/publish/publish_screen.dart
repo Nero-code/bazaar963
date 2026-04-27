@@ -29,14 +29,14 @@ class PublishScreen extends StatefulWidget {
 
 class _PublishScreenState extends State<PublishScreen> {
   final _formKey = GlobalKey<FormState>();
-  late PublishRequest _ad;
   late bool isCreate;
+  PublishRequest _ad = PublishRequest.empty();
   bool hasLoadedAd = false;
 
   @override
   void initState() {
     super.initState();
-    _ad = PublishRequest.empty();
+
     isCreate = widget.idOfCurrentPosting == '0';
     context.read<PublishCubit>().getExtrasWithDetails(id: isCreate ? null : widget.idOfCurrentPosting);
   }
@@ -125,7 +125,13 @@ class _PublishScreenState extends State<PublishScreen> {
                                   }
                                 }
                               : null,
-                          onRemoveImage: (i) {},
+                          onRemoveImage: (i) {
+                            if (!isCreate) return;
+                            final images = _ad.images;
+                            images.removeAt(i);
+                            _ad = _ad.copyWith(images: images);
+                            setState(() {});
+                          },
                           validator: (value) => value?.isEmpty ?? true ? l10n.imagesRequired : null,
                           onSave: (value) => _ad = _ad.copyWith(images: value),
                         ),
@@ -171,6 +177,7 @@ class _PublishScreenState extends State<PublishScreen> {
           keyboardType: TextInputType.number,
           validator: (val) => double.tryParse(val!) == null ? l10n.invalidPrice : null,
           onSave: (val) => _ad = _ad.copyWith(price: double.parse(val!)),
+          maxLength: 6,
         ),
 
         DropdownButtonFormField(
@@ -180,7 +187,10 @@ class _PublishScreenState extends State<PublishScreen> {
           items: extra.cities
               .map((e) => DropdownMenuItem(value: e.id, child: Text((isRtl ? e.arabicName : e.englishName) ?? '')))
               .toList(),
-          onChanged: (value) => setState(() => _ad = _ad.copyWith(cityId: value)),
+          onChanged: (value) {
+            setState(() => _ad = _ad.copyWith(cityId: value));
+          },
+          onSaved: (val) => _ad = _ad.copyWith(cityId: val),
         ),
 
         DropdownButtonFormField(
@@ -210,7 +220,7 @@ class _PublishScreenState extends State<PublishScreen> {
         ),
 
         TextFormField(
-          decoration: InputDecoration(labelText: l10n.description, border: OutlineInputBorder()),
+          decoration: InputDecoration(labelText: l10n.description, border: const OutlineInputBorder()),
           minLines: 1,
           maxLines: 5,
           initialValue: _ad.description,
@@ -247,8 +257,21 @@ class _PublishScreenState extends State<PublishScreen> {
           itemText: (v) => isRtl ? v.ar : v.en,
         ),
 
-        _buildSwitch(l10n.used, _ad.isUsed, (val) => setState(() => _ad = _ad.copyWith(isUsed: val))),
-        _buildSwitch(l10n.installment, _ad.installment, (val) => setState(() => _ad = _ad.copyWith(installment: val))),
+        _buildSwitch(l10n.used, _ad.isUsed, (val) {
+          print(_ad.isUsed);
+          setState(() => _ad.isUsed = val);
+          // print('-----------------------------------------');
+          print(_ad.isUsed);
+          print('--------------------$val---------------------');
+        }),
+        _buildSwitch(l10n.installment, _ad.installment, (val) {
+          print(_ad.installment);
+
+          setState(() => _ad.installment = val);
+          // print('-----------------------------------------');
+          print(_ad.installment);
+          print('--------------------$val---------------------');
+        }),
       ],
     );
   }
@@ -365,11 +388,14 @@ class _PublishScreenState extends State<PublishScreen> {
           onSave: (v) => _ad = _ad.copyWith(carSpecs: carSpecs.copyWith(doorsCount: int.tryParse(v!))),
         ),
         const SizedBox(height: 16),
-        _buildSwitch(
-          l10n.isModified,
-          carSpecs.isModified,
-          (val) => setState(() => _ad = _ad.copyWith(carSpecs: carSpecs.copyWith(isModified: val))),
-        ),
+        _buildSwitch(l10n.isModified, carSpecs.isModified, (val) {
+          print(_ad.carSpecs?.isModified);
+          setState(() => _ad = _ad.copyWith(carSpecs: carSpecs.copyWith(isModified: val)));
+
+          // print('-----------------------------------------');
+          print('_ad.carSpecs?.isModified ${_ad.carSpecs?.isModified}');
+          print('--------------------$val---------------------');
+        }),
         if (carSpecs.isModified)
           _buildTextFormField(
             label: l10n.modificationDescription,
@@ -481,6 +507,7 @@ class _PublishScreenState extends State<PublishScreen> {
     List<TextInputFormatter>? formatters,
     void Function(String?)? onSave,
     String? Function(String?)? validator,
+    int? maxLength,
   }) {
     return TextFormField(
       initialValue: initialValue,
@@ -489,11 +516,18 @@ class _PublishScreenState extends State<PublishScreen> {
       inputFormatters: formatters,
       onSaved: onSave,
       validator: validator,
+      maxLength: maxLength,
+      buildCounter: (context, {required currentLength, required isFocused, required maxLength}) => const SizedBox(),
     );
   }
 
   Widget _buildSwitch(String title, bool value, void Function(bool) onChanged) {
-    return SwitchListTile(title: Text(title), value: value, onChanged: onChanged, contentPadding: EdgeInsets.zero);
+    // return CheckboxListTile(title: Text(title), value: value, onChanged: (val) => onChanged(val ?? false));
+    // return SwitchListTile(title: Text(title), value: value, onChanged: onChanged, contentPadding: EdgeInsets.zero);
+    return ListTile(
+      title: Text(title),
+      trailing: Switch(value: value, onChanged: onChanged),
+    );
   }
 
   Widget _buildDropdown<T extends Enum>({

@@ -781,6 +781,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away'**
   String get splashContent;
+
+  /// No description provided for @adBoosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad Boosted Successfully'**
+  String get adBoosted;
+
+  /// No description provided for @adBoostedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ad has been boosted and will now appear at the top of the search results.'**
+  String get adBoostedDescription;
+
+  /// No description provided for @adChangesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes Saved'**
+  String get adChangesSaved;
+
+  /// No description provided for @adChangesSavedContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ad changes have been saved successfully.'**
+  String get adChangesSavedContent;
+
+  /// No description provided for @requestClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Request closed'**
+  String get requestClosed;
 }
 
 class _AppLocalizationsDelegate

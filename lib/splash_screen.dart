@@ -24,7 +24,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _controller = AnimationController(vsync: this, duration: const Duration(seconds: 1));
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
 
-    // _controller.addStatusListener((status) => status.isCompleted ? AppRouter.router.go(AppRoutes.home) : null);
+    _controller.addStatusListener((status) {
+      if (status.isCompleted) {
+        Future.delayed(const Duration(seconds: 3), () => AppRouter.router.go(AppRoutes.home));
+      }
+    });
     _controller.addListener(() => setState(() {}));
     _controller.forward();
   }
@@ -33,7 +37,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final screen = MediaQuery.sizeOf(context);
     final l10n = AppLocalizations.of(context)!;
-    Future.delayed(const Duration(seconds: 3), () => AppRouter.router.go(AppRoutes.home));
+    // Future.delayed(const Duration(seconds: 3), () => AppRouter.router.go(AppRoutes.home));
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(

@@ -11,7 +11,7 @@ class RequestsCubit extends Cubit<RequestsState> {
   final PublishUsecases _usecases;
   RequestsCubit(this._usecases) : super(const RequestsState(requests: []));
   Future<void> getRequests({int page = 1}) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(failure: null, isLoading: true, hasError: false));
     final either = await _usecases.getRequests(page: page);
     either.fold(
       (l) => emit(state.copyWith(failure: l, isLoading: false, hasError: true)),
@@ -20,7 +20,7 @@ class RequestsCubit extends Cubit<RequestsState> {
   }
 
   Future<void> loadMoreRequests({required int page}) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(failure: null, isLoading: true, hasError: false));
     final either = await _usecases.getRequests(page: page);
     either.fold(
       (l) => emit(state.copyWith(failure: l, isLoading: false, hasError: true)),
@@ -29,11 +29,11 @@ class RequestsCubit extends Cubit<RequestsState> {
   }
 
   Future<void> boostAd({required int id}) async {
-    emit(state.copyWith(isLoading: true));
+    emit(state.copyWith(failure: null, isLoading: true, hasError: false));
     final either = await _usecases.boostAd('$id');
     either.fold(
       (l) => emit(state.copyWith(failure: l, isLoading: false, hasError: true)),
-      (r) => emit(state.copyWith(isLoading: false, hasError: false)),
+      (r) => emit(state.copyWith(failure: null, isLoading: false, hasError: false)),
     );
   }
 }

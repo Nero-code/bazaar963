@@ -1,4 +1,3 @@
-
 {
   "home": "Home",
   "myAds": "My Ads",
@@ -159,6 +158,10 @@
 
 
   "splashTitle": "Add Your Car And Sell it easily",
-  "splashContent": "Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away"
-
+  "splashContent": "Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away",
+  "adBoosted": "Ad Boosted Successfully",
+  "adBoostedDescription": "Your ad has been boosted and will now appear at the top of the search results.",
+  "adChangesSaved": "Changes Saved",
+  "adChangesSavedContent": "Your ad changes have been saved successfully.",
+  "requestClosed": "Request closed"
 }

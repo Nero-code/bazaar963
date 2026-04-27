@@ -2,13 +2,13 @@ import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:equatable/equatable.dart';
 
 class MotorSpecs extends Equatable {
-  final bool isRegistered;
+  bool isRegistered;
   final MotorBodyType motorBodyType;
   final MotorTransmission motorTransmission;
-  final bool isModified;
+  bool isModified;
   final String? modDescription;
 
-  const MotorSpecs({
+  MotorSpecs({
     required this.isRegistered,
     required this.motorBodyType,
     required this.motorTransmission,
@@ -16,7 +16,7 @@ class MotorSpecs extends Equatable {
     required this.modDescription,
   });
 
-  factory MotorSpecs.noSpecs() => const MotorSpecs(
+  factory MotorSpecs.noSpecs() => MotorSpecs(
     isRegistered: false,
     motorBodyType: MotorBodyType.notSpecified,
     motorTransmission: MotorTransmission.notSpecified,

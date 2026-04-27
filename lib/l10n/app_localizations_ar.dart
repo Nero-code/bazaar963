@@ -417,4 +417,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get splashContent =>
       'استمتع بتجربة سيارات عالية الجودة مع عملية حجز سلسة وخدمة استثنائية. سيارتك المثالية على بعد رحلة قصيرة';
+
+  @override
+  String get adBoosted => 'تم تمييز الإعلان بنجاح';
+
+  @override
+  String get adBoostedDescription =>
+      'لقد تم تمييز إعلانك وسيظهر الآن في الجزء العلوي من نتائج البحث.';
+
+  @override
+  String get adChangesSaved => 'تم حفظ التعديلات';
+
+  @override
+  String get adChangesSavedContent => 'لقد تم حفظ تعديلات إعلانك بنجاح.';
+
+  @override
+  String get requestClosed => 'الطلب مغلق';
 }

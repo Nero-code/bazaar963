@@ -119,7 +119,7 @@ class DioClientHelper implements ClientHelper {
     _logger.t('postHandler code: ${res.statusCode}');
     _logger.t('postHandler body: ${res.data}');
 
-    if (res.statusCode == HttpStatus.created) {
+    if (res.statusCode == HttpStatus.created || res.statusCode == HttpStatus.ok) {
       if (fromJson != null) {
         return fromJson(res.data!);
       }

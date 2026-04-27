@@ -399,4 +399,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get splashContent =>
       'Experience top-quality cars with a seamless booking process and exceptional service. Your perfect car is just a drive away';
+
+  @override
+  String get adBoosted => 'Ad Boosted Successfully';
+
+  @override
+  String get adBoostedDescription =>
+      'Your ad has been boosted and will now appear at the top of the search results.';
+
+  @override
+  String get adChangesSaved => 'Changes Saved';
+
+  @override
+  String get adChangesSavedContent =>
+      'Your ad changes have been saved successfully.';
+
+  @override
+  String get requestClosed => 'Request closed';
 }

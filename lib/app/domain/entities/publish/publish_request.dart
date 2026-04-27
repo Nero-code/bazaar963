@@ -3,18 +3,17 @@ import 'package:bazaar963/app/domain/entities/ads/motor_specs.dart';
 import 'package:bazaar963/app/domain/entities/ads/truck_specs.dart';
 import 'package:bazaar963/app/domain/entities/publish/publish_image.dart';
 import 'package:bazaar963/app/domain/enums/enums.dart';
-import 'package:equatable/equatable.dart';
 
-class PublishRequest extends Equatable {
+class PublishRequest {
   final int? id;
   final List<PublishImage> images;
   final int? cityId;
   final int? manufacturerId;
   final int? modelId;
   final int manufactureYear;
-  final bool isUsed;
+  bool isUsed;
   final FuelType fuelType;
-  final bool installment;
+  bool installment;
   final DateTime postDate;
   final double price;
   final Category category;
@@ -27,7 +26,7 @@ class PublishRequest extends Equatable {
 
   final PubStatus status;
 
-  const PublishRequest({
+  PublishRequest({
     required this.id,
     required this.images,
     required this.cityId,
@@ -137,24 +136,24 @@ truckSpecs : $truckSpecs
 motorSpecs : $motorSpecs
 ''';
 
-  @override
-  List<Object?> get props => [
-    id,
-    images.length,
-    cityId,
-    modelId,
-    manufactureYear,
-    isUsed,
-    fuelType,
-    installment,
-    postDate,
-    price,
-    category,
-    usedKilometers,
-    color,
-    description,
-    carSpecs,
-    truckSpecs,
-    motorSpecs,
-  ];
+  // @override
+  // List<Object?> get props => [
+  //   id,
+  //   images.length,
+  //   cityId,
+  //   modelId,
+  //   manufactureYear,
+  //   isUsed,
+  //   fuelType,
+  //   installment,
+  //   postDate,
+  //   price,
+  //   category,
+  //   usedKilometers,
+  //   color,
+  //   description,
+  //   carSpecs,
+  //   truckSpecs,
+  //   motorSpecs,
+  // ];
 }

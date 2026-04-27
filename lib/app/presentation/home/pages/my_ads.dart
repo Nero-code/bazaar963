@@ -4,6 +4,7 @@ import 'package:bazaar963/app/presentation/home/blocs/profile/profile_cubit.dart
 import 'package:bazaar963/app/presentation/home/blocs/requests/requests_cubit.dart';
 import 'package:bazaar963/app/presentation/home/widgets/my_package_card.dart';
 import 'package:bazaar963/app/presentation/home/widgets/publish_item.dart';
+import 'package:bazaar963/core/constants/app_routes.dart';
 import 'package:bazaar963/core/errors/package_failures.dart';
 import 'package:bazaar963/core/errors/publish_failures.dart';
 import 'package:bazaar963/core/views/widgets/loading_indicator.dart';
@@ -11,6 +12,7 @@ import 'package:bazaar963/core/views/widgets/login_check_widget.dart';
 import 'package:bazaar963/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class MyAdsPage extends StatefulWidget {
   const MyAdsPage({super.key});
@@ -135,7 +137,110 @@ class _MyAdsPageState extends State<MyAdsPage> {
                     SliverFillRemaining(hasScrollBody: false, child: Center(child: Text(l10n.noAdsFound))),
 
                   SliverList(
-                    delegate: SliverChildListDelegate(state.requests.map((e) => PublishItemWidget(item: e)).toList()),
+                    delegate: SliverChildListDelegate(
+                      state.requests
+                          .map(
+                            (e) => PublishItemWidget(
+                              item: e,
+                              onTap: () async {
+                                final hasChanged = await context.push<bool>(AppRoutes.editMyAds(id: '${e.ad.id}'));
+                                context.read<RequestsCubit>().getRequests();
+
+                                final boostState = await context.read<RequestsCubit>().stream.firstWhere(
+                                  (state) => !state.isLoading,
+                                );
+
+                                if (context.mounted) {
+                                  if (boostState.hasError) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          boostState.failure?.when(
+                                                noMoreContent: () => l10n.noMoreContent,
+                                                noInternetConnection: () => l10n.noInternetConnection,
+                                                serverError: () => l10n.serverError,
+                                                unexpectedError: () => l10n.unexpectedError,
+                                                requestClosed: () => l10n.requestClosed,
+                                              ) ??
+                                              '???',
+                                          style: const TextStyle(color: Colors.white),
+                                        ),
+                                        backgroundColor: Colors.red,
+                                      ),
+                                    );
+                                  } else if (hasChanged ?? false) {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        title: Text(l10n.adChangesSaved),
+                                        content: Text(l10n.adChangesSavedContent),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () => Navigator.of(context).pop(),
+                                            child: Text(l10n.ok),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                }
+                                if (context.mounted) {
+                                  context.read<MyPackagesCubit>().getMyPackage();
+                                  context.read<RequestsCubit>().getRequests();
+                                }
+                              },
+                              onBoost: () async {
+                                final hasStars = context.read<MyPackagesCubit>().state.maybeWhen(
+                                  success: (pack) => pack.stars > 0,
+                                  orElse: () => false,
+                                );
+                                if (e.canBoost && hasStars) {
+                                  context.read<MyPackagesCubit>().getMyPackage();
+                                  context.read<RequestsCubit>().boostAd(id: e.ad.id);
+                                  final boostState = await context.read<RequestsCubit>().stream.firstWhere(
+                                    (s) => !s.isLoading,
+                                  );
+
+                                  if (context.mounted) {
+                                    if (boostState.hasError) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            boostState.failure?.when(
+                                                  noMoreContent: () => l10n.noMoreContent,
+                                                  noInternetConnection: () => l10n.noInternetConnection,
+                                                  serverError: () => l10n.serverError,
+                                                  unexpectedError: () => l10n.unexpectedError,
+                                                  requestClosed: () => l10n.requestClosed,
+                                                ) ??
+                                                '???',
+                                            style: const TextStyle(color: Colors.white),
+                                          ),
+                                          backgroundColor: Colors.red,
+                                        ),
+                                      );
+                                    } else {
+                                      showDialog(
+                                        context: context,
+                                        builder: (context) => AlertDialog(
+                                          title: Text(l10n.adBoosted),
+                                          content: Text(l10n.adBoostedDescription),
+                                          actions: [
+                                            TextButton(
+                                              onPressed: () => Navigator.of(context).pop(),
+                                              child: Text(l10n.ok),
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }
+                                  }
+                                }
+                              },
+                            ),
+                          )
+                          .toList(),
+                    ),
                   ),
                 ],
               ),

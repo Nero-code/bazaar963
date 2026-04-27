@@ -6,12 +6,12 @@ class CarSpecs extends Equatable {
   final RegistrationType registrationType;
   final CarBodyType carBodyType;
   final DriveSystem driveSystem;
-  final bool isModified;
+  bool isModified;
   final String modificationDescription;
   final int seatsCount;
   final int doorsCount;
   final UsageType usageType;
-  const CarSpecs({
+  CarSpecs({
     required this.transmission,
     required this.registrationType,
     required this.carBodyType,
@@ -23,7 +23,7 @@ class CarSpecs extends Equatable {
     required this.usageType,
   });
 
-  factory CarSpecs.noSpecs() => const CarSpecs(
+  factory CarSpecs.noSpecs() => CarSpecs(
     transmission: Transmission.notSpecified,
     registrationType: RegistrationType.notSpecified,
     carBodyType: CarBodyType.notSpecified,
