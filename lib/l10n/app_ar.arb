@@ -141,6 +141,7 @@
   "notModified": "غير معدل",
   "notSpecified": "غير محدد",
   "noAdsFound": "لا توجد إعلانات",
+  "noPackages": "لا توجد باقات!",
   "errorProfileUpdate": "خطأ! تعذر تحديث الملف الشخصي",
   "nameIsRequired": "الاسم مطلوب",
   "birthDateIsRequired": "تاريخ الميلاد مطلوب",

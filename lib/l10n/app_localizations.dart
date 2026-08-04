@@ -680,6 +680,12 @@ abstract class AppLocalizations {
   /// **'No ads found'**
   String get noAdsFound;
 
+  /// No description provided for @noPackages.
+  ///
+  /// In en, this message translates to:
+  /// **'No packages available!'**
+  String get noPackages;
+
   /// No description provided for @errorProfileUpdate.
   ///
   /// In en, this message translates to:

@@ -348,6 +348,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAdsFound => 'No ads found';
 
   @override
+  String get noPackages => 'No packages available!';
+
+  @override
   String get errorProfileUpdate => 'Error! could not update profile';
 
   @override

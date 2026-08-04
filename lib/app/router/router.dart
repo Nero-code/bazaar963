@@ -51,7 +51,7 @@ abstract class AppRouter {
                     onPressed: context.watch<MyPackagesCubit>().state.maybeWhen(
                       orElse: () => null,
                       success: (pack) => () {
-                        if (pack.posts > 0) {
+                        if (pack.hasExpired && pack.posts > 0) {
                           context.push(AppRoutes.editMyAds());
                         } else {
                           context.push(AppRoutes.packages);

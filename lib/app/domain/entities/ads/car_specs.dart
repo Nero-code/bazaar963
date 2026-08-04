@@ -1,6 +1,7 @@
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:equatable/equatable.dart';
 
+// ignore: must_be_immutable
 class CarSpecs extends Equatable {
   final Transmission transmission;
   final RegistrationType registrationType;
@@ -60,7 +61,6 @@ class CarSpecs extends Equatable {
   }
 
   @override
-  // TODO: implement props
   List<Object?> get props => [
     transmission.name,
     registrationType.name,

@@ -140,6 +140,7 @@
   "notModified": "Not Modified",
   "notSpecified": "Not Specified",
   "noAdsFound": "No ads found",
+  "noPackages": "No packages available!",
   "errorProfileUpdate": "Error! could not update profile",
   "nameIsRequired": "Name is required",
   "birthDateIsRequired": "Birth date is required",

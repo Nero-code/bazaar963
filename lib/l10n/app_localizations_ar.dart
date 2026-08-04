@@ -366,6 +366,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noAdsFound => 'لا توجد إعلانات';
 
   @override
+  String get noPackages => 'لا توجد باقات!';
+
+  @override
   String get errorProfileUpdate => 'خطأ! تعذر تحديث الملف الشخصي';
 
   @override

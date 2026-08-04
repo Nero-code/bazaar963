@@ -44,7 +44,10 @@ class MyPackageCard extends StatelessWidget {
           Column(
             children: [
               Text(l10n.expirationDate, style: style),
-              Text(DateFormat('M/yy').format(package.expirationDate)),
+              Text(
+                DateFormat('dd/M/yyyy').format(package.expirationDate),
+                style: TextStyle(color: package.hasExpired ? Colors.red : Colors.green),
+              ),
             ],
           ),
 

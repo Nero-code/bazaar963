@@ -1,6 +1,7 @@
 import 'package:bazaar963/app/domain/enums/enums.dart';
 import 'package:equatable/equatable.dart';
 
+// ignore: must_be_immutable
 class MotorSpecs extends Equatable {
   bool isRegistered;
   final MotorBodyType motorBodyType;

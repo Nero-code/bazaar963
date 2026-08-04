@@ -107,7 +107,7 @@ class _PhotoGalleryState extends State<PhotoGallery> {
                 ),
               );
             },
-            onReorder: (oldIndex, newIndex) {
+            onReorderItem: (oldIndex, newIndex) {
               setState(() {
                 if (newIndex > vehicleImages.length) {
                   newIndex = vehicleImages.length;

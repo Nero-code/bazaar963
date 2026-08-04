@@ -20,6 +20,7 @@ class PackagesScreen extends StatelessWidget {
           initial: () => const SizedBox(),
           loading: () => const LoadingIndicator(),
           success: (bundles) {
+            if (bundles.isEmpty) return Center(child: Text(l10n.noPackages));
             return ListView(children: bundles.map((e) => AdsBundle(bundle: e)).toList());
           },
           failure: (failure) => ErrorWithRefreshWidget(
